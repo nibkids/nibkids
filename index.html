@@ -29,6 +29,14 @@ header p{max-width:34em;margin:0 auto;color:#6b5443}
 .feat{max-width:760px;margin:40px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .feat div{background:#F1E6D6;border-radius:18px;padding:16px}
 .feat b{display:block;font:700 18px Fr,system-ui,sans-serif}
+.inst{max-width:760px;margin:40px auto 0;padding:0 16px;text-align:center}
+.inst h2{font:700 26px Fr,system-ui,sans-serif;margin:0 0 4px}
+.inst-sub{color:#6b5443;margin:6px 0}
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0;text-align:left}
+.inst-grid>div{background:#fff;border:3px solid #F1E6D6;border-radius:18px;padding:14px 16px}
+.inst-grid>div.me{border-color:var(--honey)}
+.inst-grid>div>b{font:700 19px Fr,system-ui,sans-serif}
+.inst ol{margin:8px 0 0;padding-left:22px}.inst li{margin:3px 0}
 footer{text-align:center;color:#6b5443;font-size:15px;padding:40px 16px 48px}
 footer a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -49,8 +57,18 @@ footer a{color:var(--ink)}
 <div><b>A plan every week</b>A few new letters each week, games and review, stars from Nib.</div>
 <div><b>Private and free</b>No accounts, no ads, nothing leaves the device.</div>
 </section>
+<section class="inst" aria-labelledby="instH">
+<h2 id="instH">Put it on your phone like an app</h2>
+<p class="inst-sub">Free, no app store. First tap Amharic or Tigrinya above, then:</p>
+<div class="inst-grid">
+<div id="iosBox"><b>iPhone / iPad</b><ol><li>Open the page in <b>Safari</b></li><li>Tap <b>Share</b> (square with an arrow)</li><li>Tap <b>Add to Home Screen</b></li><li>Keep <b>Open as Web App</b> on, tap <b>Add</b></li></ol></div>
+<div id="andBox"><b>Android</b><ol><li>Open the page in <b>Chrome</b></li><li>Tap the <b>⋮</b> menu (top right)</li><li>Tap <b>Add to Home screen</b>, then <b>Install</b></li><li>Find the bee icon on your home screen</li></ol></div>
+</div>
+<p class="inst-sub">On a computer, Chrome or Edge shows an install button in the address bar. It works offline once installed.</p>
+</section>
+<script>(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),an=/Android/.test(u);
+var me=ios?"iosBox":an?"andBox":null; if(me){var el=document.getElementById(me); el.classList.add("me"); el.parentNode.insertBefore(el,el.parentNode.firstChild);}})();</script>
 <footer>
-<p>Install it like an app: open a language, then “Add to Home Screen”.</p>
 <p><a href="privacy.html">Privacy</a> · hello@nibkids.com</p>
 </footer>
 </body>
