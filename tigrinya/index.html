@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="27";
+const APP_VERSION="28";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -424,12 +424,12 @@ function renderLegs(){
 
 /* 3 + 4. picture words + quiz */
 function renderWords(kind){
-  const allItems=kind==="animals"?ANIMALS:BODY, key=kind+"View", v=store.get(key,"cards"), fw=FOCUS?allItems.filter(z=>inFocus(first(z.w))):[], items=fw.length?fw:allItems;
+  const allItems=kind==="animals"?ANIMALS:BODY, key=kind+"View", v=store.get(key,"cards"), fw=FOCUS?ANIMALS.concat(BODY,PLAN.EXTRA).filter(z=>FOCUS.bases.includes((rowOf(first(z.w))||{}).b)):[], items=fw.length?fw:allItems;
   const label=kind==="animals"?["🦁","ፊደላትን እንስሳታትን"]:["🖐️","ኣካላት ሰብነት"];
   view.innerHTML=seg(key,[{v:"cards",html:`${label[0]} <span class="eth">${kind==="animals"?"እንስሳታት":"ኣካላት"}</span>`},{v:"quiz",html:`❓ <span class="eth">ሕቶ</span>`}],v)+`<div id="sub"></div>`;
   bindSeg(()=>renderWords(kind)); const sub=document.getElementById("sub");
   if(v==="quiz"){ renderQuiz(kind,sub); return; }
-  sub.innerHTML=`<section class="lesson"><div class="title-bar">${label[1]}</div>
+  sub.innerHTML=`<section class="lesson"><div class="title-bar">${fw.length?"ቃላት · "+FOCUS.bases.join(" "):label[1]}</div>
     <div class="zoo">${items.map((x,i)=>`<button class="acard" data-i="${i}"><div class="em">${picHtml(x)}</div><div class="al c${i%3}">${first(x.w)}</div><div class="aw">${wordHtml(x.w)}</div></button>`).join("")}</div>
     <div class="hint">Tap a picture to hear it</div></section>`;
   sub.querySelectorAll(".acard").forEach(b=>b.onclick=()=>openFocus(items.map(x=>({letter:first(x.w),item:x})),+b.dataset.i,"word"));
