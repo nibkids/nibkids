@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="29";
+const APP_VERSION="30";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -273,6 +273,14 @@ const ANIMALS=[
 const BODY=[
   {id:"head",w:"ርእሲ",e:"👦"},{id:"face",w:"ገጽ",e:"😊"},{id:"eye",w:"ዓይኒ",e:"👁️"},{id:"ear",w:"እዝኒ",e:"👂"},{id:"nose",w:"ኣፍንጫ",e:"👃"},{id:"mouth",w:"ኣፍ",e:"👄"},{id:"tooth",w:"ስኒ",e:"🦷"},{id:"tongue",w:"ልሳን",e:"👅"},{id:"hair",w:"ጸጉሪ",e:"💇"},{id:"hand",w:"ኢድ",e:"✋"},{id:"foot",w:"እግሪ",e:"🦶"},{id:"heart",w:"ልቢ",e:"❤️"},{id:"brain",w:"ሓንጎል",e:"🧠"},{id:"bone",w:"ዓጽሚ",e:"🦴"},{id:"lungs",w:"ሳንቡእ",e:"🫁"},{id:"nail",w:"ጽፍሪ",e:"💅"}
 ];
+const FRUITS=[
+  {id:"f-banana",w:"ባናና",e:"🍌"},{id:"f-orange",w:"ኣራንሺ",e:"🍊"},{id:"f-lemon",w:"ለሚን",e:"🍋"},{id:"f-apple",w:"ቱፋሕ",e:"🍎"},
+  {id:"f-grapes",w:"ወይኒ",e:"🍇"},{id:"f-pineapple",w:"ኣናናስ",e:"🍍"},{id:"f-mango",w:"ማንጎ",e:"🥭"},{id:"f-papaya",w:"ፓፓያ",e:"🍈"},
+  {id:"f-avocado",w:"ኣቮካዶ",e:"🥑"},{id:"f-strawberry",w:"ፍራውላ",e:"🍓"},{id:"f-watermelon",w:"ተርቡዝ",e:"🍉"},{id:"f-peach",w:"ኮክ",e:"🍑"},
+  {id:"f-coconut",w:"ኮኮናት",e:"🥥"},{id:"f-kiwi",w:"ኪዊ",e:"🥝"}
+];
+// fruits also feed the week words, games and sheets
+PLAN.EXTRA=PLAN.EXTRA.concat(FRUITS.filter(f=>!PLAN.EXTRA.concat(ANIMALS,BODY).some(e=>e.w===f.w)));
 const PHR={ good:["ጽቡቕ!", "ብጣዕሚ ጽቡቕ!", "ጎበዝ!"], again:"ደጊምካ ፈትን",
   qLegs:"ክንደይ እግሪ ኣለዎ?", qLetter:"ብኣየናይ ፊደል ይጅምር?", qAnimal:"ብዚ ፊደል ዝጅምር እንስሳ ኣየናይ እዩ?",
   qBody:"ብዚ ፊደል ዝጅምር ኣካል ኣየናይ እዩ?", qListen:"ኣየናይ ፊደል እዩ?", trace:"ፊደል ጽሓፍ", match:"ፊደል ምስ ስእሊ", memory:"ጽምዲ ድለ" };
@@ -373,7 +381,7 @@ async function react(ok){
 
 /* ================= PICTURES ================= */
 let PICS=new Set();
-fetch("pics/index.json",{cache:"no-cache"}).then(r=>r.json()).then(a=>{ PICS=new Set(a); const t=store.get("tab","all"); if(t==="animals"||t==="body"||t==="play") go(t,true); }).catch(()=>{});
+fetch("pics/index.json",{cache:"no-cache"}).then(r=>r.json()).then(a=>{ PICS=new Set(a); const t=store.get("tab","all"); if(t==="animals"||t==="body"||t==="fruits"||t==="play") go(t,true); }).catch(()=>{});
 const picHtml=it=>PICS.has(it.id)?`<span class="pic"><img src="pics/${it.id}.png" alt="${it.w}"></span>`:`<span class="pic">${it.e}</span>`;
 const wordHtml=w=>`<span class="w1">${first(w)}</span>${[...w].slice(1).join("")}`;
 const legIcons=n=>`<span class="legs">${"<i></i>".repeat(n)}</span>`;
@@ -382,7 +390,7 @@ function pickN(arr,n,ok=()=>true){ const pool=shuffle(arr.slice()), out=[]; for(
 const distinctFirst=(x,out)=>!out.some(o=>first(o.w)===first(x.w));
 
 /* ================= TABS / SECTIONS ================= */
-const TABS=[{id:"plan",ico:"📅",lbl:LANG.planTab},{id:"all",ico:"ሀ ሁ",lbl:"ፊደላት"},{id:"legs",ico:legIcons(3),lbl:"ብእግሪ"},{id:"animals",ico:"🦁",lbl:"እንስሳ"},{id:"body",ico:"🖐️",lbl:"ኣካላት"},{id:"paint",ico:"🎨",lbl:"ስእሊ"},{id:"play",ico:"🎮",lbl:"ጸወታ"}];
+const TABS=[{id:"plan",ico:"📅",lbl:LANG.planTab},{id:"all",ico:"ሀ ሁ",lbl:"ፊደላት"},{id:"legs",ico:legIcons(3),lbl:"ብእግሪ"},{id:"animals",ico:"🦁",lbl:"እንስሳ"},{id:"body",ico:"🖐️",lbl:"ኣካላት"},{id:"fruits",ico:"🍎",lbl:"ፍሩታ"},{id:"paint",ico:"🎨",lbl:"ስእሊ"},{id:"play",ico:"🎮",lbl:"ጸወታ"}];
 const tabsEl=document.getElementById("tabs"),view=document.getElementById("view"),mainEl=document.getElementById("main");
 TABS.forEach(t=>{ const b=document.createElement("button"); b.setAttribute("role","tab"); b.dataset.id=t.id;
   b.innerHTML=`<span class="ico">${t.ico}</span><span class="lbl eth">${t.lbl}</span>`; b.onclick=()=>{S.play("tab");go(t.id);}; tabsEl.appendChild(b); });
@@ -424,9 +432,9 @@ function renderLegs(){
 
 /* 3 + 4. picture words + quiz */
 function renderWords(kind){
-  const allItems=kind==="animals"?ANIMALS:BODY, key=kind+"View", v=store.get(key,"cards"), fw=FOCUS?ANIMALS.concat(BODY,PLAN.EXTRA).filter(z=>FOCUS.bases.includes((rowOf(first(z.w))||{}).b)):[], items=fw.length?fw:allItems;
-  const label=kind==="animals"?["🦁","ፊደላትን እንስሳታትን"]:["🖐️","ኣካላት ሰብነት"];
-  view.innerHTML=seg(key,[{v:"cards",html:`${label[0]} <span class="eth">${kind==="animals"?"እንስሳታት":"ኣካላት"}</span>`},{v:"quiz",html:`❓ <span class="eth">ሕቶ</span>`}],v)+`<div id="sub"></div>`;
+  const allItems=kind==="animals"?ANIMALS:kind==="fruits"?FRUITS:BODY, key=kind+"View", v=store.get(key,"cards"), fw=FOCUS?ANIMALS.concat(BODY,PLAN.EXTRA).filter(z=>FOCUS.bases.includes((rowOf(first(z.w))||{}).b)):[], items=fw.length?fw:allItems;
+  const label=kind==="fruits"?["🍎","ፍሩታ"]:kind==="animals"?["🦁","ፊደላትን እንስሳታትን"]:["🖐️","ኣካላት ሰብነት"];
+  view.innerHTML=seg(key,[{v:"cards",html:`${label[0]} <span class="eth">${kind==="fruits"?"ፍሩታ":kind==="animals"?"እንስሳታት":"ኣካላት"}</span>`},{v:"quiz",html:`❓ <span class="eth">ሕቶ</span>`}],v)+`<div id="sub"></div>`;
   bindSeg(()=>renderWords(kind)); const sub=document.getElementById("sub");
   if(v==="quiz"){ renderQuiz(kind,sub); return; }
   sub.innerHTML=`<section class="lesson"><div class="title-bar">${fw.length?"ቃላት · "+FOCUS.bases.join(" "):label[1]}</div>
@@ -529,7 +537,7 @@ function newQ(){
     document.getElementById("qBig").onclick=()=>{ flash(document.getElementById("qBig")); say(t); };
     speakList=[t]; setTimeout(()=>say(t),300); speakList=null;
   } else {
-    const items=qMode==="animals"?ANIMALS:BODY, fi=FOCUS?items.filter(z=>inFocus(first(z.w))):[], XP=fi.length?fi:items;
+    const items=qMode==="animals"?ANIMALS:qMode==="fruits"?FRUITS:BODY, fi=FOCUS?items.filter(z=>inFocus(first(z.w))):[], XP=fi.length?fi:items;
     let x; do{ x=XP[Math.floor(Math.random()*XP.length)]; }while(prev&&prev.item===x&&XP.length>1);
     const ch=first(x.w);
     if(Math.random()<.5){
@@ -722,7 +730,7 @@ function go(id,keepScroll,keepFocus){
   if(!keepFocus && typeof PLAN!=="undefined") FOCUS=null;
   store.set("tab",id); cleanup(); closeFocus(); if(!keepScroll) mainEl.scrollTop=0;
   tabsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));
-  if(id==="plan") renderPlan(); else if(id==="all") renderAll(); else if(id==="legs") renderLegs(); else if(id==="animals") renderWords("animals"); else if(id==="body") renderWords("body"); else if(id==="paint") renderPaint(); else renderPlay();
+  if(id==="plan") renderPlan(); else if(id==="all") renderAll(); else if(id==="legs") renderLegs(); else if(id==="animals") renderWords("animals"); else if(id==="body") renderWords("body"); else if(id==="fruits") renderWords("fruits"); else if(id==="paint") renderPaint(); else renderPlay();
   PLAN.bar();
 }
 /* "who's playing?" */

@@ -71,7 +71,7 @@ const PLAN={
   // games call this when a round ends
   finished(game){ if(!FOCUS) return; const map={trace:"trace",match:"match",memory:"memory",cross:"cross",write:"write",color:"color",colorrate:"colorrate",legs:"legs"};
     if(game==="listen") this.markDone(FOCUS.step==="review"?"review":"listen");
-    else if(game==="animals"||game==="body") this.markDone("words");
+    else if(game==="animals"||game==="body"||game==="fruits") this.markDone("words");
     else if(map[game]&&(FOCUS.step===map[game]||(game==="color"&&FOCUS.step==="color2"))) this.markDone(FOCUS.step); },
   // start one step of the day
   start(step){ const s=this.ensureWeek(), bases=s.bases, rev=this.reviewLetters();
