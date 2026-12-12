@@ -116,9 +116,9 @@ function renderPlan(){
       ${parent?`<button class="btn pl-mini" id="plNext">▶</button>`:""}</div>
     ${s.note==="repeat"?`<div class="hint">🔁 Same letters again this week — practice makes perfect!</div>`:""}
     ${PLAN.easy()?"":`<div class="pl-forms eth">${s.bases.map(b=>formsOf(b).join(" ")).join("<br>")}</div>`}
-    <div class="pl-meter"><i style="width:${Math.round(m*100)}%"></i></div><div class="hint" style="margin-top:2px">${Math.round(m*100)}% learnt this week</div>
+    <div class="pl-meter"><i style="width:${Math.round(m*100)}%"></i></div><div class="hint" style="margin-top:2px">${m>0?Math.round(m*100)+"% learnt this week":"This week: "+letters.length+" letters to learn. Stars fill this bar."}</div>${planNext(today)}
     <div class="pl-days">${LANG.days.map((d,i)=>{ const all=PLAN.daySteps(i).every(x=>PLAN.isDone(x.id));
-      return `<button data-d="${i}" class="${i===planDay?"on":""} ${i===today?"today":""}"><span class="eth">${d}</span>${all?"✓":""}</button>`; }).join("")}</div>
+      return `<button data-d="${i}" class="${i===planDay?"on":""} ${i===today?"today":""}"><span class="eth">${d}</span><small class="pl-en">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small>${all?"✓":""}</button>`; }).join("")}</div>
     <div class="pl-steps">${steps.map(x=>`<button class="pl-step ${PLAN.isDone(x.id)?"done":""}" data-id="${x.id}"><span class="ico">${x.ico}</span><span>${x.t}</span><b>${PLAN.isDone(x.id)?"✓":"▶"}</b></button>`).join("")}</div>
     <h3 style="margin:18px 0 6px;color:var(--purple)">🗺️ All letters</h3>
     <div class="pl-map">${FIDEL.map(b=>{ const fm=PLAN.familyMastery(b), cls=fm>=.6?"k":fm>0?"p":""; return `<div class="pl-cell ${cls} ${s.bases.includes(b)?"cur":""}"><span class="eth">${b}</span>${fm>=.6?"<i>⭐</i>":""}</div>`; }).join("")}</div>
@@ -201,22 +201,35 @@ function firstRunHello(rec){
   const s=PLAN.ensureWeek(), L=s.bases[0]||FIDEL[0], name=String(rec.name||"").replace(/[<>&"]/g,"");
   const d=frBox(`<img class="bee" src="bee.png" alt="">
     <div class="bubble">ሰላም <b>${name}</b>! 🐝<br>Your first letter today is:</div>
-    <div class="letter" id="frL">${L}</div><div class="p" style="margin-top:4px">Tap the letter to hear it 🔊</div>
-    <button class="big" id="frGo">▶ Let's go<span class="eth">· ${frT().go}</span></button>`);
-  setTimeout(()=>{ try{ say(name); }catch(e){} },300);
+    <div class="letter" id="frL">${L}</div><div class="p" style="margin-top:4px">Tap the letter to hear it again 🔊</div>
+    <button class="big" id="frGo">▶ Learn the sounds of <span class="eth">${L}</span><span class="eth">· ${frT().go}</span></button>`);
+  setTimeout(()=>{ try{ say(name).then(()=>say(L)); }catch(e){} },300);
   d.querySelector("#frL").onclick=()=>{ S.init(); say(L); };
   d.querySelector("#frGo").onclick=()=>{ S.init(); d.remove(); onFocusClosed=null;
-    PLAN.start({id:"meet",ico:"👀",t:"Meet the new letters"}); setTimeout(()=>{ onFocusClosed=()=>firstRunDone(rec,L); },400); };
+    window.frFinish=true; S.play("open"); openFocus(PLAN.lettersOf([L]).map(l=>({letter:l})),0); setTimeout(()=>{ onFocusClosed=()=>firstRunDone(rec,L); },400); };
 }
 function firstRunDone(rec,L){
   const name=String(rec.name||"").replace(/[<>&"]/g,"");
   const d=frBox(`<div style="font-size:84px;line-height:1">⭐</div>
     <div class="t1">${frT().great}</div><div class="t2">Great start, ${name}!</div>
-    <div class="p">Now practise on paper: print today's sheet for <b class="eth">${L}</b> and trace it with a pencil.<br><span class="eth">${frT().paper}</span></div>
-    <button class="big" id="frPrint">🖨️ Print today's sheet<span class="eth">· ${frT().print}</span></button>
-    <button class="big alt" id="frDone" style="margin-top:14px">✓ Done for today<span class="eth">· ${frT().done}</span></button>
+    <div class="p">You met <b class="eth">${L}</b> and its sounds. Have a printer? Print a sheet and trace it with a pencil.<br><span class="eth">${frT().paper}</span></div>
+    <button class="big" id="frDone">✓ Done for today · see you tomorrow<span class="eth">· ${frT().done}</span></button>
+    <button class="big alt" id="frPrint" style="margin-top:14px">🖨️ Print a practice sheet (optional)<span class="eth">· ${frT().print}</span></button>
     <div class="p" style="margin-top:16px;font-size:15px">Come back tomorrow: the 📅 tab shows the next step.</div>`);
-  try{ S.play("star"); confetti(); }catch(e){}
+  try{ S.play("star"); }catch(e){}
   d.querySelector("#frPrint").onclick=()=>{ d.remove(); renderPlan(); printSheet(L); };
   d.querySelector("#frDone").onclick=()=>{ d.remove(); go("plan",true); };
 }
+
+// "what now?" card at the top of the week tab
+function planNext(today){
+  const st=PLAN.daySteps(today), nx=st.find(x=>!PLAN.isDone(x.id));
+  const tm=PLAN.daySteps((today+1)%7)[0];
+  if(nx) return `<button class="pl-next" onclick="PLAN.start(PLAN.daySteps(${today}).find(x=>x.id==='${nx.id}'))"><small>👉 Next today</small><b>${nx.ico} ${nx.t}</b><i>▶</i></button>`;
+  return `<div class="pl-next done"><small>✓ Today is done!</small><b>Tomorrow: ${tm.ico} ${tm.t}</b></div>`;
+}
+(function(){ const st=document.createElement("style"); st.textContent=`
+.pl-next{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;margin:10px 0 4px;background:#fff7df;border:3px solid var(--honey,#E3A33B);border-radius:18px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+.pl-next small{grid-column:1;font-size:13px;color:#8a6a2a;font-weight:700} .pl-next b{grid-column:1;font-size:18px} .pl-next i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;color:var(--honey,#E3A33B)}
+.pl-next.done{background:#e9f8ee;border-color:#9fd8b0;cursor:default}
+.pl-days .pl-en{display:block;font-size:10px;opacity:.7;line-height:1}`; document.head.appendChild(st); })();

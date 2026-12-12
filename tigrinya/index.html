@@ -103,7 +103,7 @@
   .card .bigpic{font-size:110px;line-height:1.1}
   .card .big{font-family:"Eth";font-weight:900;font-size:min(40vw,170px);line-height:1.1;cursor:pointer}
   .card .bigword{font-family:"Eth";font-weight:700;font-size:34px;cursor:pointer}
-  .card .sound{font-size:24px;font-weight:700;color:var(--purple)}
+  .card .sound{font-size:24px;font-weight:700;color:var(--purple)} .fcount{font-size:15px;color:#888;margin-top:2px}
   .card .leginfo{margin:4px 0 10px;font-size:16px;color:var(--purple)}
   .speak{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 22px;margin:4px 0 10px;font:inherit;font-size:21px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
   .speak.none{background:#ddd;color:#888;box-shadow:0 4px 0 #bbb}
@@ -192,7 +192,7 @@
     <div class="bigpic" id="fPic"></div>
     <div class="big" id="fLetter"></div>
     <div class="bigword" id="fWord"></div>
-    <div class="sound" id="fSound"></div>
+    <div class="sound" id="fSound"></div><div class="fcount" id="fCount"></div>
     <div class="leginfo" id="fLegs"></div>
     <button class="speak" id="speakBtn">🔊 <span>ስማዕ</span></button>
     <div class="rec" id="recRow"><button id="recBtn">🎤 Record</button><button id="delBtn">🗑</button></div>
@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="25";
+const APP_VERSION="26";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -446,6 +446,8 @@ function showFocus(){
   const fl=document.getElementById("fLetter"); fl.textContent=l; fl.className=`big c${fIdx%3} pop`;
   document.getElementById("fWord").innerHTML=e.item?wordHtml(e.item.w):"";
   document.getElementById("fSound").textContent=soundOf(l);
+  document.getElementById("fCount").textContent=fList.length>1?`${fIdx+1} / ${fList.length}`:"";
+  const nb=document.getElementById("nextBtn"); nb.textContent=(window.frFinish&&fIdx===fList.length-1)?"⭐":"▶";
   document.getElementById("fLegs").innerHTML=n?`<span class="eth">${NUM[n]} እግሪ</span> ${legIcons(n)}`:"";
   refreshRec();
   if(S.auto) setTimeout(()=>{ if(e.item){ sayAll(fFirst==="word"?[e.item.w,l]:[l,e.item.w]); } else say(l); },220);
@@ -460,7 +462,7 @@ function refreshRec(){
 document.getElementById("speakBtn").onclick=()=>{ const e=fList[fIdx]; (e.item?sayAll([e.item.w,e.letter]):say(e.letter)).then(d=>{ if(d===0) S.play("tap"); }); };
 document.getElementById("fLetter").onclick=()=>{ flash(document.getElementById("fLetter")); say(fList[fIdx].letter); };
 document.getElementById("fWord").onclick=()=>{ const e=fList[fIdx]; if(e.item) say(e.item.w); };
-const step=d=>{ S.play("tab"); fIdx=(fIdx+d+fList.length)%fList.length; showFocus(); };
+const step=d=>{ if(window.frFinish&&d>0&&fIdx===fList.length-1){ window.frFinish=false; closeFocus(); return; } S.play("tab"); fIdx=(fIdx+d+fList.length)%fList.length; showFocus(); };
 document.getElementById("prevBtn").onclick=()=>step(-1);
 document.getElementById("nextBtn").onclick=()=>step(1);
 const closeFocus=()=>{ stopRec(); stopVoice(); ov.classList.remove("open"); if(typeof onFocusClosed==="function"){ const f=onFocusClosed; onFocusClosed=null; setTimeout(f,250); } };
@@ -731,13 +733,13 @@ function choosePlayer(id){ PLAYER=id; try{ localStorage.setItem("ti_player",JSON
 function playerEditor(p,onDone){
   const isNew=!p; p=p||{id:"k"+Date.now(),name:"",age:5,sex:"girl",fig:"girl-braids"};
   const ov=document.createElement("div"); ov.className="overlay open"; let age=p.age, sex=p.sex, fig=p.fig, lv=p.level||"";
-  ov.innerHTML=`<div class="card"><button class="close">×</button><h3 style="margin:0 0 8px">${isNew?"➕":"✏️"} 🧒</h3>
+  ov.innerHTML=`<div class="card"><button class="close">×</button><h3 style="margin:0 0 8px">${isNew?"➕ Add your child":"✏️ Edit"}</h3>
     <input type="text" id="peName" value="${p.name}" placeholder="Child's first name" style="width:100%;font-family:Eth,Fredoka;font-size:26px;padding:8px;border-radius:12px;border:2px solid #ddd;-webkit-user-select:text;user-select:text">
-    <div class="hint" style="margin-top:8px">Age (sets the starting level)</div><div class="pe-ages">${[3,4,5,6,7,8,9,10].map(a=>`<button data-a="${a}">${a}</button>`).join("")}</div>
+    <div class="hint" style="margin-top:8px">Age (sets the starting level)</div><div class="pe-ages">${[3,4,5,6,7,8,9].map(a=>`<button data-a="${a}">${a}${a===9?"+":""}</button>`).join("")}</div>
     <div class="pe-sex"><button data-s="girl">👧</button><button data-s="boy">👦</button></div>
     <div class="fig-pick" id="peFig"></div>
-    <div class="hint" id="peLv"></div>
-    <div class="row" style="margin-top:10px"><button class="btn alt" id="peOk">✓</button>${isNew?"":`<button class="btn" id="peDel" style="background:#eee;box-shadow:0 4px 0 #ccc">🗑️</button>`}</div>
+    <div class="hint" id="peLv" ${isNew?"hidden":""}></div>
+    <div class="row" style="margin-top:10px"><button class="btn alt" id="peOk" ${isNew?'style="width:100%;font-size:20px"':""}>${isNew?"✓ Save &amp; start · ንጀምር":"✓"}</button>${isNew?"":`<button class="btn" id="peDel" style="background:#eee;box-shadow:0 4px 0 #ccc">🗑️</button>`}</div>
     <div class="note">Saved only on this device.</div></div>`;
   document.body.appendChild(ov);
   const figs=["girl-braids","girl-pigtails","woman","man","man-cap","man-kufi"], fp=ov.querySelector("#peFig");
