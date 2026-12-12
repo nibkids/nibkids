@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nib Kids — learn to read and write fidel</title>
+<meta name="description" content="Free apps that help children learn to read and write Amharic and Tigrinya letters, with sounds, games and paper practice. No accounts, nothing leaves the device.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Fr;font-weight:700;src:url(fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Eth;font-weight:900;src:url(noto-sans-ethiopic-ethiopic-900-normal.woff2) format("woff2")}
+:root{--honey:#E3A33B;--ink:#3B2416;--cream:#FBF6EE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.eth{font-family:Eth,sans-serif;font-weight:900}
+header{text-align:center;padding:48px 16px 24px}
+header img{width:180px;height:auto}
+h1{font:700 clamp(40px,9vw,64px)/1.05 Fr,system-ui,sans-serif;margin:8px 0 6px}
+h1 .k{color:var(--honey)}
+header p{max-width:34em;margin:0 auto;color:#6b5443}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px;margin:12px auto 0;padding:0 16px}
+.door{display:block;text-decoration:none;color:var(--ink);background:#fff;border:4px solid var(--honey);border-radius:28px;padding:24px;text-align:center;box-shadow:0 8px 0 #d9952c;transition:transform .15s}
+.door:hover,.door:focus-visible{transform:translateY(-3px)}
+.door:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.door .eth{display:block;font-size:clamp(30px,7vw,40px);color:#B5542D;line-height:1.2}
+.door b{display:block;font:700 22px Fr,system-ui,sans-serif;margin-top:6px}
+.door small{display:block;color:#6b5443;margin-top:4px}
+.feat{max-width:760px;margin:40px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.feat div{background:#F1E6D6;border-radius:18px;padding:16px}
+.feat b{display:block;font:700 18px Fr,system-ui,sans-serif}
+footer{text-align:center;color:#6b5443;font-size:15px;padding:40px 16px 48px}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<img src="bee.png" alt="Nib the bee, writing with a fountain pen">
+<h1>Nib <span class="k">Kids</span></h1>
+<p>Free apps that help children read and write their language, one letter at a time. Made by a dad for his daughters.</p>
+</header>
+<nav class="doors" aria-label="Choose a language">
+<a class="door" href="amharic/"><span class="eth">ፊደል እንማር</span><b>Amharic</b><small>ንብ · learn the Amharic letters</small></a>
+<a class="door" href="tigrinya/"><span class="eth">ፊደላት ብእግሮም</span><b>Tigrinya</b><small>ንህቢ · learn the Tigrinya letters</small></a>
+</nav>
+<section class="feat" aria-label="What is inside">
+<div><b>Hear every letter</b>Tap a letter and hear it, with animals and body parts as words.</div>
+<div><b>Paper and screen</b>Print practice sheets, write on paper, and check with a photo.</div>
+<div><b>A plan every week</b>A few new letters each week, games and review, stars from Nib.</div>
+<div><b>Private and free</b>No accounts, no ads, nothing leaves the device.</div>
+</section>
+<footer>
+<p>Install it like an app: open a language, then “Add to Home Screen”.</p>
+<p><a href="privacy.html">Privacy</a> · hello@nibkids.com</p>
+</footer>
+</body>
+</html>
