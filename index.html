@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nib Kids · ንብ — learn to read and write Amharic and Tigrinya</title>
-<meta name="description" content="Free apps that help children read and write Amharic and Tigrinya, one letter at a time. Weekly plans, printable practice sheets, less screen. No accounts, nothing leaves the device.">
+<meta name="description" content="Free apps that help children read and write Amharic and Tigrinya, one letter at a time. Weekly plans and printable practice sheets, so less screen time. No accounts, nothing leaves the device.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){var l=null;try{l=localStorage.getItem("nib-lang")}catch(e){}
+if(!l){var n=(navigator.languages||[navigator.language||""]).join(",");l=/(^|,)(am|ti)\b/i.test(n)?"am":"en"}
+document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l})();</script>
 <style>
 @font-face{font-family:Fr;font-weight:700;src:url(fredoka-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Eth;font-weight:900;src:url(noto-sans-ethiopic-ethiopic-900-normal.woff2) format("woff2")}
@@ -14,144 +17,165 @@
 @font-face{font-family:EthT;font-weight:700;src:url(amharic/fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2) format("woff2")}
 :root{--honey:#E3A33B;--ink:#3B2416;--cream:#FBF6EE;--soft:#6b5443;--sand:#F1E6D6;--rust:#B5542D}
 *{box-sizing:border-box}
+html[data-lang=en] .am{display:none!important}
+html[data-lang=am] .en{display:none!important}
+html[data-lang=am] body{font-family:EthT,"Noto Sans Ethiopic",Kefa,system-ui,sans-serif;font-size:18px;line-height:1.7}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.eth,.am{font-family:EthT,Eth,"Noto Sans Ethiopic","Kefa",sans-serif}
-.am{display:block;font-size:18px;line-height:1.7}
-.en{display:block;color:var(--soft);font-size:16px;margin-top:4px}
-header{text-align:center;padding:40px 16px 18px}
-header img{width:min(280px,72vw);height:auto;display:block;margin:0 auto}
+.eth{font-family:Eth,"Noto Sans Ethiopic",sans-serif;font-weight:900}
+.top{display:flex;justify-content:flex-end;padding:12px 14px 0}
+.toggle{display:inline-flex;background:#fff;border:2px solid var(--sand);border-radius:999px;padding:3px}
+.toggle button{font:600 15px system-ui,sans-serif;border:0;background:none;color:var(--soft);padding:6px 14px;border-radius:999px;cursor:pointer}
+.toggle button.on{background:var(--honey);color:#fff}
+.toggle button:focus-visible{outline:3px solid var(--ink)}
+.toggle .eth{font-weight:700;font-family:EthT,Eth,sans-serif}
+header{text-align:center;padding:8px 16px 14px}
+header img{width:min(260px,66vw);height:auto;display:block;margin:0 auto}
 h1{margin:0}
-.lead{max-width:36em;margin:14px auto 0}
-.lead .am{font-size:20px;font-weight:700}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px;margin:18px auto 0;padding:0 16px}
-.door{display:block;text-decoration:none;color:var(--ink);background:#fff;border:4px solid var(--honey);border-radius:28px;padding:22px;text-align:center;box-shadow:0 8px 0 #d9952c;transition:transform .15s}
-.door:hover,.door:focus-visible{transform:translateY(-3px)}
+.lead{max-width:30em;margin:10px auto 0;font-size:19px;font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:760px;margin:16px auto 0;padding:0 16px}
+.door{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#fff;border:4px solid var(--honey);border-radius:26px;padding:16px 18px;box-shadow:0 7px 0 #d9952c;transition:transform .12s}
+.door:active{transform:translateY(4px);box-shadow:0 3px 0 #d9952c}
 .door:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
-.door .big{display:block;font-family:Eth,sans-serif;font-weight:900;font-size:clamp(30px,7vw,40px);color:var(--rust);line-height:1.2}
-.door b{display:block;font:700 22px Fr,system-ui,sans-serif;margin-top:6px}
-.door small{display:block;color:var(--soft);margin-top:4px}
-section{max-width:760px;margin:44px auto 0;padding:0 16px}
-h2{text-align:center;margin:0 0 14px;line-height:1.25}
-h2 .am{font-family:Eth,sans-serif;font-weight:900;font-size:28px}
-h2 .en{font:700 20px Fr,system-ui,sans-serif;color:var(--honey);margin-top:2px}
-.card{background:#fff;border:3px solid var(--sand);border-radius:22px;padding:18px 20px}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.door .txt{flex:1;text-align:left}
+.door .big{display:block;font-family:Eth,sans-serif;font-weight:900;font-size:clamp(26px,6.5vw,34px);color:var(--rust);line-height:1.2}
+.door b{display:block;font:700 19px Fr,system-ui,sans-serif;margin-top:2px}
+.door .go{flex:none;background:var(--honey);color:#fff;font:700 17px Fr,system-ui,sans-serif;border-radius:999px;padding:10px 16px;white-space:nowrap}
+.free{text-align:center;color:var(--soft);font-size:15px;margin:14px 16px 0}
+section{max-width:760px;margin:40px auto 0;padding:0 16px}
+h2{text-align:center;margin:0 0 6px;font:700 26px/1.25 Fr,system-ui,sans-serif}
+html[data-lang=am] h2{font-family:Eth,sans-serif;font-weight:900}
+.sub{text-align:center;color:var(--soft);max-width:32em;margin:0 auto 16px}
+.card{background:#fff;border:3px solid var(--sand);border-radius:22px;padding:16px 18px}
+.hook{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center}
+.hook figure{margin:0;transform:rotate(-3deg)}
+.hook figure img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(59,36,22,.18);background:#fff}
+.hook ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hook li{background:#fff;border:3px solid var(--sand);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.hook li .i{font-size:26px;flex:none}
+@media (max-width:560px){.hook{grid-template-columns:1fr}.hook figure{max-width:230px;margin:0 auto}}
+.week{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:18px;-webkit-overflow-scrolling:touch}
+.day{flex:0 0 96px;scroll-snap-align:start;background:#fff;border:2px solid var(--sand);border-radius:16px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.3}
+.day .d{font-weight:700;font-size:14px;display:block}
+.day .i{font-size:26px;display:block;margin:4px 0}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .why .card{text-align:center}
-.why .ico{font-size:40px;line-height:1}
-.why .word{font-family:Eth,sans-serif;font-weight:900;font-size:30px;display:block;margin:4px 0}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 4px}
-.day{background:#fff;border:2px solid var(--sand);border-radius:14px;padding:8px 4px;text-align:center;font-size:13px;line-height:1.3}
-.day .d{font-family:EthT,Eth,sans-serif;font-weight:700;font-size:14px;display:block}
-.day .i{font-size:24px;display:block;margin:4px 0}
-.day .de{color:var(--soft);font-size:12px}
-@media (max-width:560px){.week{grid-template-columns:repeat(4,1fr)}}
-.paper{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
-.paper .card{padding:14px 16px}
-.paper .ico{font-size:28px}
+.why .ico{font-size:38px;line-height:1}
+.why .word{font-family:Eth,Fr,sans-serif;font-weight:900;font-size:28px;display:block;margin:4px 0}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .feat .card{background:var(--sand);border:0}
-.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.inst-grid .card.me{border-color:var(--honey)}
-.inst-grid .card>b{font:700 19px Fr,system-ui,sans-serif;display:block;margin-bottom:6px}
-.inst ol{margin:0;padding-left:22px}.inst li{margin:6px 0}
-.note{text-align:center;margin-top:12px}
-footer{text-align:center;color:var(--soft);font-size:15px;padding:44px 16px 48px}
+.feat b{display:block}
+details.inst{background:#fff;border:3px solid var(--sand);border-radius:22px;padding:14px 18px}
+details.inst summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.inst summary::-webkit-details-marker{display:none}
+details.inst summary::after{content:"＋";color:var(--honey);font-size:22px}
+details.inst[open] summary::after{content:"－"}
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.inst-grid>div{border:2px solid var(--sand);border-radius:16px;padding:12px 14px}
+.inst-grid>div.me{border-color:var(--honey)}
+.inst-grid b.h{font:700 18px Fr,system-ui,sans-serif;display:block}
+.inst ol{margin:6px 0 0;padding-left:22px}.inst li{margin:4px 0}
+footer{text-align:center;color:var(--soft);font-size:15px;padding:40px 16px 48px}
 footer a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="top"><div class="toggle" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="am"><span class="eth">አማርኛ</span></button></div></div>
+
 <header>
 <h1><img src="logo.png" alt="ንብ Nib Kids — Nib the bee writing ሀ ሁ with a fountain pen"></h1>
-<div class="lead">
-<span class="am">ልጆች አማርኛና ትግርኛ ማንበብና መጻፍ እንዲማሩ የሚረዱ ነፃ መተግበሪያዎች፤ ፊደል በፊደል።</span>
-<span class="en" lang="en">Free apps that help children read and write Amharic and Tigrinya, one letter at a time.</span>
-</div>
+<p class="lead"><span class="en">Free apps that help children read and write Amharic and Tigrinya, one letter at a time.</span><span class="am">ልጆች አማርኛና ትግርኛ ማንበብና መጻፍ የሚማሩባቸው ነፃ መተግበሪያዎች፤ ፊደል በፊደል።</span></p>
 </header>
 
-<nav class="doors" aria-label="Choose a language · ቋንቋ ይምረጡ">
-<a class="door" href="amharic/"><span class="big">ፊደል እንማር</span><b>Amharic · አማርኛ</b><small>ንብ · learn the Amharic letters</small></a>
-<a class="door" href="tigrinya/"><span class="big">ፊደላት ብእግሮም</span><b>Tigrinya · ትግርኛ</b><small>ንህቢ · learn the Tigrinya letters</small></a>
+<nav class="doors" aria-label="Choose a language">
+<a class="door" href="amharic/"><span class="txt"><span class="big">ፊደል እንማር</span><b><span class="en">Amharic</span><span class="am">አማርኛ</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span></span></a>
+<a class="door" href="tigrinya/"><span class="txt"><span class="big">ፊደላት ብእግሮም</span><b><span class="en">Tigrinya</span><span class="am">ትግርኛ</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span></span></a>
 </nav>
+<p class="free"><span class="en">Free · no account · no ads · works offline</span><span class="am">ነፃ · መለያ የለም · ማስታወቂያ የለም · ያለ ኢንተርኔት ይሠራል</span></p>
+
+<section aria-labelledby="paperH">
+<h2 id="paperH"><span class="en">Less screen, more paper</span><span class="am">ትንሽ ስክሪን፣ ብዙ ወረቀት</span></h2>
+<p class="sub"><span class="en">The phone shows and sounds the letters. The writing happens with paper and pencil.</span><span class="am">ስልኩ ፊደሉን ያሳያል፣ ድምፁንም ያሰማል። መጻፉ ግን በወረቀትና በእርሳስ ነው።</span></p>
+<div class="hook">
+<figure><img src="sheet.jpg" width="520" height="678" alt="A printed practice sheet for the letter ሀ" loading="lazy"></figure>
+<ul>
+<li><span class="i">🖨️</span><span><span class="en">Print the whole week's practice sheets in one go.</span><span class="am">የሳምንቱን የጽሕፈት ወረቀቶች በአንድ ጊዜ ያትሙ።</span></span></li>
+<li><span class="i">✏️</span><span><span class="en">Write with a pencil, then colour the picture page.</span><span class="am">በእርሳስ ይጻፉ፣ ከዚያ የስዕሉን ገጽ ቀለም ይቀቡ።</span></span></li>
+<li><span class="i">📷</span><span><span class="en">Take a photo: Nib checks it and gives a star.</span><span class="am">ፎቶ ያንሱ፤ ንቧ ጽሕፈቱን አርማ ኮከብ ትሰጣለች።</span></span></li>
+</ul>
+</div>
+<div class="week" aria-label="A week with Nib">
+<div class="day"><span class="d"><span class="en">Mon</span><span class="am">ሰኞ</span></span><span class="i">👀</span><span class="en">Meet &amp; trace</span><span class="am">ተዋወቅ፣ ተከተል</span></div>
+<div class="day"><span class="d"><span class="en">Tue</span><span class="am">ማክሰኞ</span></span><span class="i">🖨️</span><span class="en">Print &amp; write</span><span class="am">አትም፣ ጻፍ</span></div>
+<div class="day"><span class="d"><span class="en">Wed</span><span class="am">ረቡዕ</span></span><span class="i">🦁</span><span class="en">Words &amp; colour</span><span class="am">ቃላትና ቀለም</span></div>
+<div class="day"><span class="d"><span class="en">Thu</span><span class="am">ሐሙስ</span></span><span class="i">👂</span><span class="en">Listen &amp; play</span><span class="am">ስማ፣ ተጫወት</span></div>
+<div class="day"><span class="d"><span class="en">Fri</span><span class="am">ዓርብ</span></span><span class="i">🔁</span><span class="en">Review</span><span class="am">ክለሳ</span></div>
+<div class="day"><span class="d"><span class="en">Sat</span><span class="am">ቅዳሜ</span></span><span class="i">🎨</span><span class="en">Colour on paper</span><span class="am">በወረቀት ቀለም</span></div>
+<div class="day"><span class="d"><span class="en">Sun</span><span class="am">እሑድ</span></span><span class="i">⭐</span><span class="en">Stars of the week</span><span class="am">የሳምንቱ ኮከቦች</span></div>
+</div>
+</section>
 
 <section aria-labelledby="whyH">
-<h2 id="whyH"><span class="am">ለምን ንብ?</span><span class="en" lang="en">Why Nib?</span></h2>
+<h2 id="whyH"><span class="en">Why “Nib”?</span><span class="am">ለምን «ንብ» ተባለ?</span></h2>
 <div class="why">
 <div class="card"><div class="ico">🐝</div><span class="word">ንብ</span>
-<span class="am">ንብ ማለት bee ነው። ከአበባ ወደ አበባ እየበረረች ማር ትሠራለች፤ ልጆችም ፊደል በፊደል ቋንቋቸውን ይሰበስባሉ።</span>
-<span class="en" lang="en">ንብ means bee. She flies from flower to flower making honey; children gather their language the same way, letter by letter.</span></div>
+<span class="en">ንብ means bee. A bee gathers nectar flower by flower to make honey; children build their language letter by letter.</span>
+<span class="am">ንብ ከአበባ አበባ እየቀሰመች ማር እንደምትሠራ ሁሉ፣ ልጆችም ፊደል በፊደል ቋንቋቸውን ይገነባሉ።</span></div>
 <div class="card"><div class="ico">🖋️</div><span class="word">Nib</span>
-<span class="am">በእንግሊዝኛ nib የብዕር ጫፍ ነው፤ የምንጽፍበት ክፍል። ንባብ ብቻ ሳይሆን መጻፍም።</span>
-<span class="en" lang="en">In English a nib is the tip of a pen, the part that writes. Not only reading, but writing too.</span></div>
-<div class="card"><div class="ico">🍯</div><span class="word">ማር</span>
-<span class="am">ኢትዮጵያ ከአፍሪካ ብዙ ማር የምታመርት ሀገር ናት። ልጆች በሚማሩት ልክ ንቧ ኮከብ ትጥላላቸዋለች።</span>
-<span class="en" lang="en">Ethiopia makes more honey than any other country in Africa. In the app, Nib the bee drops a star for every bit of progress.</span></div>
+<span class="en">In English a nib is the writing tip of a pen. We care about writing, not only reading.</span>
+<span class="am">«Nib» በእንግሊዝኛ የብዕር መጻፊያ ጫፍ ነው። ትኩረታችን ንባብ ብቻ ሳይሆን መጻፍም ጭምር ነው።</span></div>
+<div class="card"><div class="ico">⭐</div><span class="word"><span class="en">Stars</span><span class="am">ኮከብ</span></span>
+<span class="en">Every step forward earns a star from Nib the bee.</span>
+<span class="am">ልጆች በተማሩ ቁጥር ንቧ ኮከብ ትሸልማቸዋለች።</span></div>
 </div>
 </section>
 
 <section aria-labelledby="aimH">
-<h2 id="aimH"><span class="am">ዓላማችን፦ ቋንቋና ሥር</span><span class="en" lang="en">Our aim: language and roots</span></h2>
+<h2 id="aimH"><span class="en">Our aim: language and roots</span><span class="am">ዓላማችን፦ ቋንቋና ሥር</span></h2>
 <div class="card">
-<span class="am">ከሀገር ውጭ የሚያድጉ ልጆች የቤተሰባቸውን ቋንቋ እንዲያነቡና እንዲጽፉ፤ ከአያቶቻቸው ጋር እንዲያወሩ፣ የራሳቸውን ስም በፊደል እንዲጽፉ፣ ከሥራቸው ጋር እንዲተሳሰሩ።</span>
-<span class="en" lang="en">For children growing up far from Ethiopia and Eritrea: to read and write their family's language, talk with their grandparents, write their own name in fidel, and stay close to their roots.</span>
-</div>
-</section>
-
-<section aria-labelledby="paperH">
-<h2 id="paperH"><span class="am">ትንሽ ስክሪን፣ ብዙ ወረቀት</span><span class="en" lang="en">Less screen, more paper</span></h2>
-<div class="card">
-<span class="am">በየሳምንቱ ጥቂት አዳዲስ ፊደላት፣ በየቀኑ አጭር ተግባር። ስልኩ ያስተምራል፤ መጻፉ ግን በወረቀትና በእርሳስ ነው።</span>
-<span class="en" lang="en">A few new letters each week and a short task each day. The phone shows and sounds the letters; the writing happens with paper and pencil.</span>
-<div class="week" aria-label="A week with Nib">
-<div class="day"><span class="d">ሰኞ</span><span class="i">👀</span><span class="de" lang="en">Meet &amp; trace</span></div>
-<div class="day"><span class="d">ማክሰኞ</span><span class="i">🖨️</span><span class="de" lang="en">Print &amp; write</span></div>
-<div class="day"><span class="d">ረቡዕ</span><span class="i">🦁</span><span class="de" lang="en">Words &amp; colour</span></div>
-<div class="day"><span class="d">ሐሙስ</span><span class="i">👂</span><span class="de" lang="en">Listen &amp; play</span></div>
-<div class="day"><span class="d">ዓርብ</span><span class="i">🔁</span><span class="de" lang="en">Review</span></div>
-<div class="day"><span class="d">ቅዳሜ</span><span class="i">🎨</span><span class="de" lang="en">Colour on paper</span></div>
-<div class="day"><span class="d">እሑድ</span><span class="i">⭐</span><span class="de" lang="en">Stars of the week</span></div>
-</div>
-</div>
-<div class="paper">
-<div class="card"><div class="ico">🖨️</div><span class="am">የሳምንቱን የጽሕፈት ወረቀቶች በአንድ ጊዜ ያትሙ።</span><span class="en" lang="en">Print the whole week's practice sheets in one go.</span></div>
-<div class="card"><div class="ico">✏️</div><span class="am">በእርሳስ ይጻፉ፣ ስዕሉን ቀለም ይቀቡ።</span><span class="en" lang="en">Write with a pencil, colour the picture page.</span></div>
-<div class="card"><div class="ico">📷</div><span class="am">ፎቶ ያንሱ፤ ንቧ ትፈትሻለች፣ ኮከብም ትሰጣለች።</span><span class="en" lang="en">Take a photo: Nib checks it and gives a star.</span></div>
+<span class="en">For children growing up far from Ethiopia and Eritrea: to read and write their family's language, talk with their grandparents, write their own name in fidel, and stay close to their roots.</span>
+<span class="am">ከሀገር ርቀው የሚያድጉ ልጆች የቤተሰባቸውን ቋንቋ እንዲያነቡና እንዲጽፉ፣ ከአያቶቻቸው ጋር እንዲያወሩ፣ ስማቸውን በፊደል እንዲጽፉ፣ ከሥረ-መሠረታቸው ጋር እንዲተሳሰሩ።</span>
 </div>
 </section>
 
 <section aria-labelledby="featH">
-<h2 id="featH"><span class="am">ውስጡ ምን አለ?</span><span class="en" lang="en">What is inside</span></h2>
+<h2 id="featH"><span class="en">What's in the app</span><span class="am">መተግበሪያው ምን ይዟል?</span></h2>
 <div class="feat">
-<div class="card"><span class="am">እያንዳንዱን ፊደል ይስሙ፤ ከእንስሳትና ከሰውነት ክፍሎች ጋር።</span><span class="en" lang="en">Hear every letter, with animals and body parts as words.</span></div>
-<div class="card"><span class="am">ጨዋታዎች፦ ስማና ምረጥ፣ አዛምድ፣ ጥንድ ፈልግ፣ ቃላት።</span><span class="en" lang="en">Games: listen &amp; pick, match, memory, crossword.</span></div>
-<div class="card"><span class="am">ለእያንዳንዱ ልጅ የራሱ መገለጫና ደረጃ።</span><span class="en" lang="en">A profile and level for each child.</span></div>
-<div class="card"><span class="am">ነፃ ነው። መለያ የለም፣ ማስታወቂያ የለም፣ ምንም ነገር ከስልኩ አይወጣም።</span><span class="en" lang="en">Free. No accounts, no ads, nothing leaves the device.</span></div>
+<div class="card"><span class="en">Hear every letter, with animals and body parts as words.</span><span class="am">እያንዳንዱን ፊደል ይስሙ፤ ከእንስሳትና ከሰውነት ክፍሎች ስሞች ጋር።</span></div>
+<div class="card"><span class="en">Games: listen &amp; pick, match, memory, crossword.</span><span class="am">ጨዋታዎች፦ ሰምቶ መምረጥ፣ ማዛመድ፣ ጥንድ መፈለግ፣ የቃላት ጨዋታ።</span></div>
+<div class="card"><span class="en">A profile and level for each child.</span><span class="am">ለእያንዳንዱ ልጅ የራሱ መገለጫና ደረጃ።</span></div>
+<div class="card"><span class="en">Private: no accounts, no ads, nothing leaves the device.</span><span class="am">ግላዊ ነው፦ መለያ የለም፣ ማስታወቂያ የለም፣ ምንም መረጃ ከስልኩ አይወጣም።</span></div>
 </div>
 </section>
 
-<section class="inst" aria-labelledby="instH">
-<h2 id="instH"><span class="am">በስልክዎ ላይ ይጫኑት</span><span class="en" lang="en">Put it on your phone like an app</span></h2>
-<p class="note"><span class="am">ከመተግበሪያ መደብር አያስፈልግም። መጀመሪያ ከላይ አማርኛ ወይም ትግርኛ ይንኩ፣ ከዚያ፦</span><span class="en" lang="en">No app store needed. First tap Amharic or Tigrinya above, then:</span></p>
+<section>
+<details class="inst">
+<summary><span><span class="en">📲 Keep it on your phone like an app</span><span class="am">📲 እንደ መተግበሪያ በስልክዎ ላይ ያስቀምጡት</span></span></summary>
+<p style="margin:10px 0 0;color:var(--soft)"><span class="en">No app store needed. Open Amharic or Tigrinya first, then:</span><span class="am">ከመተግበሪያ መደብር ማውረድ አያስፈልግዎትም። መጀመሪያ አማርኛ ወይም ትግርኛ ይክፈቱ፣ ከዚያ፦</span></p>
 <div class="inst-grid">
-<div class="card" id="iosBox"><b>iPhone / iPad</b><ol>
-<li><span class="am">ገጹን በ <b>Safari</b> ይክፈቱ</span><span class="en" lang="en">Open the page in Safari</span></li>
-<li><span class="am"><b>Share</b> (ቀስት ያለው ካሬ) ይንኩ</span><span class="en" lang="en">Tap Share (the square with an arrow)</span></li>
-<li><span class="am"><b>Add to Home Screen</b> ይንኩ</span><span class="en" lang="en">Tap Add to Home Screen</span></li>
-<li><span class="am"><b>Open as Web App</b> እንደበራ ይተዉ፣ <b>Add</b> ይንኩ</span><span class="en" lang="en">Keep Open as Web App on, tap Add</span></li></ol></div>
-<div class="card" id="andBox"><b>Android</b><ol>
-<li><span class="am">ገጹን በ <b>Chrome</b> ይክፈቱ</span><span class="en" lang="en">Open the page in Chrome</span></li>
-<li><span class="am">ከላይ በቀኝ ያለውን <b>⋮</b> ይንኩ</span><span class="en" lang="en">Tap the ⋮ menu (top right)</span></li>
-<li><span class="am"><b>Add to Home screen</b>፣ ከዚያ <b>Install</b> ይንኩ</span><span class="en" lang="en">Tap Add to Home screen, then Install</span></li>
-<li><span class="am">የንቧን ምልክት በስልክዎ ላይ ያገኛሉ</span><span class="en" lang="en">Find the bee icon on your home screen</span></li></ol></div>
+<div id="iosBox"><b class="h">iPhone / iPad</b><ol>
+<li><span class="en">Open the page in <b>Safari</b></span><span class="am">ገጹን በ <b>Safari</b> ይክፈቱ</span></li>
+<li><span class="en">Tap <b>Share</b> (square with an arrow)</span><span class="am"><b>Share</b> (ቀስት ያለበት ካሬ) ይንኩ</span></li>
+<li><span class="en">Tap <b>Add to Home Screen</b></span><span class="am"><b>Add to Home Screen</b> ይንኩ</span></li>
+<li><span class="en">Keep <b>Open as Web App</b> on, tap <b>Add</b></span><span class="am"><b>Open as Web App</b> እንደበራ ይተዉት፣ <b>Add</b> ይንኩ</span></li></ol></div>
+<div id="andBox"><b class="h">Android</b><ol>
+<li><span class="en">Open the page in <b>Chrome</b></span><span class="am">ገጹን በ <b>Chrome</b> ይክፈቱ</span></li>
+<li><span class="en">Tap the <b>⋮</b> menu (top right)</span><span class="am">ከላይ በቀኝ ያለውን <b>⋮</b> ይንኩ</span></li>
+<li><span class="en">Tap <b>Add to Home screen</b>, then <b>Install</b></span><span class="am"><b>Add to Home screen</b>፣ ከዚያ <b>Install</b> ይንኩ</span></li>
+<li><span class="en">Find the bee icon on your home screen</span><span class="am">የንቧን ምልክት በስልክዎ ላይ ያገኙታል</span></li></ol></div>
 </div>
-<p class="note"><span class="am">አንዴ ከተጫነ ያለ ኢንተርኔት ይሠራል።</span><span class="en" lang="en">Once installed it works offline. On a computer, Chrome or Edge shows an install button in the address bar.</span></p>
+</details>
 </section>
-<script>(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),an=/Android/.test(u);
-var me=ios?"iosBox":an?"andBox":null; if(me){var el=document.getElementById(me); el.classList.add("me"); el.parentNode.insertBefore(el,el.parentNode.firstChild);}})();</script>
 
 <footer>
-<p><span class="am">አንድ አባት ለሴት ልጆቹ የሠራው።</span><span class="en" lang="en">Made by a dad for his daughters.</span></p>
-<p><a href="privacy.html">Privacy</a> · hello@nibkids.com</p>
+<p><span class="en">Made by a dad for his daughters.</span><span class="am">አንድ አባት ለሴት ልጆቹ የሠራው።</span></p>
+<p><a href="privacy.html"><span class="en">Privacy</span><span class="am">ግላዊነት</span></a> · hello@nibkids.com</p>
 </footer>
+<script>(function(){var h=document.documentElement,bs=document.querySelectorAll(".toggle button");
+function set(l){h.setAttribute("data-lang",l);h.lang=l;bs.forEach(function(b){var on=b.dataset.l===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});try{localStorage.setItem("nib-lang",l)}catch(e){}}
+bs.forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+bs.forEach(function(b){var on=b.dataset.l===h.getAttribute("data-lang");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),an=/Android/.test(u);
+var me=ios?"iosBox":an?"andBox":null;if(me){var el=document.getElementById(me);el.classList.add("me");el.parentNode.insertBefore(el,el.parentNode.firstChild)}})();</script>
 </body>
 </html>
