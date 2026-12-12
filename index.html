@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){var l=null;try{l=localStorage.getItem("nib-lang")}catch(e){}
-if(!l){var n=(navigator.languages||[navigator.language||""]).join(",");l=/(^|,)ti\b/i.test(n)?"ti":/(^|,)am\b/i.test(n)?"am":"en"}
+if(!l){var n=(navigator.languages||[navigator.language||""]).join(",");l=/(^|,)ti\b/i.test(n)?"ti":/(^|,)da\b/i.test(n)?"da":/(^|,)am\b/i.test(n)?"am":"en"}
 document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l})();</script>
 <style>
 @font-face{font-family:Fr;font-weight:700;src:url(fredoka-latin-700-normal.woff2) format("woff2")}
@@ -17,15 +17,13 @@ document.documentElement.setAttribute("data-lang",l);document.documentElement.la
 @font-face{font-family:EthT;font-weight:700;src:url(amharic/fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2) format("woff2")}
 :root{--honey:#E3A33B;--ink:#3B2416;--cream:#FBF6EE;--soft:#6b5443;--sand:#F1E6D6;--rust:#B5542D}
 *{box-sizing:border-box}
-html[data-lang=en] .am,html[data-lang=en] .ti{display:none!important}
-html[data-lang=am] .en,html[data-lang=am] .ti{display:none!important}
-html[data-lang=ti] .en,html[data-lang=ti] .am{display:none!important}
+html:not([data-lang=en]) .en,html:not([data-lang=am]) .am,html:not([data-lang=ti]) .ti,html:not([data-lang=da]) .da{display:none!important}
 html[data-lang=am] body,html[data-lang=ti] body{font-family:EthT,"Noto Sans Ethiopic",Kefa,system-ui,sans-serif;font-size:18px;line-height:1.7}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 .eth{font-family:Eth,"Noto Sans Ethiopic",sans-serif;font-weight:900}
 .top{display:flex;justify-content:flex-end;padding:12px 14px 0}
 .toggle{display:inline-flex;background:#fff;border:2px solid var(--sand);border-radius:999px;padding:3px}
-.toggle button{font:600 15px system-ui,sans-serif;border:0;background:none;color:var(--soft);padding:6px 11px;border-radius:999px;cursor:pointer}
+.toggle button{font:600 15px system-ui,sans-serif;border:0;background:none;color:var(--soft);padding:6px 9px;border-radius:999px;cursor:pointer}
 .toggle button.on{background:var(--honey);color:#fff}
 .toggle button:focus-visible{outline:3px solid var(--ink)}
 .toggle .eth{font-weight:700;font-family:EthT,Eth,sans-serif}
@@ -92,101 +90,101 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="top"><div class="toggle" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="am"><span class="eth">አማርኛ</span></button><button type="button" data-l="ti"><span class="eth">ትግርኛ</span></button></div></div>
+<div class="top"><div class="toggle" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="am"><span class="eth">አማርኛ</span></button><button type="button" data-l="ti"><span class="eth">ትግርኛ</span></button><button type="button" data-l="da">Dansk</button></div></div>
 
 <header>
 <h1><img src="logo.png" alt="ንብ Nib Kids — Nib the bee writing ሀ ሁ with a fountain pen"></h1>
-<p class="lead"><span class="en">Free apps that help children read and write Amharic and Tigrinya, one letter at a time. Made by a dad for his daughters.</span><span class="am">ልጆች አማርኛና ትግርኛ ማንበብና መጻፍ የሚማሩባቸው ነፃ መተግበሪያዎች፤ ፊደል በፊደል። አንድ አባት ለልጆቹ የሠራው።</span><span class="ti">ቆልዑ ኣምሓርኛን ትግርኛን ብፊደል ብፊደል ንኸንብቡን ንኺጽሕፉን ዝሕግዙ ብነጻ ዝርከቡ መተግበሪታት። ሓደ ኣቦ ንኣዋልዱ ዝሰርሖ።</span></p>
+<p class="lead"><span class="en">Free apps that help children read and write Amharic and Tigrinya, one letter at a time. Made by a dad for his daughters.</span><span class="am">ልጆች አማርኛና ትግርኛ ማንበብና መጻፍ የሚማሩባቸው ነፃ መተግበሪያዎች፤ ፊደል በፊደል። አንድ አባት ለልጆቹ የሠራው።</span><span class="ti">ቆልዑ ኣምሓርኛን ትግርኛን ብፊደል ብፊደል ንኸንብቡን ንኺጽሕፉን ዝሕግዙ ብነጻ ዝርከቡ መተግበሪታት። ሓደ ኣቦ ንኣዋልዱ ዝሰርሖ።</span><span class="da">Gratis apps, der hjælper børn med at læse og skrive amharisk og tigrinya, ét bogstav ad gangen. Lavet af en far til sine døtre.</span></p>
 </header>
 
 <section class="start" aria-labelledby="startH">
-<h2 id="startH"><span class="en">Choose a language to start</span><span class="am">ለመጀመር ቋንቋ ይምረጡ</span><span class="ti">ንምጅማር ቋንቋ ምረጹ</span></h2>
+<h2 id="startH"><span class="en">Choose a language to start</span><span class="am">ለመጀመር ቋንቋ ይምረጡ</span><span class="ti">ንምጅማር ቋንቋ ምረጹ</span><span class="da">Vælg et sprog for at starte</span></h2>
 <nav class="doors" aria-label="Choose a language">
-<a class="door" href="amharic/"><span class="txt"><span class="big">ፊደል እንማር</span><b><span class="en">Amharic</span><span class="am">አማርኛ</span><span class="ti">ኣምሓርኛ</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span><span class="ti">ጀምር ›</span></span></a>
-<a class="door" href="tigrinya/"><span class="txt"><span class="big">ፊደላት ብእግሮም</span><b><span class="en">Tigrinya</span><span class="am">ትግርኛ</span><span class="ti">ትግርኛ</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span><span class="ti">ጀምር ›</span></span></a>
-</nav><p class="next"><span class="en">Next, in the app: <b>add your child</b> (name and age) → follow <b>today's step</b> in 📅.</span><span class="am">ከዚያ በመተግበሪያው ውስጥ፦ <b>ልጅዎን ያክሉ</b> (ስምና ዕድሜ) → <b>የዛሬውን ተግባር</b> በ📅 ይከተሉ።</span><span class="ti">ቀጺልኩም፡ ኣብቲ መተግበሪ፦ <b>ቆልዓኹም ኣእትዉ</b> (ስምን ዕድመን) → <b>ናይ ሎሚ ስጉምቲ</b> ኣብ 📅 ተኸተሉ።</span></p>
-<p class="free"><span class="en">Free · no account · no ads · works offline · <a href="#inst" class="instlink">keep it on your phone</a></span><span class="am">ነፃ · መለያ የለም · ማስታወቂያ የለም · ያለ ኢንተርኔት ይሠራል · <a href="#inst" class="instlink">በስልክዎ ያስቀምጡት</a></span><span class="ti">ብነጻ · ኣካውንት ኣየድልን · ምልክታ የለን · ብዘይ ኢንተርነት ይሰርሕ · <a href="#inst" class="instlink">ኣብ ስልክኹም ኣቐምጥዎ</a></span></p>
+<a class="door" href="amharic/"><span class="txt"><span class="big">ፊደል እንማር</span><b><span class="en">Amharic</span><span class="am">አማርኛ</span><span class="ti">ኣምሓርኛ</span><span class="da">Amharisk</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span><span class="ti">ጀምር ›</span><span class="da">Start ›</span></span></a>
+<a class="door" href="tigrinya/"><span class="txt"><span class="big">ፊደላት ብእግሮም</span><b><span class="en">Tigrinya</span><span class="am">ትግርኛ</span><span class="ti">ትግርኛ</span><span class="da">Tigrinya</span></b></span><span class="go"><span class="en">Start ›</span><span class="am">ጀምር ›</span><span class="ti">ጀምር ›</span><span class="da">Start ›</span></span></a>
+</nav><p class="next"><span class="en">Next, in the app: <b>add your child</b> (name and age) → follow <b>today's step</b> in 📅.</span><span class="am">ከዚያ በመተግበሪያው ውስጥ፦ <b>ልጅዎን ያክሉ</b> (ስምና ዕድሜ) → <b>የዛሬውን ተግባር</b> በ📅 ይከተሉ።</span><span class="ti">ቀጺልኩም፡ ኣብቲ መተግበሪ፦ <b>ቆልዓኹም ኣእትዉ</b> (ስምን ዕድመን) → <b>ናይ ሎሚ ስጉምቲ</b> ኣብ 📅 ተኸተሉ።</span><span class="da">Derefter i appen: <b>tilføj dit barn</b> (navn og alder) → følg <b>dagens trin</b> under 📅.</span></p>
+<p class="free"><span class="en">Free · no account · no ads · works offline · <a href="#inst" class="instlink">keep it on your phone</a></span><span class="am">ነፃ · መለያ የለም · ማስታወቂያ የለም · ያለ ኢንተርኔት ይሠራል · <a href="#inst" class="instlink">በስልክዎ ያስቀምጡት</a></span><span class="ti">ብነጻ · ኣካውንት ኣየድልን · ምልክታ የለን · ብዘይ ኢንተርነት ይሰርሕ · <a href="#inst" class="instlink">ኣብ ስልክኹም ኣቐምጥዎ</a></span><span class="da">Gratis · ingen konto · ingen reklamer · virker offline · <a href="#inst" class="instlink">gem den på din telefon</a></span></p>
 </section>
 
 <section aria-labelledby="paperH">
-<h2 id="paperH"><span class="en">Less screen, more paper</span><span class="am">ትንሽ ስክሪን፣ ብዙ ወረቀት</span><span class="ti">ውሑድ ስክሪን፡ ብዙሕ ወረቐት</span></h2>
-<p class="sub"><span class="en">The phone shows and sounds the letters. The writing happens with paper and pencil.</span><span class="am">ስልኩ ፊደሉን ያሳያል፣ ድምፁንም ያሰማል። መጻፉ ግን በወረቀትና በእርሳስ ነው።</span><span class="ti">እቲ ስልኪ ፊደላት የርእን የድምጽን። ምጽሓፍ ግን ብወረቐትን ብርሳስን እዩ።</span></p>
+<h2 id="paperH"><span class="en">Less screen, more paper</span><span class="am">ትንሽ ስክሪን፣ ብዙ ወረቀት</span><span class="ti">ውሑድ ስክሪን፡ ብዙሕ ወረቐት</span><span class="da">Mindre skærm, mere papir</span></h2>
+<p class="sub"><span class="en">The phone shows and sounds the letters. The writing happens with paper and pencil.</span><span class="am">ስልኩ ፊደሉን ያሳያል፣ ድምፁንም ያሰማል። መጻፉ ግን በወረቀትና በእርሳስ ነው።</span><span class="ti">እቲ ስልኪ ፊደላት የርእን የድምጽን። ምጽሓፍ ግን ብወረቐትን ብርሳስን እዩ።</span><span class="da">Telefonen viser bogstaverne og siger dem højt. Selve skrivningen foregår med papir og blyant.</span></p>
 <div class="hook">
 <figure><img src="sheet.jpg" width="520" height="678" alt="A printed practice sheet for the letter ሀ" loading="lazy"></figure>
 <ul>
-<li><span class="i">🖨️</span><span><span class="en">Print the whole week's practice sheets in one go.</span><span class="am">የሳምንቱን የጽሕፈት ወረቀቶች በአንድ ጊዜ ያትሙ።</span><span class="ti">ናይ ምሉእ ሰሙን መለማመዲ ወረቓቕቲ ብሓንሳእ ሕተሙ።</span></span></li>
-<li><span class="i">✏️</span><span><span class="en">Write with a pencil, then colour the picture page.</span><span class="am">በእርሳስ ይጻፉ፣ ከዚያ የስዕሉን ገጽ ቀለም ይቀቡ።</span><span class="ti">ብርሳስ ጽሓፉ፡ ቀጺልኩም ነቲ ናይ ስእሊ ገጽ ቀለም ቅብእዎ።</span></span></li>
-<li><span class="i">📷</span><span><span class="en">Take a photo: Nib checks it and gives a star.</span><span class="am">ፎቶ ያንሱ፤ ንቧ ጽሕፈቱን አርማ ኮከብ ትሰጣለች።</span><span class="ti">ፎቶ ኣልዕሉ፦ Nib ኣሪማ ኮከብ ትህብ።</span></span></li>
+<li><span class="i">🖨️</span><span><span class="en">Print the whole week's practice sheets in one go.</span><span class="am">የሳምንቱን የጽሕፈት ወረቀቶች በአንድ ጊዜ ያትሙ።</span><span class="ti">ናይ ምሉእ ሰሙን መለማመዲ ወረቓቕቲ ብሓንሳእ ሕተሙ።</span><span class="da">Print hele ugens øveark på én gang.</span></span></li>
+<li><span class="i">✏️</span><span><span class="en">Write with a pencil, then colour the picture page.</span><span class="am">በእርሳስ ይጻፉ፣ ከዚያ የስዕሉን ገጽ ቀለም ይቀቡ።</span><span class="ti">ብርሳስ ጽሓፉ፡ ቀጺልኩም ነቲ ናይ ስእሊ ገጽ ቀለም ቅብእዎ።</span><span class="da">Skriv med blyant, og farvelæg derefter billedsiden.</span></span></li>
+<li><span class="i">📷</span><span><span class="en">Take a photo: Nib checks it and gives a star.</span><span class="am">ፎቶ ያንሱ፤ ንቧ ጽሕፈቱን አርማ ኮከብ ትሰጣለች።</span><span class="ti">ፎቶ ኣልዕሉ፦ Nib ኣሪማ ኮከብ ትህብ።</span><span class="da">Tag et billede: Nib tjekker det og giver en stjerne.</span></span></li>
 </ul>
 </div>
 <div class="week" aria-label="A week with Nib">
-<div class="day"><span class="d"><span class="en">Mon</span><span class="am">ሰኞ</span><span class="ti">ሰኑይ</span></span><span class="i">👀</span><span class="en">Meet &amp; trace</span><span class="am">ተዋወቅ፣ ተከተል</span><span class="ti">ተላለይን ተኸተልን</span></div>
-<div class="day"><span class="d"><span class="en">Tue</span><span class="am">ማክሰኞ</span><span class="ti">ሰሉስ</span></span><span class="i">🖨️</span><span class="en">Print &amp; write</span><span class="am">አትም፣ ጻፍ</span><span class="ti">ሕተምን ጽሓፍን</span></div>
-<div class="day"><span class="d"><span class="en">Wed</span><span class="am">ረቡዕ</span><span class="ti">ረቡዕ</span></span><span class="i">🦁</span><span class="en">Words &amp; colour</span><span class="am">ቃላትና ቀለም</span><span class="ti">ቃላትን ቀለምን</span></div>
-<div class="day"><span class="d"><span class="en">Thu</span><span class="am">ሐሙስ</span><span class="ti">ሓሙስ</span></span><span class="i">👂</span><span class="en">Listen &amp; play</span><span class="am">ስማ፣ ተጫወት</span><span class="ti">ስማዕን ተጻወትን</span></div>
-<div class="day"><span class="d"><span class="en">Fri</span><span class="am">ዓርብ</span><span class="ti">ዓርቢ</span></span><span class="i">🔁</span><span class="en">Review</span><span class="am">ክለሳ</span><span class="ti">ክለሳ</span></div>
-<div class="day"><span class="d"><span class="en">Sat</span><span class="am">ቅዳሜ</span><span class="ti">ቀዳም</span></span><span class="i">🎨</span><span class="en">Colour on paper</span><span class="am">በወረቀት ቀለም</span><span class="ti">ኣብ ወረቐት ቀለም ምቕባእ</span></div>
-<div class="day"><span class="d"><span class="en">Sun</span><span class="am">እሑድ</span><span class="ti">ሰንበት</span></span><span class="i">⭐</span><span class="en">Stars of the week</span><span class="am">የሳምንቱ ኮከቦች</span><span class="ti">ናይ ሰሙን ከዋክብቲ</span></div>
+<div class="day"><span class="d"><span class="en">Mon</span><span class="am">ሰኞ</span><span class="ti">ሰኑይ</span><span class="da">Man</span></span><span class="i">👀</span><span class="en">Meet &amp; trace</span><span class="am">ተዋወቅ፣ ተከተል</span><span class="ti">ተላለይን ተኸተልን</span><span class="da">Mød &amp; spor</span></div>
+<div class="day"><span class="d"><span class="en">Tue</span><span class="am">ማክሰኞ</span><span class="ti">ሰሉስ</span><span class="da">Tir</span></span><span class="i">🖨️</span><span class="en">Print &amp; write</span><span class="am">አትም፣ ጻፍ</span><span class="ti">ሕተምን ጽሓፍን</span><span class="da">Print &amp; skriv</span></div>
+<div class="day"><span class="d"><span class="en">Wed</span><span class="am">ረቡዕ</span><span class="ti">ረቡዕ</span><span class="da">Ons</span></span><span class="i">🦁</span><span class="en">Words &amp; colour</span><span class="am">ቃላትና ቀለም</span><span class="ti">ቃላትን ቀለምን</span><span class="da">Ord &amp; farver</span></div>
+<div class="day"><span class="d"><span class="en">Thu</span><span class="am">ሐሙስ</span><span class="ti">ሓሙስ</span><span class="da">Tor</span></span><span class="i">👂</span><span class="en">Listen &amp; play</span><span class="am">ስማ፣ ተጫወት</span><span class="ti">ስማዕን ተጻወትን</span><span class="da">Lyt &amp; leg</span></div>
+<div class="day"><span class="d"><span class="en">Fri</span><span class="am">ዓርብ</span><span class="ti">ዓርቢ</span><span class="da">Fre</span></span><span class="i">🔁</span><span class="en">Review</span><span class="am">ክለሳ</span><span class="ti">ክለሳ</span><span class="da">Repetition</span></div>
+<div class="day"><span class="d"><span class="en">Sat</span><span class="am">ቅዳሜ</span><span class="ti">ቀዳም</span><span class="da">Lør</span></span><span class="i">🎨</span><span class="en">Colour on paper</span><span class="am">በወረቀት ቀለም</span><span class="ti">ኣብ ወረቐት ቀለም ምቕባእ</span><span class="da">Farvelæg på papir</span></div>
+<div class="day"><span class="d"><span class="en">Sun</span><span class="am">እሑድ</span><span class="ti">ሰንበት</span><span class="da">Søn</span></span><span class="i">⭐</span><span class="en">Stars of the week</span><span class="am">የሳምንቱ ኮከቦች</span><span class="ti">ናይ ሰሙን ከዋክብቲ</span><span class="da">Ugens stjerner</span></div>
 </div>
 </section>
 
 <section aria-labelledby="whyH">
-<h2 id="whyH"><span class="en">Why “Nib”?</span><span class="am">ለምን «ንብ» ተባለ?</span><span class="ti">ስለምንታይ “Nib” ተባሂሉ?</span></h2>
+<h2 id="whyH"><span class="en">Why “Nib”?</span><span class="am">ለምን «ንብ» ተባለ?</span><span class="ti">ስለምንታይ “Nib” ተባሂሉ?</span><span class="da">Hvorfor “Nib”?</span></h2>
 <div class="why">
 <div class="card"><div class="ico">🐝</div><span class="word">ንብ</span>
 <span class="en">ንብ means bee. A bee gathers nectar flower by flower to make honey; children build their language letter by letter.</span>
-<span class="am">ንብ ከአበባ አበባ እየቀሰመች ማር እንደምትሠራ ሁሉ፣ ልጆችም ፊደል በፊደል ቋንቋቸውን ይገነባሉ።</span><span class="ti">ንብ ብኣምሓርኛ ንህቢ ማለት እዩ። ንህቢ ካብ ዕምባባ ናብ ዕምባባ እናኣከበት መዓር ከም እትሰርሕ፡ ቆልዑ ድማ ብፊደል ብፊደል ቋንቋኦም ይሃንጹ። እታ መተግበሪ Nib ተባሂላ ትጽዋዕ።</span></div>
+<span class="am">ንብ ከአበባ አበባ እየቀሰመች ማር እንደምትሠራ ሁሉ፣ ልጆችም ፊደል በፊደል ቋንቋቸውን ይገነባሉ።</span><span class="ti">ንብ ብኣምሓርኛ ንህቢ ማለት እዩ። ንህቢ ካብ ዕምባባ ናብ ዕምባባ እናኣከበት መዓር ከም እትሰርሕ፡ ቆልዑ ድማ ብፊደል ብፊደል ቋንቋኦም ይሃንጹ። እታ መተግበሪ Nib ተባሂላ ትጽዋዕ።</span><span class="da">ንብ betyder bi. En bi samler nektar blomst for blomst og laver honning; børn bygger deres sprog op bogstav for bogstav.</span></div>
 <div class="card"><div class="ico">🖋️</div><span class="word">Nib</span>
 <span class="en">In English a nib is the writing tip of a pen. We care about writing, not only reading.</span>
-<span class="am">«Nib» በእንግሊዝኛ የብዕር መጻፊያ ጫፍ ነው። ትኩረታችን ንባብ ብቻ ሳይሆን መጻፍም ጭምር ነው።</span><span class="ti">ብእንግሊዝኛ ድማ Nib ማለት ናይ ብርዒ መጽሓፊ ጫፍ እዩ። ቆላሕታና ምንባብ ጥራይ ዘይኮነስ ምጽሓፍ’ውን እዩ።</span></div>
-<div class="card"><div class="ico">🍯</div><span class="word"><span class="en">Honey</span><span class="am">ማር</span><span class="ti">መዓር</span></span>
+<span class="am">«Nib» በእንግሊዝኛ የብዕር መጻፊያ ጫፍ ነው። ትኩረታችን ንባብ ብቻ ሳይሆን መጻፍም ጭምር ነው።</span><span class="ti">ብእንግሊዝኛ ድማ Nib ማለት ናይ ብርዒ መጽሓፊ ጫፍ እዩ። ቆላሕታና ምንባብ ጥራይ ዘይኮነስ ምጽሓፍ’ውን እዩ።</span><span class="da">På engelsk er en nib spidsen på en fyldepen, den del der skriver. Vi går op i at skrive, ikke kun at læse.</span></div>
+<div class="card"><div class="ico">🍯</div><span class="word"><span class="en">Honey</span><span class="am">ማር</span><span class="ti">መዓር</span><span class="da">Honning</span></span>
 <span class="en">Ethiopia is Africa's biggest honey producer. Bees are part of home, so a bee teaches the letters.</span>
-<span class="am">ኢትዮጵያ በአፍሪካ ከፍተኛውን ማር የምታመርት ሀገር ናት። ንብ የቤታችን አካል ስለሆነች ፊደሉን የምታስተምረውም ንብ ናት።</span><span class="ti">ኢትዮጵያ ኣብ ኣፍሪቃ ዝበዝሐ መዓር እተፍሪ ሃገር እያ። ንህቢ ኣካል ገዛና ስለ ዝኾነት፡ ፊደላት እትምህር ንህቢ እያ።</span></div>
-<div class="card"><div class="ico">⭐</div><span class="word"><span class="en">Stars</span><span class="am">ኮከብ</span><span class="ti">ከዋክብቲ</span></span>
+<span class="am">ኢትዮጵያ በአፍሪካ ከፍተኛውን ማር የምታመርት ሀገር ናት። ንብ የቤታችን አካል ስለሆነች ፊደሉን የምታስተምረውም ንብ ናት።</span><span class="ti">ኢትዮጵያ ኣብ ኣፍሪቃ ዝበዝሐ መዓር እተፍሪ ሃገር እያ። ንህቢ ኣካል ገዛና ስለ ዝኾነት፡ ፊደላት እትምህር ንህቢ እያ።</span><span class="da">Etiopien er Afrikas største honningproducent. Bier hører til derhjemme, så det er en bi, der lærer børnene bogstaverne.</span></div>
+<div class="card"><div class="ico">⭐</div><span class="word"><span class="en">Stars</span><span class="am">ኮከብ</span><span class="ti">ከዋክብቲ</span><span class="da">Stjerner</span></span>
 <span class="en">Every step forward earns a star from Nib the bee.</span>
-<span class="am">ልጆች በተማሩ ቁጥር ንቧ ኮከብ ትሸልማቸዋለች።</span><span class="ti">ቆልዑ ኣብ ዝተማህሩሉ ነፍሲ ወከፍ ስጉምቲ፡ Nib እታ ንህቢ ኮከብ ትሸልሞም።</span></div>
+<span class="am">ልጆች በተማሩ ቁጥር ንቧ ኮከብ ትሸልማቸዋለች።</span><span class="ti">ቆልዑ ኣብ ዝተማህሩሉ ነፍሲ ወከፍ ስጉምቲ፡ Nib እታ ንህቢ ኮከብ ትሸልሞም።</span><span class="da">Hvert skridt fremad giver en stjerne fra Nib, bien.</span></div>
 </div>
 </section>
 
 <section aria-labelledby="aimH">
-<h2 id="aimH"><span class="en">Our aim: language and roots</span><span class="am">ዓላማችን፦ ቋንቋና ሥር</span><span class="ti">ዕላማና፦ ቋንቋን መሰረትን</span></h2>
+<h2 id="aimH"><span class="en">Our aim: language and roots</span><span class="am">ዓላማችን፦ ቋንቋና ሥር</span><span class="ti">ዕላማና፦ ቋንቋን መሰረትን</span><span class="da">Vores mål: sprog og rødder</span></h2>
 <div class="card">
 <span class="en">For children growing up far from Ethiopia and Eritrea: to read and write their family's language, talk with their grandparents, write their own name in fidel, and stay close to their roots.</span>
-<span class="am">ከሀገር ርቀው የሚያድጉ ልጆች የቤተሰባቸውን ቋንቋ እንዲያነቡና እንዲጽፉ፣ ከአያቶቻቸው ጋር እንዲያወሩ፣ ስማቸውን በፊደል እንዲጽፉ፣ ከሥረ-መሠረታቸው ጋር እንዲተሳሰሩ።</span><span class="ti">ካብ ኤርትራን ኢትዮጵያን ርሒቖም ንዝዓብዩ ቆልዑ፦ ናይ ስድርኦም ቋንቋ ንኸንብቡን ንኺጽሕፉን፡ ምስ ኣቦሓጎታቶምን ኣደሓጎታቶምን ንኺዛረቡ፡ ስሞም ብፊደል ንኺጽሕፉ፡ ምስ ባህሎምን መሰረቶምን ጥቡቕ ርክብ ንኺህልዎም።</span>
+<span class="am">ከሀገር ርቀው የሚያድጉ ልጆች የቤተሰባቸውን ቋንቋ እንዲያነቡና እንዲጽፉ፣ ከአያቶቻቸው ጋር እንዲያወሩ፣ ስማቸውን በፊደል እንዲጽፉ፣ ከሥረ-መሠረታቸው ጋር እንዲተሳሰሩ።</span><span class="ti">ካብ ኤርትራን ኢትዮጵያን ርሒቖም ንዝዓብዩ ቆልዑ፦ ናይ ስድርኦም ቋንቋ ንኸንብቡን ንኺጽሕፉን፡ ምስ ኣቦሓጎታቶምን ኣደሓጎታቶምን ንኺዛረቡ፡ ስሞም ብፊደል ንኺጽሕፉ፡ ምስ ባህሎምን መሰረቶምን ጥቡቕ ርክብ ንኺህልዎም።</span><span class="da">For børn, der vokser op langt fra Etiopien og Eritrea: at læse og skrive familiens sprog, tale med bedsteforældrene, skrive deres eget navn med fidel og holde fast i deres rødder.</span>
 </div>
 </section>
 
 <section aria-labelledby="featH">
-<h2 id="featH"><span class="en">What's in the app</span><span class="am">መተግበሪያው ምን ይዟል?</span><span class="ti">ኣብቲ መተግበሪ እንታይ ኣሎ?</span></h2>
+<h2 id="featH"><span class="en">What's in the app</span><span class="am">መተግበሪያው ምን ይዟል?</span><span class="ti">ኣብቲ መተግበሪ እንታይ ኣሎ?</span><span class="da">Det er der i appen</span></h2>
 <div class="feat">
-<div class="card"><span class="en">Hear every letter, with animals and body parts as words.</span><span class="am">እያንዳንዱን ፊደል ይስሙ፤ ከእንስሳትና ከሰውነት ክፍሎች ስሞች ጋር።</span><span class="ti">ነፍሲ ወከፍ ፊደል ስምዑ፡ ምስ እንስሳታትን ኣካላት ሰብን ዝኾኑ ቃላት።</span></div>
-<div class="card"><span class="en">Games: listen &amp; pick, match, memory, crossword.</span><span class="am">ጨዋታዎች፦ ሰምቶ መምረጥ፣ ማዛመድ፣ ጥንድ መፈለግ፣ የቃላት ጨዋታ።</span><span class="ti">ጸወታታት፦ ሰሚዕካ ምምራጽ፡ ምግጣም፡ ናይ ዝክረ-ነገር ጸወታ፡ መስቀላዊ ቃላት።</span></div>
-<div class="card"><span class="en">A profile and level for each child.</span><span class="am">ለእያንዳንዱ ልጅ የራሱ መገለጫና ደረጃ።</span><span class="ti">ንነፍሲ ወከፍ ቆልዓ ዝኸውን ናይ ገዛእ ርእሱ ፕሮፋይልን ደረጃን።</span></div>
-<div class="card"><span class="en">Private: no accounts, no ads, nothing leaves the device.</span><span class="am">ግላዊ ነው፦ መለያ የለም፣ ማስታወቂያ የለም፣ ምንም መረጃ ከስልኩ አይወጣም።</span><span class="ti">ውልቃዊ እዩ፦ ኣካውንት የለን፡ ምልክታ የለን፡ ዝኾነ ሓበሬታ ካብቲ ስልኪ ኣይወጽእን።</span></div>
+<div class="card"><span class="en">Hear every letter, with animals and body parts as words.</span><span class="am">እያንዳንዱን ፊደል ይስሙ፤ ከእንስሳትና ከሰውነት ክፍሎች ስሞች ጋር።</span><span class="ti">ነፍሲ ወከፍ ፊደል ስምዑ፡ ምስ እንስሳታትን ኣካላት ሰብን ዝኾኑ ቃላት።</span><span class="da">Hør hvert bogstav, med dyr og kropsdele som ord.</span></div>
+<div class="card"><span class="en">Games: listen &amp; pick, match, memory, crossword.</span><span class="am">ጨዋታዎች፦ ሰምቶ መምረጥ፣ ማዛመድ፣ ጥንድ መፈለግ፣ የቃላት ጨዋታ።</span><span class="ti">ጸወታታት፦ ሰሚዕካ ምምራጽ፡ ምግጣም፡ ናይ ዝክረ-ነገር ጸወታ፡ መስቀላዊ ቃላት።</span><span class="da">Spil: lyt og vælg, match, vendespil, krydsord.</span></div>
+<div class="card"><span class="en">A profile and level for each child.</span><span class="am">ለእያንዳንዱ ልጅ የራሱ መገለጫና ደረጃ።</span><span class="ti">ንነፍሲ ወከፍ ቆልዓ ዝኸውን ናይ ገዛእ ርእሱ ፕሮፋይልን ደረጃን።</span><span class="da">En profil og et niveau til hvert barn.</span></div>
+<div class="card"><span class="en">Private: no accounts, no ads, nothing leaves the device.</span><span class="am">ግላዊ ነው፦ መለያ የለም፣ ማስታወቂያ የለም፣ ምንም መረጃ ከስልኩ አይወጣም።</span><span class="ti">ውልቃዊ እዩ፦ ኣካውንት የለን፡ ምልክታ የለን፡ ዝኾነ ሓበሬታ ካብቲ ስልኪ ኣይወጽእን።</span><span class="da">Privat: ingen konti, ingen reklamer, intet forlader enheden.</span></div>
 </div>
 </section>
 
 <section>
 <details class="inst" id="inst">
-<summary><span><span class="en">📲 Keep it on your phone like an app</span><span class="am">📲 እንደ መተግበሪያ በስልክዎ ላይ ያስቀምጡት</span><span class="ti">📲 ከም ኣፕ ኣብ ስልክኹም ኣቐምጥዎ</span></span></summary>
-<p style="margin:10px 0 0;color:var(--soft)"><span class="en">No app store needed. Open Amharic or Tigrinya first, then:</span><span class="am">ከመተግበሪያ መደብር ማውረድ አያስፈልግዎትም። መጀመሪያ አማርኛ ወይም ትግርኛ ይክፈቱ፣ ከዚያ፦</span><span class="ti">ካብ app store ምውራድ ኣየድልን። መጀመርታ ኣምሓርኛ ወይ ትግርኛ ክፈቱ፡ ቀጺልኩም፦</span></p>
+<summary><span><span class="en">📲 Keep it on your phone like an app</span><span class="am">📲 እንደ መተግበሪያ በስልክዎ ላይ ያስቀምጡት</span><span class="ti">📲 ከም ኣፕ ኣብ ስልክኹም ኣቐምጥዎ</span><span class="da">📲 Gem den på telefonen som en app</span></span></summary>
+<p style="margin:10px 0 0;color:var(--soft)"><span class="en">No app store needed. Open Amharic or Tigrinya first, then:</span><span class="am">ከመተግበሪያ መደብር ማውረድ አያስፈልግዎትም። መጀመሪያ አማርኛ ወይም ትግርኛ ይክፈቱ፣ ከዚያ፦</span><span class="ti">ካብ app store ምውራድ ኣየድልን። መጀመርታ ኣምሓርኛ ወይ ትግርኛ ክፈቱ፡ ቀጺልኩም፦</span><span class="da">Ingen app store. Åbn først amharisk eller tigrinya, og så:</span></p>
 <div class="inst-grid">
 <div id="iosBox"><b class="h">iPhone / iPad</b><ol>
-<li><span class="en">Open the page in <b>Safari</b></span><span class="am">ገጹን በ <b>Safari</b> ይክፈቱ</span><span class="ti">ነቲ ገጽ ብ <b>Safari</b> ክፈትዎ</span></li>
-<li><span class="en">Tap <b>Share</b> (square with an arrow)</span><span class="am"><b>Share</b> (ቀስት ያለበት ካሬ) ይንኩ</span><span class="ti"><b>Share</b> (ቀስቲ ዘለዎ ፎርማ ርብዒ) ጠውቑ</span></li>
-<li><span class="en">Tap <b>Add to Home Screen</b></span><span class="am"><b>Add to Home Screen</b> ይንኩ</span><span class="ti"><b>Add to Home Screen</b> ጠውቑ</span></li>
-<li><span class="en">Keep <b>Open as Web App</b> on, tap <b>Add</b></span><span class="am"><b>Open as Web App</b> እንደበራ ይተዉት፣ <b>Add</b> ይንኩ</span><span class="ti"><b>Open as Web App</b> በርዩ ከም ዘሎ ግበሩ፡ <b>Add</b> ጠውቑ</span></li></ol></div>
+<li><span class="en">Open the page in <b>Safari</b></span><span class="am">ገጹን በ <b>Safari</b> ይክፈቱ</span><span class="ti">ነቲ ገጽ ብ <b>Safari</b> ክፈትዎ</span><span class="da">Åbn siden i <b>Safari</b></span></li>
+<li><span class="en">Tap <b>Share</b> (square with an arrow)</span><span class="am"><b>Share</b> (ቀስት ያለበት ካሬ) ይንኩ</span><span class="ti"><b>Share</b> (ቀስቲ ዘለዎ ፎርማ ርብዒ) ጠውቑ</span><span class="da">Tryk på <b>Del</b> (firkanten med en pil)</span></li>
+<li><span class="en">Tap <b>Add to Home Screen</b></span><span class="am"><b>Add to Home Screen</b> ይንኩ</span><span class="ti"><b>Add to Home Screen</b> ጠውቑ</span><span class="da">Tryk på <b>Føj til hjemmeskærm</b></span></li>
+<li><span class="en">Keep <b>Open as Web App</b> on, tap <b>Add</b></span><span class="am"><b>Open as Web App</b> እንደበራ ይተዉት፣ <b>Add</b> ይንኩ</span><span class="ti"><b>Open as Web App</b> በርዩ ከም ዘሎ ግበሩ፡ <b>Add</b> ጠውቑ</span><span class="da">Lad <b>Åbn som webapp</b> være slået til, og tryk på <b>Tilføj</b></span></li></ol></div>
 <div id="andBox"><b class="h">Android</b><ol>
-<li><span class="en">Open the page in <b>Chrome</b></span><span class="am">ገጹን በ <b>Chrome</b> ይክፈቱ</span><span class="ti">ነቲ ገጽ ብ <b>Chrome</b> ክፈትዎ</span></li>
-<li><span class="en">Tap the <b>⋮</b> menu (top right)</span><span class="am">ከላይ በቀኝ ያለውን <b>⋮</b> ይንኩ</span><span class="ti">ኣብ ላዕሊ ብየማን ዘሎ <b>⋮</b> ምልክት ጠውቑ</span></li>
-<li><span class="en">Tap <b>Add to Home screen</b>, then <b>Install</b></span><span class="am"><b>Add to Home screen</b>፣ ከዚያ <b>Install</b> ይንኩ</span><span class="ti"><b>Add to Home screen</b>፡ ቀጺልኩም <b>Install</b> ጠውቑ</span></li>
-<li><span class="en">Find the bee icon on your home screen</span><span class="am">የንቧን ምልክት በስልክዎ ላይ ያገኙታል</span><span class="ti">ምልክት ንህቢ ኣብ ስልክኹም ክትረኽብዎ ኢኹም</span></li></ol></div>
+<li><span class="en">Open the page in <b>Chrome</b></span><span class="am">ገጹን በ <b>Chrome</b> ይክፈቱ</span><span class="ti">ነቲ ገጽ ብ <b>Chrome</b> ክፈትዎ</span><span class="da">Åbn siden i <b>Chrome</b></span></li>
+<li><span class="en">Tap the <b>⋮</b> menu (top right)</span><span class="am">ከላይ በቀኝ ያለውን <b>⋮</b> ይንኩ</span><span class="ti">ኣብ ላዕሊ ብየማን ዘሎ <b>⋮</b> ምልክት ጠውቑ</span><span class="da">Tryk på <b>⋮</b>-menuen (øverst til højre)</span></li>
+<li><span class="en">Tap <b>Add to Home screen</b>, then <b>Install</b></span><span class="am"><b>Add to Home screen</b>፣ ከዚያ <b>Install</b> ይንኩ</span><span class="ti"><b>Add to Home screen</b>፡ ቀጺልኩም <b>Install</b> ጠውቑ</span><span class="da">Tryk på <b>Føj til startskærm</b> og derefter <b>Installer</b></span></li>
+<li><span class="en">Find the bee icon on your home screen</span><span class="am">የንቧን ምልክት በስልክዎ ላይ ያገኙታል</span><span class="ti">ምልክት ንህቢ ኣብ ስልክኹም ክትረኽብዎ ኢኹም</span><span class="da">Find bi-ikonet på din hjemmeskærm</span></li></ol></div>
 </div>
 </details>
 </section>
 
 <footer>
-<p><a href="privacy.html"><span class="en">Privacy</span><span class="am">ግላዊነት</span><span class="ti">ግላውነት</span></a> · hello@nibkids.com</p>
+<p><a href="privacy.html"><span class="en">Privacy</span><span class="am">ግላዊነት</span><span class="ti">ግላውነት</span><span class="da">Privatliv</span></a> · hello@nibkids.com</p>
 </footer>
 <script>(function(){var h=document.documentElement,bs=document.querySelectorAll(".toggle button");
 function set(l){h.setAttribute("data-lang",l);h.lang=l;bs.forEach(function(b){var on=b.dataset.l===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});try{localStorage.setItem("nib-lang",l)}catch(e){}}
