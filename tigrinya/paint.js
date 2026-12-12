@@ -117,9 +117,21 @@ function sheetHtml(ch){
     ${[0,1,2].map(()=>`<div class="ps-row">${Array.from({length:5},()=>`<div class="ps-cell trace">${ch}</div>`).join("")}</div>`).join("")}
     ${[0,1].map(()=>`<div class="ps-row">${Array.from({length:5},()=>`<div class="ps-cell"></div>`).join("")}</div>`).join("")}
     <div class="ps-box"><span>${LANG.bigBox}</span></div>`; }
+// older children: one sheet per letter family, a row for each of the 7 sounds + words to finish
+function familySheetHtml(b){
+  const all=ANIMALS.concat(BODY,(typeof PLAN!=="undefined"&&PLAN.EXTRA)||[]), fs=formsOf(b), fam=c=>(rowOf(c)||{}).b;
+  const esc=t=>String(t).replace(/[<>&]/g,"");
+  const rows=fs.map(f=>{ const w=all.find(x=>first(x.w)===f);
+    return `<div class="fs-row"><div class="ps-cell fs-model">${f}</div>${[0,1].map(()=>`<div class="ps-cell trace">${f}</div>`).join("")}${[0,1].map(()=>`<div class="ps-cell"></div>`).join("")}
+      <div class="fs-word">${w?`<span class="fs-e">${w.e}</span><span class="fs-w">${esc(w.w)}</span>`:`<span class="fs-snd">${soundOf(f)}</span>`}</div></div>`; }).join("");
+  const pad=all.filter(x=>fam(first(x.w))===b&&[...x.w].length>1).slice(0,3).map(w=>{ const ch=[...w.w];
+    return `<div class="fs-pad"><span class="fs-e">${w.e}</span><span class="fs-bl">${ch[0]}</span><span class="fs-rest">${esc(ch.slice(1).join(""))}</span></div>`; }).join("");
+  return `<div class="ps-head"><div class="ps-big">${b}</div><div><div class="ps-title">${LANG.sheetTitle}</div>
+    <div class="ps-sub">${fs.join(" ")}</div><div class="ps-name">${LANG.nameLine}: ______________________</div></div></div>
+    ${rows}${pad?`<div class="fs-pads">${pad}</div>`:""}`; }
 function printSheet(ch){
   let el=document.getElementById("printSheet"); if(!el){ el=document.createElement("div"); el.id="printSheet"; document.body.appendChild(el); }
-  el.innerHTML=sheetHtml(ch);
+  el.innerHTML=(typeof PLAN!=="undefined"&&!PLAN.easy()&&rowOf(ch)&&rowOf(ch).d===0)?familySheetHtml(ch):sheetHtml(ch);
   document.body.classList.add("printing"); endPrintingLater(); setTimeout(()=>{ try{ window.print(); }catch(e){} },150);
 }
 

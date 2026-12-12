@@ -45,14 +45,24 @@ const PLAN={
     const starts=all.filter(x=>bases.includes(fam(first(x.w))));
     const inside=all.filter(x=>!starts.includes(x)&&[...x.w].some(c=>bases.includes(fam(c))&&!starts.some(y=>fam(first(y.w))===fam(c))));
     return starts.concat(inside); },
+  // forms are split over two days: Monday ሀ ሁ ሃ (clear marks), Tuesday ሂ ሄ ህ ሆ
+  PART:[[0,1,3],[2,4,5,6]],
+  partLetters(bases,k){ return bases.flatMap(b=>formsOf(b).filter((_,i)=>this.PART[k].includes(i))); },
   daySteps(d){ const easy=this.easy(), s=this.state()||{bases:[]}, legsOk=s.bases.some(b=>legsOf(b));
-    const D=[
+    const D=easy?[
       [["meet","👀","Meet the new letters"],["trace","✍️","Trace them"]],
       [["print","🖨️","Print this week's sheets"],["write","📷","Write on paper & check"]],
       [["words","🦁","Words with these letters"],["color","🎨","Colour a page"]],
       [["listen","👂","Listen & pick"],["match","🧩","Match"],["memory","🃏","Memory"]],
       [["review","🔁","Review quiz"],...(legsOk?[["legs","🦵","How many legs?"]]:[])],
       easy?[["color2","🎨","Colour another page"],["colorrate","📷⭐","Photo of a page coloured on paper"]]:[["cross","🔠","Crossword"],["colorrate","📷⭐","Photo of a page coloured on paper"]],
+      [["summary","⭐","This week's stars"],["free","🎮","Free play"]]] : [
+      [["meet","👀","Meet "+this.partLetters(s.bases,0).join(" ")],["trace","✍️","Trace them"]],
+      [["meet2","👀","Meet "+this.partLetters(s.bases,1).join(" ")],["print","🖨️","Print the writing sheets"]],
+      [["write","✏️","Write all 7 on paper & check"],["words","🦁","Words with these letters"]],
+      [["listen","👂","Listen & pick"],["match","🧩","Match"],["memory","🃏","Memory"]],
+      [["review","🔁","Review quiz"],...(legsOk?[["legs","🦵","How many legs?"]]:[])],
+      [["cross","🔠","Crossword"],["color","🎨","Colour a word page"]],
       [["summary","⭐","This week's stars"],["free","🎮","Free play"]]];
     return D[d].map(([id,ico,t])=>({id,ico,t})); },
   isDone(id){ const s=this.state(); return !!(s&&s.done&&s.done[id]); },
@@ -67,12 +77,13 @@ const PLAN={
   start(step){ const s=this.ensureWeek(), bases=s.bases, rev=this.reviewLetters();
     const revBases=[...new Set(rev.map(c=>rowOf(c).b))];
     FOCUS={step:step.id,bases:step.id==="review"?[...new Set(bases.concat(revBases))]:bases.slice(),
-      letters:step.id==="review"?[...new Set(this.lettersOf(bases).concat(rev))]:this.lettersOf(bases), label:`${step.ico} ${step.t}`};
+      letters:step.id==="review"?[...new Set(this.lettersOf(bases).concat(rev))]:(step.id==="trace"&&!this.easy()&&this.dayIndex(this.now())===0)?this.partLetters(bases,0):this.lettersOf(bases), label:`${step.ico} ${step.t}`};
     S.play("open");
     const P=(tab,key,val)=>{ store.set(key,val); go(tab,false,true); };
     switch(step.id){
-      case "meet": go("plan",true,true); FOCUS=null; this.markDone("meet");
-        openFocus(this.lettersOf(bases).map(l=>({letter:l})),0); return;
+      case "meet": case "meet2": { const id=step.id; go("plan",true,true); FOCUS=null; this.markDone(id);
+        const ls=this.easy()?this.lettersOf(bases):this.partLetters(bases,id==="meet"?0:1);
+        openFocus(ls.map(l=>({letter:l})),0); return; }
       case "trace": return P("play","playView","trace");
       case "print": this.markDone("print"); FOCUS=null; return printWeekPack(bases);
       case "write": return P("paint","paintView","write");
@@ -161,7 +172,7 @@ function startingPoint(){
 // one print job: practice sheets for this week's letters + a colouring page + (not for the youngest) a crossword
 function printWeekPack(bases){
   let el=document.getElementById("printSheet"); if(!el){ el=document.createElement("div"); el.id="printSheet"; document.body.appendChild(el); }
-  const pages=bases.map(b=>`<div class="ps-page">${sheetHtml(b)}</div>`);
+  const pages=bases.map(b=>`<div class="ps-page">${PLAN.easy()?sheetHtml(b):familySheetHtml(b)}</div>`);
   const ws=bases.map(b=>PLAN.words([b])[0]).filter(Boolean).filter((w,i,a)=>a.indexOf(w)===i);
   ws.forEach(w=>pages.push(`<div class="ps-page"><img class="ps-color" src="${makePrintCanvas(w).toDataURL("image/png")}"></div>`));
   if(!PLAN.easy()){ const saved=FOCUS; FOCUS={bases}; const p=cwPuzzle(true); FOCUS=saved; pages.push(`<div class="ps-page">${crossHtml(p)}</div>`); }
