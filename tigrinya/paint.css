@@ -33,14 +33,14 @@
   body.printing>*:not(#printSheet){display:none!important}
   body.printing{display:block;background:#fff}
   body.printing #printSheet{display:block;font-family:"Eth",serif;color:#000}
-  .ps-head{display:flex;gap:16px;align-items:center;margin-bottom:6mm}
-  .ps-big{font-weight:900;font-size:90px;line-height:1;border:3px solid #000;border-radius:16px;padding:0 18px}
-  .ps-title{font-size:28px;font-weight:700} .ps-sub{font-size:20px;margin:4px 0 10px} .ps-name{font-size:18px}
-  .ps-row{display:flex;gap:4mm;margin-bottom:4mm}
-  .ps-cell{flex:1;height:27mm;border:1.5px solid #999;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700;
+  .ps-head{display:flex;gap:5mm;align-items:center;margin-bottom:5mm}
+  .ps-big{font-weight:900;font-size:22mm;line-height:1;border:3px solid #000;border-radius:16px;padding:0 18px}
+  .ps-title{font-size:7mm;font-weight:700} .ps-sub{font-size:8mm;font-weight:700;margin:1mm 0 2mm} .ps-name{font-size:4.5mm}
+  .ps-row{display:flex;gap:3mm;margin-bottom:3mm}
+  .ps-cell{flex:1;height:24mm;border:1.5px solid #999;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18mm;font-weight:700;
     background:linear-gradient(#fff 49.5%,#ddd 49.5%,#ddd 50.5%,#fff 50.5%)}
   .ps-cell.trace{color:transparent;-webkit-text-stroke:2px #aaa;text-stroke:2px #aaa}
-  .ps-box{height:62mm;border:2px dashed #999;border-radius:10px;margin-top:4mm;position:relative}
+  .ps-box{height:52mm;border:2px dashed #999;border-radius:10px;margin-top:4mm;position:relative}
   .ps-box span{position:absolute;top:4px;left:10px;font-size:16px;color:#666}
 }
 @font-face{font-family:"TplSans";font-weight:400;src:url(fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format("woff2")}
@@ -112,9 +112,9 @@
 .pl-cell i{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:12px}
 .pl-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin:6px 0}
 .pl-sum div{background:#fff;border:2px solid #eee;border-radius:12px;padding:4px} .pl-sum .eth{font-size:30px;font-weight:900;display:block} .pl-sum i{font-style:normal;font-size:13px}
-@media print{ body.printing #printSheet .ps-page{break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+@media print{ body.printing #printSheet .ps-page{break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;max-height:245mm;overflow:hidden}
   body.printing #printSheet .ps-page:last-child{break-after:auto;page-break-after:auto}
-  body.printing #printSheet .ps-page .ps-color{break-after:auto;page-break-after:auto;max-height:265mm;width:auto;max-width:100%;margin:0 auto} }
+  body.printing #printSheet .ps-page .ps-color{break-after:auto;page-break-after:auto;max-height:240mm;width:auto;max-width:100%;margin:0 auto} }
 
 /* Nib the bee drops each star */
 .beefly{position:fixed;left:0;top:0;width:60px;z-index:60;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}

@@ -38,7 +38,7 @@ const PLAN={
   // extra picture words so every common letter family has one (used by the week pack only)
   EXTRA:[
   {id:"x-violin",w:"ቫዮሊን",e:"🎻"},{id:"x-chocolate",w:"ቸኮላታ",e:"🍫"},{id:"x-jebena",w:"ጀበና",e:"☕"},{id:"x-sun",w:"ጸሓይ",e:"☀️"},
-  {id:"x-apple",w:"ፖም",e:"🍎"},{id:"x-ball",w:"ኩዕሶ",e:"⚽"},{id:"x-car",w:"መኪና",e:"🚗"}],
+  {id:"x-apple",w:"ፖም",e:"🍎"},{id:"x-ball",w:"ኩዕሶ",e:"⚽"},{id:"x-car",w:"መኪና",e:"🚗"},{id:"x-sugar",w:"ሽኮር",e:"🍬"},{id:"x-leaf",w:"ቆጽሊ",e:"🍃"},{id:"x-red",w:"ቐይሕ",e:"🔴"},{id:"x-oil",w:"ዘይቲ",e:"🫒"},{id:"x-salt",w:"ጨው",e:"🧂"},{id:"x-pagume",w:"ጳጉሜን",e:"📅"},{id:"x-sun2",w:"ፀሓይ",e:"☀️"}],
   words(bases){ const all=ANIMALS.concat(BODY,this.EXTRA), fam=c=>(rowOf(c)||{}).b;
     const starts=all.filter(x=>bases.includes(fam(first(x.w))));
     const inside=all.filter(x=>!starts.includes(x)&&[...x.w].some(c=>bases.includes(fam(c))&&!starts.some(y=>fam(first(y.w))===fam(c))));

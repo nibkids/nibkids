@@ -39,7 +39,7 @@ const PLAN={
   EXTRA:[
   {id:"x-two",w:"ሁለት",e:"✌️"},{id:"x-watermelon",w:"ሐብሐብ",e:"🍉"},{id:"x-car",w:"መኪና",e:"🚗"},{id:"x-clock",w:"ሰዓት",e:"⏰"},
   {id:"x-violin",w:"ቫዮሊን",e:"🎻"},{id:"x-tomato",w:"ቲማቲም",e:"🍅"},{id:"x-chocolate",w:"ቸኮሌት",e:"🍫"},{id:"x-ball",w:"ኳስ",e:"⚽"},
-  {id:"x-friend",w:"ጓደኛ",e:"🧑‍🤝‍🧑"},{id:"x-moon",w:"ጨረቃ",e:"🌙"},{id:"x-sun",w:"ጸሐይ",e:"☀️"},{id:"x-apple",w:"ፖም",e:"🍎"},{id:"x-jebena",w:"ጀበና",e:"☕"}],
+  {id:"x-friend",w:"ጓደኛ",e:"🧑‍🤝‍🧑"},{id:"x-moon",w:"ጨረቃ",e:"🌙"},{id:"x-sun",w:"ጸሐይ",e:"☀️"},{id:"x-apple",w:"ፖም",e:"🍎"},{id:"x-jebena",w:"ጀበና",e:"☕"},{id:"x-wedding",w:"ሠርግ",e:"💒"},{id:"x-power",w:"ኃይል",e:"⚡"},{id:"x-pagume",w:"ጳጉሜ",e:"📅"},{id:"x-swing",w:"ዥዋዥዌ",e:"🛝"},{id:"x-sunflower",w:"የሱፍ አበባ",e:"🌻"}],
   words(bases){ const all=ANIMALS.concat(BODY,this.EXTRA), fam=c=>(rowOf(c)||{}).b;
     const starts=all.filter(x=>bases.includes(fam(first(x.w))));
     const inside=all.filter(x=>!starts.includes(x)&&[...x.w].some(c=>bases.includes(fam(c))&&!starts.some(y=>fam(first(y.w))===fam(c))));
