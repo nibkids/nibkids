@@ -1,4 +1,4 @@
-const CACHE = "nib-ti-v22";
+const CACHE = "nib-ti-v23";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "bee.png",
   "fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2", "fonts/noto-sans-ethiopic-ethiopic-900-normal.woff2",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/fredoka-latin-ext-700-normal.woff2",

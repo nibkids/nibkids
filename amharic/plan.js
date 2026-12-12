@@ -35,7 +35,15 @@ const PLAN={
   // letters from earlier weeks that are due again (weakest first)
   reviewLetters(n=4){ const s=this.state()||{bases:[]}, cur=new Set(this.lettersOf(s.bases)), st=this.stats(), t=this.now().getTime();
     return Object.keys(st).filter(c=>!cur.has(c)&&(!this.easy()||FIDEL.includes(c))).sort((a,b)=>(st[a].due-st[b].due)||(st[a].b-st[b].b)).filter(c=>st[c].due<=t+864e5).slice(0,n); },
-  words(bases){ const all=ANIMALS.concat(BODY); return all.filter(x=>bases.includes((rowOf(first(x.w))||{}).b)); },
+  // extra picture words so every common letter family has one (used by the week pack only)
+  EXTRA:[
+  {id:"x-two",w:"ሁለት",e:"✌️"},{id:"x-watermelon",w:"ሐብሐብ",e:"🍉"},{id:"x-car",w:"መኪና",e:"🚗"},{id:"x-clock",w:"ሰዓት",e:"⏰"},
+  {id:"x-violin",w:"ቫዮሊን",e:"🎻"},{id:"x-tomato",w:"ቲማቲም",e:"🍅"},{id:"x-chocolate",w:"ቸኮሌት",e:"🍫"},{id:"x-ball",w:"ኳስ",e:"⚽"},
+  {id:"x-friend",w:"ጓደኛ",e:"🧑‍🤝‍🧑"},{id:"x-moon",w:"ጨረቃ",e:"🌙"},{id:"x-sun",w:"ጸሐይ",e:"☀️"},{id:"x-apple",w:"ፖም",e:"🍎"},{id:"x-jebena",w:"ጀበና",e:"☕"}],
+  words(bases){ const all=ANIMALS.concat(BODY,this.EXTRA), fam=c=>(rowOf(c)||{}).b;
+    const starts=all.filter(x=>bases.includes(fam(first(x.w))));
+    const inside=all.filter(x=>!starts.includes(x)&&[...x.w].some(c=>bases.includes(fam(c))&&!starts.some(y=>fam(first(y.w))===fam(c))));
+    return starts.concat(inside); },
   daySteps(d){ const easy=this.easy(), s=this.state()||{bases:[]}, legsOk=s.bases.some(b=>legsOf(b));
     const D=[
       [["meet","👀","Meet the new letters"],["trace","✍️","Trace them"]],
@@ -151,7 +159,8 @@ function startingPoint(){
 function printWeekPack(bases){
   let el=document.getElementById("printSheet"); if(!el){ el=document.createElement("div"); el.id="printSheet"; document.body.appendChild(el); }
   const pages=bases.map(b=>`<div class="ps-page">${sheetHtml(b)}</div>`);
-  const w=PLAN.words(bases)[0]; if(w) pages.push(`<div class="ps-page"><img class="ps-color" src="${makePrintCanvas(w).toDataURL("image/png")}"></div>`);
+  const ws=bases.map(b=>PLAN.words([b])[0]).filter(Boolean).filter((w,i,a)=>a.indexOf(w)===i);
+  ws.forEach(w=>pages.push(`<div class="ps-page"><img class="ps-color" src="${makePrintCanvas(w).toDataURL("image/png")}"></div>`));
   if(!PLAN.easy()){ const saved=FOCUS; FOCUS={bases}; const p=cwPuzzle(true); FOCUS=saved; pages.push(`<div class="ps-page">${crossHtml(p)}</div>`); }
   el.innerHTML=pages.join("");
   document.body.classList.add("printing"); endPrintingLater(); setTimeout(()=>{ try{ window.print(); }catch(e){} },300);

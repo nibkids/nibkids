@@ -110,7 +110,8 @@ function endPrintingLater(){ const done=()=>document.body.classList.remove("prin
   // backup: when the person comes back to the app after printing
   setTimeout(()=>document.addEventListener("pointerdown",done,{once:true}),1500); }
 function sheetHtml(ch){
-  const it=(ANIMALS.concat(BODY)).find(x=>first(x.w)===ch);
+  const all=ANIMALS.concat(BODY,(typeof PLAN!=="undefined"&&PLAN.EXTRA)||[]), fb=(rowOf(ch)||{}).b;
+  const it=all.find(x=>first(x.w)===ch)||all.find(x=>(rowOf(first(x.w))||{}).b===fb);
   return `<div class="ps-head"><div class="ps-big">${ch}</div><div><div class="ps-title">${LANG.sheetTitle}</div>
     <div class="ps-sub">${soundOf(ch)}${it?` · ${it.e} ${it.w}`:""}</div><div class="ps-name">${LANG.nameLine}: ______________________</div></div></div>
     ${[0,1,2].map(()=>`<div class="ps-row">${Array.from({length:5},()=>`<div class="ps-cell trace">${ch}</div>`).join("")}</div>`).join("")}
