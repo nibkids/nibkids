@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="26";
+const APP_VERSION="27";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -637,7 +637,7 @@ function renderTrace(box){
 /* --- drag the letter onto the picture --- */
 let matchRes=[];
 function renderMatch(box){
-  const items=FOCUS?focusPick(ANIMALS.concat(BODY),LV().matchN,distinctFirst):pickN(ANIMALS.concat(BODY),LV().matchN,distinctFirst);
+  const items=FOCUS?focusPick(ANIMALS.concat(BODY),LV().matchN,(x,out)=>!out.some(o=>o.w===x.w)):pickN(ANIMALS.concat(BODY),LV().matchN,distinctFirst);
   box.innerHTML=`<section class="game">
     <div class="title-bar">${PHR.match}</div><div class="hint" style="margin-top:4px">Drag each letter onto the picture that starts with it</div>
     <div class="zones">${items.map(x=>`<div class="zone" data-l="${first(x.w)}" data-w="${x.w}"><div class="em">${picHtml(x)}</div><div class="slot"></div></div>`).join("")}</div>

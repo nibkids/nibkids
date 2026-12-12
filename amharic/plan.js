@@ -95,9 +95,11 @@ const PLAN={
     b.querySelector("#fbBack").onclick=()=>{ S.play("tab"); FOCUS=null; go("plan"); }; }
 };
 const inFocus=ch=>!!(FOCUS&&ch&&rowOf(ch)&&FOCUS.bases.includes(rowOf(ch).b));
-function focusPick(all,n,distinct){ // items for this week first, then others to fill up
-  const mine=pickN(all.filter(x=>inFocus(first(x.w))),n,distinct);
-  const rest=pickN(all.filter(x=>!mine.includes(x)),n-mine.length,(x,out)=>distinct(x,mine.concat(out)));
+function focusPick(all,n,distinct){ // only words for this week's letter families; other letters only if there are almost none
+  const fam=c=>(rowOf(c)||{}).b, pool=all.concat(PLAN.EXTRA.filter(x=>!all.includes(x))).filter(x=>FOCUS.bases.includes(fam(first(x.w))));
+  const mine=pickN(pool,n,distinct);
+  if(mine.length>=2) return shuffle(mine);
+  const rest=pickN(all.filter(x=>!mine.includes(x)),2-mine.length,(x,out)=>distinct(x,mine.concat(out)));
   return shuffle(mine.concat(rest)); }
 
 /* ---------- the 📅 tab ---------- */
