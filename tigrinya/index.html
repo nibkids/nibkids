@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="23";
+const APP_VERSION="24";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -463,7 +463,7 @@ document.getElementById("fWord").onclick=()=>{ const e=fList[fIdx]; if(e.item) s
 const step=d=>{ S.play("tab"); fIdx=(fIdx+d+fList.length)%fList.length; showFocus(); };
 document.getElementById("prevBtn").onclick=()=>step(-1);
 document.getElementById("nextBtn").onclick=()=>step(1);
-const closeFocus=()=>{ stopRec(); stopVoice(); ov.classList.remove("open"); };
+const closeFocus=()=>{ stopRec(); stopVoice(); ov.classList.remove("open"); if(typeof onFocusClosed==="function"){ const f=onFocusClosed; onFocusClosed=null; setTimeout(f,250); } };
 document.getElementById("closeBtn").onclick=closeFocus;
 ov.onclick=e=>{ if(e.target===ov) closeFocus(); };
 let sx=null; ov.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
@@ -732,8 +732,8 @@ function playerEditor(p,onDone){
   const isNew=!p; p=p||{id:"k"+Date.now(),name:"",age:5,sex:"girl",fig:"girl-braids"};
   const ov=document.createElement("div"); ov.className="overlay open"; let age=p.age, sex=p.sex, fig=p.fig, lv=p.level||"";
   ov.innerHTML=`<div class="card"><button class="close">×</button><h3 style="margin:0 0 8px">${isNew?"➕":"✏️"} 🧒</h3>
-    <input type="text" id="peName" value="${p.name}" placeholder="Name" style="width:100%;font-family:Eth,Fredoka;font-size:26px;padding:8px;border-radius:12px;border:2px solid #ddd;-webkit-user-select:text;user-select:text">
-    <div class="hint" style="margin-top:8px">Age</div><div class="pe-ages">${[3,4,5,6,7,8,9,10].map(a=>`<button data-a="${a}">${a}</button>`).join("")}</div>
+    <input type="text" id="peName" value="${p.name}" placeholder="Child's first name" style="width:100%;font-family:Eth,Fredoka;font-size:26px;padding:8px;border-radius:12px;border:2px solid #ddd;-webkit-user-select:text;user-select:text">
+    <div class="hint" style="margin-top:8px">Age (sets the starting level)</div><div class="pe-ages">${[3,4,5,6,7,8,9,10].map(a=>`<button data-a="${a}">${a}</button>`).join("")}</div>
     <div class="pe-sex"><button data-s="girl">👧</button><button data-s="boy">👦</button></div>
     <div class="fig-pick" id="peFig"></div>
     <div class="hint" id="peLv"></div>
@@ -757,13 +757,14 @@ function playerEditor(p,onDone){
   paint();
 }
 function showPicker(first){
+  if(first && !getPlayers().length){ firstRunWelcome(); return; }
   document.querySelectorAll(".picker").forEach(x=>x.remove());
   const players=getPlayers(), ov=document.createElement("div"); ov.className="overlay open picker"; const parent=store.get("recMode",false);
-  ov.innerHTML=`<div class="card"><h2 class="eth" style="margin:4px 0 10px;color:var(--purple)">${LANG.whoPlays}</h2>
+  ov.innerHTML=`<div class="card"><h2 class="eth" style="margin:4px 0 10px;color:var(--purple)">${LANG.whoPlays}</h2><div class="pk-en">Who is playing?</div>
     <div class="pk-row">${players.map(p=>{ const lv=p.level||levelForAge(p.age);
       return `<div class="pk" data-id="${p.id}"><div class="pk-face"></div><div class="eth pk-name">${p.name.replace(/[<>]/g,"")}</div><div class="pk-age">${p.age} ${"⭐".repeat(lv==="easy"?1:lv==="normal"?2:3)}</div>
         <button class="pk-edit" data-id="${p.id}" ${parent?"":"hidden"}>✏️</button></div>`; }).join("")}
-      <div class="pk pk-add" id="pkAdd"><div class="pk-plus">➕</div><div class="pk-age">New player</div></div></div>
+      <div class="pk pk-add" id="pkAdd"><div class="pk-plus">➕</div><div class="pk-age">Add child</div></div></div>
     <button class="btn" id="pkGuest" style="margin-top:12px;background:#eee;box-shadow:0 4px 0 #ccc">▶ Just play</button>
     ${first?"":`<button class="close">×</button>`}</div>`;
   document.body.appendChild(ov);

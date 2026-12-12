@@ -165,3 +165,59 @@ function printWeekPack(bases){
   el.innerHTML=pages.join("");
   document.body.classList.add("printing"); endPrintingLater(); setTimeout(()=>{ try{ window.print(); }catch(e){} },300);
 }
+
+/* ===== 🐝 first run: welcome → add child → hello from Nib → first letter → star → paper ===== */
+const FR_ALL={
+  Amharic:{who:"ማን ይማራል?",add:"ልጅ ያክሉ",go:"እንጀምር!",paper:"በወረቀት እንለማመድ?",print:"አትም",done:"ለዛሬ በቃ",great:"ጎበዝ!"},
+  Tigrinya:{who:"መን ይመሃር?",add:"ቆልዓ ወስኹ",go:"ንጀምር!",paper:"ብወረቐት ንለማመድ?",print:"ሕተም",done:"ንሎሚ ይኣክል",great:"ጎበዝ!"}
+};
+const frT=()=>FR_ALL[LANG.name]||FR_ALL.Amharic;
+var onFocusClosed=null;
+(function(){ const st=document.createElement("style"); st.textContent=`
+.fr{position:fixed;inset:0;z-index:9;background:var(--cream,#FBF6EE);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.fr .in{max-width:420px;width:100%;text-align:center}
+.fr img.bee{width:150px;height:auto;display:block;margin:0 auto 6px}
+.fr .t1{font-family:Eth,sans-serif;font-weight:900;font-size:34px;color:var(--purple,#6a3fa0);line-height:1.2}
+.fr .t2{font:700 22px Fredoka,system-ui,sans-serif;margin:2px 0 8px}
+.fr .p{color:#6b5443;margin:6px 0 18px;font-size:17px;line-height:1.45}
+.fr .big{display:block;width:100%;font:700 22px Fredoka,system-ui,sans-serif;border:0;border-radius:22px;padding:16px;background:var(--green,#2e9e5b);color:#fff;box-shadow:0 6px 0 #1f7a43;cursor:pointer;margin-top:6px}
+.fr .big .eth{font-family:Eth,sans-serif;font-weight:900;margin-left:6px}
+.fr .big.alt{background:#fff;color:var(--ink,#3B2416);box-shadow:0 6px 0 #ddd;border:3px solid #eee}
+.fr .link{background:none;border:0;color:#6b5443;text-decoration:underline;font-size:16px;margin-top:18px;cursor:pointer;padding:8px}
+.fr .letter{font-family:Eth,sans-serif;font-weight:900;font-size:130px;line-height:1;margin:8px auto 4px;background:#fff;border:5px solid var(--honey,#E3A33B);border-radius:30px;width:190px;padding:14px 0;cursor:pointer}
+.fr .bubble{background:#fff;border:3px solid #f1e6d6;border-radius:22px;padding:12px 16px;font-size:19px;margin:4px 0 12px}
+.fr .bubble b{font-family:Eth,Fredoka,sans-serif}
+.pk-en{font:600 15px system-ui,sans-serif;color:#6b5443;margin:-6px 0 10px}`; document.head.appendChild(st); })();
+function frBox(html){ document.querySelectorAll(".fr").forEach(x=>x.remove()); const d=document.createElement("div"); d.className="fr"; d.innerHTML=`<div class="in">${html}</div>`; document.body.appendChild(d); return d; }
+function firstRunWelcome(){
+  const d=frBox(`<img class="bee" src="bee.png" alt="">
+    <div class="t1">${frT().who}</div><div class="t2">Who is learning?</div>
+    <div class="p">Add your child to get a weekly plan: one or two short steps a day, with paper practice.</div>
+    <button class="big" id="frAdd">➕ Add your child<span class="eth">· ${frT().add}</span></button>
+    <button class="link" id="frGuest">Just look around first</button>`);
+  d.querySelector("#frAdd").onclick=()=>{ S.init(); S.play("open"); playerEditor(null,rec=>{ if(!rec) return; d.remove(); choosePlayer(rec.id); firstRunHello(rec); }); };
+  d.querySelector("#frGuest").onclick=()=>{ d.remove(); PLAYER=null; try{ sessionStorage.setItem("picked","1"); }catch(e){} updatePlayerBtn(); go("plan",true); };
+}
+function firstRunHello(rec){
+  const s=PLAN.ensureWeek(), L=s.bases[0]||FIDEL[0], name=String(rec.name||"").replace(/[<>&"]/g,"");
+  const d=frBox(`<img class="bee" src="bee.png" alt="">
+    <div class="bubble">ሰላም <b>${name}</b>! 🐝<br>Your first letter today is:</div>
+    <div class="letter" id="frL">${L}</div><div class="p" style="margin-top:4px">Tap the letter to hear it 🔊</div>
+    <button class="big" id="frGo">▶ Let's go<span class="eth">· ${frT().go}</span></button>`);
+  setTimeout(()=>{ try{ say(name); }catch(e){} },300);
+  d.querySelector("#frL").onclick=()=>{ S.init(); say(L); };
+  d.querySelector("#frGo").onclick=()=>{ S.init(); d.remove(); onFocusClosed=null;
+    PLAN.start({id:"meet",ico:"👀",t:"Meet the new letters"}); setTimeout(()=>{ onFocusClosed=()=>firstRunDone(rec,L); },400); };
+}
+function firstRunDone(rec,L){
+  const name=String(rec.name||"").replace(/[<>&"]/g,"");
+  const d=frBox(`<div style="font-size:84px;line-height:1">⭐</div>
+    <div class="t1">${frT().great}</div><div class="t2">Great start, ${name}!</div>
+    <div class="p">Now practise on paper: print today's sheet for <b class="eth">${L}</b> and trace it with a pencil.<br><span class="eth">${frT().paper}</span></div>
+    <button class="big" id="frPrint">🖨️ Print today's sheet<span class="eth">· ${frT().print}</span></button>
+    <button class="big alt" id="frDone" style="margin-top:14px">✓ Done for today<span class="eth">· ${frT().done}</span></button>
+    <div class="p" style="margin-top:16px;font-size:15px">Come back tomorrow: the 📅 tab shows the next step.</div>`);
+  try{ S.play("star"); confetti(); }catch(e){}
+  d.querySelector("#frPrint").onclick=()=>{ d.remove(); renderPlan(); printSheet(L); };
+  d.querySelector("#frDone").onclick=()=>{ d.remove(); go("plan",true); };
+}
