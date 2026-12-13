@@ -5,12 +5,16 @@
 let FOCUS=null;   // when set, the games only use these letters
 const PLAN={
   INT:[0,1,2,4,8,16],                                   // days until a letter comes back, by box
-  per(){ return {easy:2,normal:2,hard:3}[(playerInfo()||{level:"normal"}).level]||2; },
+  per(){ return {easy:2,normal:2,hard:2}[(playerInfo()||{level:"normal"}).level]||2; },
   easy(){ return !LV().forms; },
   lettersOf(bases){ return this.easy()?bases.slice():bases.flatMap(b=>formsOf(b)); },
   today(d=new Date()){ return d.toISOString().slice(0,10); },
   monday(d=new Date()){ const x=new Date(d); x.setHours(12,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return this.today(x); },
   dayIndex(d=new Date()){ return (d.getDay()+6)%7; },
+  addDays(iso,n){ const x=new Date(iso+"T12:00:00"); x.setDate(x.getDate()+n); return x; },
+  // which plan day (0..6) it is: counted from the day this plan week started
+  planDay(){ const s=this.state(); if(!s||!s.weekStart) return this.dayIndex(this.now());
+    const d=Math.floor((new Date(this.today(this.now())+"T12:00:00")-new Date(s.weekStart+"T12:00:00"))/864e5); return Math.max(0,Math.min(6,d)); },
   now(){ return window.__planNow?new Date(window.__planNow):new Date(); },   // tests can move the clock
   stats(){ return store.get("stats",{})||{}; },
   record(ch,ok){ if(!playerInfo()||!ch||!rowOf(ch)) return; const st=this.stats(), s=st[ch]||{b:0,r:0,w:0,d:"",due:0}, t=this.today(this.now());
@@ -23,13 +27,15 @@ const PLAN={
   state(){ return store.get("plan",null); },
   save(s){ store.set("plan",s); },
   // start a plan, or move on when a new week has begun (only if this week's letters are mostly learnt)
-  ensureWeek(){ const now=this.now(), mon=this.monday(now); let s=this.state();
-    if(!s||!s.bases||!s.bases.length){ s={bases:this.nextBases(0),weekStart:mon,week:1,done:{},note:""}; this.save(s); return s; }
-    if(mon>s.weekStart){ const m=this.mastery(this.lettersOf(s.bases));
+  ensureWeek(){ const now=this.now(), t=this.today(now); let s=this.state();
+    if(!s||!s.bases||!s.bases.length){ s={bases:this.nextBases(0),weekStart:t,week:1,done:{},note:""}; this.save(s); return s; }
+    if(this.today(this.addDays(s.weekStart,7))<=t){ const m=this.mastery(this.lettersOf(s.bases));
       if(m>=.6){ const last=FIDEL.indexOf(s.bases[s.bases.length-1]); const nb=this.nextBases(last+1); s.bases=nb.length?nb:this.nextBases(0); s.week=(s.week||1)+1; s.note=""; }
       else s.note="repeat";
-      s.weekStart=mon; s.done={}; this.save(s); }
+      s.weekStart=t; s.done={}; this.save(s); }
     if(!s.bases.length){ s.bases=FIDEL.slice(0,this.per()); this.save(s); }
+    // nothing done yet this week: the week waits for the child (day 1 = the first day they actually start)
+    if(!Object.keys(s.done||{}).length && (s.weekStart<t || s.bases.length>this.per())){ s.weekStart=t; s.bases=s.bases.slice(0,this.per()); this.save(s); }
     return s; },
   setBases(bases){ const s=this.ensureWeek(); s.bases=bases; s.done={}; s.note=""; this.save(s); },
   // letters from earlier weeks that are due again (weakest first)
@@ -76,7 +82,7 @@ const PLAN={
   start(step){ const s=this.ensureWeek(), bases=s.bases, rev=this.reviewLetters();
     const revBases=[...new Set(rev.map(c=>rowOf(c).b))];
     FOCUS={step:step.id,bases:step.id==="review"?[...new Set(bases.concat(revBases))]:bases.slice(),
-      letters:step.id==="review"?[...new Set(this.lettersOf(bases).concat(rev))]:(step.id==="trace"&&!this.easy()&&this.dayIndex(this.now())===0)?this.partLetters(bases,0):this.lettersOf(bases), label:`${step.ico} ${step.t}`};
+      letters:step.id==="review"?[...new Set(this.lettersOf(bases).concat(rev))]:(step.id==="trace"&&!this.easy()&&this.planDay()===0)?this.partLetters(bases,0):this.lettersOf(bases), label:`${step.ico} ${step.t}`};
     S.play("open");
     const P=(tab,key,val)=>{ store.set(key,val); go(tab,false,true); };
     switch(step.id){
@@ -120,7 +126,7 @@ function renderPlan(){
   if(!p){ view.innerHTML=`<section class="lesson"><div class="title-bar">📅 ${LANG.planTab}</div>
       <div class="hint" style="margin:16px 0">Choose or add a player to get a weekly plan</div><button class="btn grn" id="plPick">👧 👦</button></section>`;
     document.getElementById("plPick").onclick=()=>showPicker(false); return; }
-  const s=PLAN.ensureWeek(), today=PLAN.dayIndex(PLAN.now()); if(planDay===null) planDay=today;
+  const s=PLAN.ensureWeek(), today=PLAN.planDay(); if(planDay===null) planDay=today;
   const letters=PLAN.lettersOf(s.bases), m=PLAN.mastery(letters), parent=store.get("recMode",false);
   const steps=PLAN.daySteps(planDay);
   view.innerHTML=`<section class="lesson plan">
@@ -132,7 +138,7 @@ function renderPlan(){
     ${PLAN.easy()?"":`<div class="pl-forms eth">${s.bases.map(b=>formsOf(b).join(" ")).join("<br>")}</div>`}
     <div class="pl-meter"><i style="width:${Math.round(m*100)}%"></i></div><div class="hint" style="margin-top:2px">${m>0?Math.round(m*100)+"% learnt this week":"This week: "+letters.length+" letters to learn. Stars fill this bar."}</div>${planNext(today)}
     <div class="pl-days">${LANG.days.map((d,i)=>{ const all=PLAN.daySteps(i).every(x=>PLAN.isDone(x.id));
-      return `<button data-d="${i}" class="${i===planDay?"on":""} ${i===today?"today":""}"><span class="eth">${d}</span><small class="pl-en">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small>${all?"✓":""}</button>`; }).join("")}</div>
+      return `<button data-d="${i}" class="${i===planDay?"on":""} ${i===today?"today":""}">${(()=>{ const wd=PLAN.dayIndex(PLAN.addDays(s.weekStart,i)); return `<span class="eth">${LANG.days[wd]}</span><small class="pl-en">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][wd]}</small>`; })()}${all?"✓":""}</button>`; }).join("")}</div>
     <div class="pl-steps">${steps.map(x=>`<button class="pl-step ${PLAN.isDone(x.id)?"done":""}" data-id="${x.id}"><span class="ico">${x.ico}</span><span>${x.t}</span><b>${PLAN.isDone(x.id)?"✓":"▶"}</b></button>`).join("")}</div>
     <h3 style="margin:18px 0 6px;color:var(--purple)">🗺️ All letters</h3>
     <div class="pl-map">${FIDEL.map(b=>{ const fm=PLAN.familyMastery(b), cls=fm>=.6?"k":fm>0?"p":""; return `<div class="pl-cell ${cls} ${s.bases.includes(b)?"cur":""}"><span class="eth">${b}</span>${fm>=.6?"<i>⭐</i>":""}</div>`; }).join("")}</div>
