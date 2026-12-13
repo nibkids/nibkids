@@ -226,19 +226,21 @@ function firstRunHello(rec){
   setTimeout(()=>{ try{ say(name).then(()=>say(L)); }catch(e){} },300);
   d.querySelector("#frL").onclick=()=>{ S.init(); say(L); };
   d.querySelector("#frGo").onclick=()=>{ S.init(); d.remove(); onFocusClosed=null;
-    window.frFinish=true; S.play("open"); openFocus(PLAN.lettersOf([L]).map(l=>({letter:l})),0); setTimeout(()=>{ onFocusClosed=()=>firstRunDone(rec,L); },400); };
+    window.frFinish=true; S.play("open"); PLAN.markDone("meet"); openFocus(PLAN.lettersOf([L]).map(l=>({letter:l})),0); setTimeout(()=>{ onFocusClosed=()=>firstRunDone(rec,L); },400); };
 }
 function firstRunDone(rec,L){
   const name=String(rec.name||"").replace(/[<>&"]/g,"");
   const d=frBox(`<div style="font-size:84px;line-height:1">⭐</div>
     <div class="t1">${frT().great}</div><div class="t2">Great start, ${name}!</div>
     <div class="p">You met <b class="eth">${L}</b> and its sounds. Have a printer? Print a sheet and trace it with a pencil.<br><span class="eth">${frT().paper}</span></div>
-    <button class="big" id="frDone">✓ Done for today · see you tomorrow<span class="eth">· ${frT().done}</span></button>
-    <button class="big alt" id="frPrint" style="margin-top:14px">🖨️ Print a practice sheet (optional)<span class="eth">· ${frT().print}</span></button>
-    <div class="p" style="margin-top:16px;font-size:15px">Come back tomorrow: the 📅 tab shows the next step.</div>`);
+    <button class="big" id="frMore">▶ Keep learning<span class="eth">· ቀጥል</span></button>
+    <button class="big alt" id="frPrint" style="margin-top:14px">🖨️ Print a practice sheet<span class="eth">· ${frT().print}</span></button>
+    <button class="link" id="frDone">✓ Done for today · ${frT().done}</button>
+    <div class="p" style="margin-top:6px;font-size:15px">The 📅 tab always shows the next step.</div>`);
   try{ S.play("star"); }catch(e){}
   d.querySelector("#frPrint").onclick=()=>{ d.remove(); renderPlan(); printSheet(L); };
   d.querySelector("#frDone").onclick=()=>{ d.remove(); go("plan",true); };
+  d.querySelector("#frMore").onclick=()=>{ d.remove(); go("plan",true); const st=PLAN.daySteps(PLAN.planDay()).find(x=>!PLAN.isDone(x.id)); if(st) setTimeout(()=>PLAN.start(st),250); };
 }
 
 // "what now?" card at the top of the week tab
