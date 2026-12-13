@@ -68,6 +68,7 @@ const PLAN={
       [["review","🔁","Review quiz"],...(legsOk?[["legs","🦵","How many legs?"]]:[])],
       [["cross","🔠","Crossword"],["color","🎨","Colour a word page"]],
       [["summary","⭐","This week's stars"],["free","🎮","Free play"]]];
+    if(d===0&&(!store.get("storyRead",false)||this.isDone("story"))) D[0]=[["story","📖","Read Nib's story (3 min)"],...D[0]];
     return D[d].map(([id,ico,t])=>({id,ico,t})); },
   isDone(id){ const s=this.state(); return !!(s&&s.done&&s.done[id]); },
   markDone(id){ const s=this.ensureWeek(); if(s.done[id]) return; s.done[id]=true; this.save(s);
@@ -99,6 +100,7 @@ const PLAN={
       case "memory": return P("play","playView","memory");
       case "legs": return P("legs","legsView","game");
       case "cross": cwPuzzle(true); return P("paint","paintView","cross");
+      case "story": this.markDone("story"); store.set("storyRead",true); FOCUS=null; location.href="../books/path-of-stars/?s=ti"; return;
       case "summary": this.markDone("summary"); FOCUS=null; return weekSummary();
       case "free": this.markDone("free"); FOCUS=null; return go("play");
     } },

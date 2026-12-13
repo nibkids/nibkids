@@ -224,7 +224,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="25";
+const APP_VERSION="26";
 const LANG={"again": "እንደገና", "name": "Amharic", "short": "fidel-amharic", "artDb": "am-art", "tab": "ስዕል", "tWrite": "ጻፍ", "tColor": "ቀለም", "tScan": "ስዕልህ", "writeTitle": "በወረቀት ላይ ጻፍ", "takePhoto": "ፎቶ አንሳ", "sheetTitle": "የጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "ይህ ገጽ", "printBook": "ሁሉም ገጾች", "bigBox": "ስዕል ሳል", "crossTab": "ቃላት", "crossTitle": "ቃላቱን ጻፍ", "animalsLbl": "እንስሳት", "familyLbl": "ቤተሰብ", "family": [], "whoPlays": "ማን ይጫወታል?", "planTab": "ሳምንት", "days": ["ሰኞ", "ማክ", "ረቡ", "ሐሙ", "ዓር", "ቅዳ", "እሁ"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -237,8 +237,10 @@ const LEVELS={
     if(Array.isArray(d.players)) localStorage.setItem("am_players",JSON.stringify(d.players));
     if(Array.isArray(d.family)) localStorage.setItem("am_family",JSON.stringify(d.family));
   }catch(e){} history.replaceState(null,"",location.pathname); })();
+let OPEN_L=null; (function(){ const m=location.hash.match(/^#letter=([0-9a-f]{4,5})$/); if(!m) return; OPEN_L=String.fromCodePoint(parseInt(m[1],16)); history.replaceState(null,"",location.pathname); })();
+function openPending(){ if(!OPEN_L) return; const L=OPEN_L; OPEN_L=null; setTimeout(()=>{ try{ openFocus(PLAN.lettersOf([L]).map(l=>({letter:l})),0); }catch(e){} },350); }
 let PLAYER=null; try{ PLAYER=JSON.parse(localStorage.getItem("am_player")); }catch(e){}
-const perPlayer=k=>PLAYER&&/^(best_|bestStreak$|cross$|traceIdx$|wcBase$|wcForm$|stats$|plan$)/.test(k)?PLAYER+"_"+k:k;
+const perPlayer=k=>PLAYER&&/^(best_|bestStreak$|cross$|traceIdx$|wcBase$|wcForm$|stats$|plan$|storyRead$)/.test(k)?PLAYER+"_"+k:k;
 const store={ get(k,d){ try{ const v=localStorage.getItem("am_"+perPlayer(k)); return v==null?d:JSON.parse(v);}catch(e){return d;} },
               set(k,v){ try{ localStorage.setItem("am_"+perPlayer(k),JSON.stringify(v)); }catch(e){} } };
 function getPlayers(){ try{ return JSON.parse(localStorage.getItem("am_players"))||[]; }catch(e){ return []; } }
@@ -743,7 +745,7 @@ function go(id,keepScroll,keepFocus){
 function playerFace(p,size=150){ const c=document.createElement("canvas"); c.width=c.height=size; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,size,size);
   drawFigure(x,size*.04,0,size*.92,p.fig||"girl-braids"); return c; }
 function updatePlayerBtn(){ const b=document.getElementById("playerBtn"), p=playerInfo(); b.textContent=""; if(p){ const c=playerFace(p,60); c.style.cssText="width:100%;height:100%;border-radius:50%"; b.appendChild(c); } else b.textContent="👤"; }
-function choosePlayer(id){ PLAYER=id; try{ localStorage.setItem("am_player",JSON.stringify(PLAYER)); sessionStorage.setItem("picked","1"); }catch(e){} updatePlayerBtn(); go(store.get("tab","plan"),true); }
+function choosePlayer(id){ PLAYER=id; try{ localStorage.setItem("am_player",JSON.stringify(PLAYER)); sessionStorage.setItem("picked","1"); }catch(e){} updatePlayerBtn(); go(store.get("tab","plan"),true); openPending(); }
 function playerEditor(p,onDone){
   const isNew=!p; p=p||{id:"k"+Date.now(),name:"",age:5,sex:"girl",fig:"girl-braids"};
   const ov=document.createElement("div"); ov.className="overlay open"; let age=p.age, sex=p.sex, fig=p.fig, lv=p.level||"";
@@ -773,7 +775,7 @@ function playerEditor(p,onDone){
   paint();
 }
 function showPicker(first){
-  if(first && !getPlayers().length){ firstRunWelcome(); return; }
+  if(first && !getPlayers().length){ OPEN_L=null; firstRunWelcome(); return; }
   document.querySelectorAll(".picker").forEach(x=>x.remove());
   const players=getPlayers(), ov=document.createElement("div"); ov.className="overlay open picker"; const parent=store.get("recMode",false);
   ov.innerHTML=`<div class="card"><h2 class="eth" style="margin:4px 0 10px;color:var(--purple)">${LANG.whoPlays}</h2><div class="pk-en">Who is playing?</div>
@@ -788,14 +790,14 @@ function showPicker(first){
     b.onclick=e=>{ if(e.target.closest(".pk-edit")) return; S.init(); S.play("star"); ov.remove(); choosePlayer(p.id); say(p.name); }; });
   ov.querySelectorAll(".pk-edit").forEach(b=>b.onclick=()=>playerEditor({...players.find(x=>x.id===b.dataset.id)},()=>showPicker(first)));
   ov.querySelector("#pkAdd").onclick=()=>{ S.play("open"); playerEditor(null,rec=>{ if(rec){ ov.remove(); choosePlayer(rec.id); } else showPicker(first); }); };
-  ov.querySelector("#pkGuest").onclick=()=>{ PLAYER=null; try{ localStorage.removeItem("am_player"); sessionStorage.setItem("picked","1"); }catch(e){} ov.remove(); updatePlayerBtn(); go(store.get("tab","plan"),true); };
+  ov.querySelector("#pkGuest").onclick=()=>{ PLAYER=null; try{ localStorage.removeItem("am_player"); sessionStorage.setItem("picked","1"); }catch(e){} ov.remove(); updatePlayerBtn(); go(store.get("tab","plan"),true); openPending(); };
   const cl=ov.querySelector(".close"); if(cl) cl.onclick=()=>ov.remove();
 }
 document.getElementById("playerBtn").onclick=()=>{ S.play("open"); showPicker(false); };
 updatePlayerBtn();
 go(store.get("tab","plan"));
 let picked=false; try{ picked=sessionStorage.getItem("picked")==="1"; }catch(e){}
-if(!picked) showPicker(true);
+if(!picked) showPicker(true); else openPending();
 
 if("serviceWorker" in navigator && location.protocol!=="file:"){
   let reloaded=false; navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded) return; reloaded=true; location.reload(); });

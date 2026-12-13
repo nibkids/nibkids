@@ -1,75 +1,111 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-lang="en" data-story="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nib and the Path of Stars · ንብና የኮከቦች መንገድ — Nib Kids</title>
-<meta name="description" content="A free bilingual picture book: Nib the bee brings Rihana and Gungun stars from home, and inside every star is a letter. Amharic with English or Danish.">
+<meta name="description" content="A free bilingual picture book with read-aloud audio: Nib the bee brings Rihana and Gungun stars from home, and inside every star is a letter. Amharic or Tigrinya, with English or Danish.">
 <link rel="icon" href="../../icon-192.png">
 <meta property="og:image" content="https://nibkids.com/books/path-of-stars/img/cover.jpg">
-<script>(function(){var l=null;try{l=localStorage.getItem("nib-book-lang")||localStorage.getItem("nib-lang")}catch(e){}if(l!=="da")l="en";document.documentElement.setAttribute("data-lang",l)})();</script>
+<script>(function(){var h=document.documentElement,l=null,s=null,q=location.search;try{l=localStorage.getItem("nib-book-lang")||localStorage.getItem("nib-lang");s=localStorage.getItem("nib-book-story")}catch(e){}
+if(/[?&]s=ti/.test(q))s="ti";else if(/[?&]s=am/.test(q))s="am";else if(!s&&l==="ti")s="ti";if(s!=="ti")s="am";if(l!=="da")l="en";h.setAttribute("data-lang",l);h.setAttribute("data-story",s)})();</script>
 <style>
 @font-face{font-family:Fr;font-weight:700;src:url(../../fredoka-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Eth;font-weight:900;src:url(../../noto-sans-ethiopic-ethiopic-900-normal.woff2) format("woff2")}
 @font-face{font-family:EthS;font-weight:700;src:url(../../amharic/fonts/noto-serif-ethiopic-ethiopic-700-normal.woff2) format("woff2")}
 :root{--honey:#E3A33B;--ink:#3B2416;--cream:#FBF6EE;--soft:#6b5443;--rust:#B5542D}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-html[data-lang=en] .da,html[data-lang=da] .en{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:900px;margin:0 auto}
-.top a{color:var(--ink);text-decoration:none;font:700 17px Fr,system-ui,sans-serif}
+html[data-lang=en] .da,html[data-lang=da] .en,html[data-story=am] .ti,html[data-story=ti] .am{display:none}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 16px;max-width:900px;margin:0 auto}
+.top>a{color:var(--ink);text-decoration:none;font:700 17px Fr,system-ui,sans-serif}
+.tgs{display:flex;gap:6px;flex-wrap:wrap}
 .tg{display:inline-flex;background:#fff;border:2px solid #F1E6D6;border-radius:999px;padding:3px}
-.tg button{border:0;background:none;font:600 14px system-ui,sans-serif;padding:6px 12px;border-radius:999px;color:var(--soft);cursor:pointer}
+.tg button{border:0;background:none;font:600 14px system-ui,sans-serif;padding:6px 11px;border-radius:999px;color:var(--soft);cursor:pointer}
 .tg button.on{background:var(--honey);color:#fff}
 header{text-align:center;padding:10px 16px 0;max-width:900px;margin:0 auto}
 header img{width:min(560px,100%);height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(59,36,22,.18)}
 h1{margin:18px 0 0;font:900 clamp(28px,6vw,40px)/1.2 Eth,sans-serif;color:var(--rust)}
 h2{margin:4px 0 0;font:700 clamp(22px,4.5vw,30px) Fr,system-ui,sans-serif}
 .intro{max-width:34em;margin:12px auto 0;color:var(--soft)}
-.sp{max-width:900px;margin:40px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.btn{display:inline-block;margin-top:10px;background:var(--honey);color:#fff;text-decoration:none;border:0;cursor:pointer;font:700 18px Fr,system-ui,sans-serif;padding:12px 22px;border-radius:999px;box-shadow:0 5px 0 #d9952c}
+.btn.sm{font-size:16px;padding:10px 18px}
+.btn .eth{font-family:Eth,sans-serif}
+#readAll.playing{background:var(--rust);box-shadow:0 5px 0 #8a3d1f}
+.sp{max-width:900px;margin:40px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;scroll-margin-top:12px}
 .sp img{width:100%;height:auto;border-radius:16px;box-shadow:0 6px 20px rgba(59,36,22,.14)}
-.sp figcaption{text-align:center;position:relative}
-.am{font:700 22px/1.75 EthS,Eth,serif;margin:0 0 14px}
+.sp figcaption{text-align:center;position:relative;padding:8px;border-radius:18px;transition:background .3s}
+.sp.now figcaption{background:#FFF1D6}
+.say{border:2px solid #F1E6D6;background:#fff;border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer;margin-bottom:8px}
+.sp.now .say{background:var(--honey);border-color:var(--honey)}
+.st{font:700 22px/1.75 EthS,Eth,serif;margin:0 0 14px}
 .en,.da{margin:0;color:var(--soft);font-size:18px}
+h2 .en,h2 .da,h3 .en,h3 .da,.btn .en,.btn .da{color:inherit;font-size:inherit}
 .pn{display:block;margin-top:12px;color:#c3a98a;font:700 13px Fr,sans-serif}
-@media(max-width:700px){.sp{grid-template-columns:1fr;gap:14px}.am{font-size:21px}}
+@media(max-width:700px){.sp{grid-template-columns:1fr;gap:14px}.st{font-size:21px}}
+.tap{max-width:640px;margin:44px auto 0;padding:22px 16px;text-align:center;background:#2B2350;border-radius:26px;color:#fff}
+.tap h3{margin:0 0 14px;font:700 20px Fr,system-ui,sans-serif}
+.stars{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.star{width:76px;height:76px;border:0;cursor:pointer;background:none;position:relative;padding:0}
+.star:before{content:"";position:absolute;inset:0;background:#F5C451;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 6px #ffd76a)}
+.star span{position:relative;font:900 26px Eth,sans-serif;color:#3B2416;top:4px}
+.star.pop{animation:pop .5s}@keyframes pop{50%{transform:scale(1.25) rotate(8deg)}}
 .end{max-width:640px;margin:56px auto 0;padding:0 16px;text-align:center}
 .cast{width:100%;border-radius:16px}
 .card{background:#fff;border:3px solid #F1E6D6;border-radius:22px;padding:18px 20px;margin-top:18px}
-.btn{display:inline-block;margin-top:10px;background:var(--honey);color:#fff;text-decoration:none;font:700 18px Fr,sans-serif;padding:12px 22px;border-radius:999px;box-shadow:0 5px 0 #d9952c}
+.card .q{font:700 21px/1.4 Fr,system-ui,sans-serif;color:var(--ink);margin:0}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:40px 16px}
 footer a{color:var(--ink)}
 </style></head><body>
-<div class="top"><a href="../../">🐝 Nib Kids</a><div class="tg"><button data-l="en">English</button><button data-l="da">Dansk</button></div></div>
+<div class="top"><a href="../../">🐝 Nib Kids</a><div class="tgs"><div class="tg" id="tgS"><button data-s="am">አማርኛ</button><button data-s="ti">ትግርኛ</button></div><div class="tg" id="tgL"><button data-l="en">English</button><button data-l="da">Dansk</button></div></div></div>
 <header><img src="img/cover.jpg" alt="Nib the bee leading Rihana and Gungun along a path of stars" width="1100" height="1100">
-<h1>ንብና የኮከቦች መንገድ</h1><h2><span class="en">Nib and the Path of Stars</span><span class="da">Nib og stjernestien</span></h2>
-<p class="intro"><span class="en">A free picture book to read together. Amharic on every page, with English underneath. Ages 3–7.</span><span class="da">En gratis billedbog at læse sammen. Amharisk på hver side med dansk nedenunder. Til 3–7 år.</span></p></header>
-<figure class="sp"><img src="img/p01.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በኢትዮጵያ አረንጓዴ ደጋማ ቦታዎች፣ የቡና አበባ በሚያውድበትና ማር ከቀፎ በሚንጠባጠብበት፣ ንብ የምትባል ትንሽ ንብ ትኖር ነበር።</p><p class="en">In the green highlands of Ethiopia, where coffee flowers smell sweet and honey drips from the hives, lived a little bee called Nib.</p><p class="da">I Etiopiens grønne højland, hvor kaffeblomsterne dufter sødt og honningen drypper fra bistaderne, boede en lille bi, der hed Nib.</p><span class="pn">1</span></figcaption></figure>
-<figure class="sp"><img src="img/p02.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">ንብ ሁለት ነገሮችን ትወድ ነበር፤ ማርና መጻፍ። በወርቃማ ብዕሯ በሰማይ ላይ ፊደሎችን ትጽፍ ነበር፤ ፊደሎቹም እንደ ኮከብ ያበሩ ነበር።</p><p class="en">Nib loved two things: honey and writing. With her golden pen she wrote letters across the sky, and they sparkled like stars.</p><p class="da">Nib elskede to ting: honning og at skrive. Med sin gyldne pen skrev hun bogstaver på himlen, og de funklede som stjerner.</p><span class="pn">2</span></figcaption></figure>
-<figure class="sp"><img src="img/p03.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በሩቅ፣ ብርዳማና ዝናባማ በሆነች ከተማ ሪሃናና ጉንጉን የተባሉ ሁለት እህትማማቾች ይኖሩ ነበር። አንድ ቀን ከአገር ቤት ከአጎታቸው ልጅ ከአሚን ደብዳቤ መጣ። የፍየሎች ስዕል ነበረበት፤ ልጆቹ ግን ቃላቱን ማንበብ አልቻሉም።</p><p class="en">Far away, in a cold and rainy city, lived two sisters, Rihana and Gungun. One day a letter came from their cousin Amin, back home. It had a drawing of goats, but the girls could not read the words.</p><p class="da">Langt væk, i en kold og regnfuld by, boede to søstre, Rihana og Gungun. En dag kom der et brev fra deres fætter Amin derhjemme. Der var en tegning af geder, men pigerne kunne ikke læse ordene.</p><span class="pn">3</span></figcaption></figure>
-<figure class="sp"><img src="img/p04.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በዚያ ምሽት ሪሃና በሹክሹክታ «የአሚንን ደብዳቤ ማንበብ ብንችል!» አለች። ጉንጉን አዛጋች። በመስኮቱ ላይ ትንሽ ብርሃን ብልጭ አለ። ንብ ነበረች!</p><p class="en">That night Rihana whispered, “I wish we could read Amin's letter.” Gungun yawned. A tiny light blinked at the window. It was Nib!</p><p class="da">Den aften hviskede Rihana: ”Bare vi kunne læse Amins brev.” Gungun gabte. Et lille lys blinkede i vinduet. Det var Nib!</p><span class="pn">4</span></figcaption></figure>
-<figure class="sp"><img src="img/p05.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">«ከአሚን ቤት በርሬ ነው የመጣሁት» አለች ንብ። «ኮከቦች አምጥቼላችኋለሁ። በእያንዳንዱ ኮከብ ውስጥ አንድ ፊደል አለ።» የመጀመሪያው ኮከብ «ሀ»ን ይዞ ነበር።</p><p class="en">“I've flown all the way from Amin's home,” said Nib. “I brought you stars. Inside every star is a letter.” The first star held ሀ.</p><p class="da">”Jeg er fløjet hele vejen fra Amins hjem,” sagde Nib. ”Jeg har stjerner med til jer. I hver stjerne gemmer der sig et bogstav.” Den første stjerne gemte på ሀ.</p><span class="pn">5</span></figcaption></figure>
-<figure class="sp"><img src="img/p06.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">ንብ ሀ እንዴት እንደሚጻፍ አሳየቻቸው። ሪሃና በጣቷ ተከተለችው፤ ጉንጉንም እሷን ተከተለች። ኮከቡ አበራና ወደ ማሰሮአቸው ገባ።</p><p class="en">Nib showed them how to write ሀ. Rihana traced it with her finger, and Gungun copied her. The star glowed and floated into their jar.</p><p class="da">Nib viste dem, hvordan man skriver ሀ. Rihana tegnede det efter med fingeren, og Gungun gjorde ligesom hende. Stjernen lyste op og svævede ned i deres glas.</p><span class="pn">6</span></figcaption></figure>
-<figure class="sp"><img src="img/p07.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በየምሽቱ ንብ አዳዲስ ኮከቦችን ታመጣ ነበር፤ ለ፣ መ፣ ሰ… አንዳንድ ፊደሎች ትናንሽ እግሮች፣ አንዳንዶቹ ደግሞ ትናንሽ ቀለበቶች ነበሯቸው። እህትማማቾቹ አንድ በአንድ ተማሯቸው።</p><p class="en">Every evening Nib brought new stars: ለ, መ, ሰ… Some letters had little legs, some had tiny rings. The sisters learned them one by one.</p><p class="da">Hver aften kom Nib med nye stjerner: ለ, መ, ሰ… Nogle bogstaver havde små ben, andre små ringe. Søstrene lærte dem, ét efter ét.</p><span class="pn">7</span></figcaption></figure>
-<figure class="sp"><img src="img/p08.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">የጉንጉን ፊደሎች ሲጣመሙ ንብ ፈገግ አለች። «ንቦችም አንዳንዴ አበባ ይስታሉ። እንደገና ሞክሪ!»</p><p class="en">When Gungun's letters came out wobbly, Nib smiled. “Even bees miss a flower sometimes. Try again!”</p><p class="da">Når Gunguns bogstaver blev skæve, smilede Nib. ”Selv bier rammer ved siden af en blomst en gang imellem. Prøv igen!”</p><span class="pn">8</span></figcaption></figure>
-<figure class="sp"><img src="img/p09.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">አንድ ምሽት በማሰሮው ውስጥ ያሉት ኮከቦች ሁሉ በአንድ ላይ ማብራት ጀመሩ። ወደ ላይ ወጥተው ሰማዩን አቋርጠው እስከ አሚን ቤት የሚደርስ ወርቃማ መንገድ ሠሩ።</p><p class="en">One night all the stars in the jar began to shine together. They rose up and made a golden path across the sky, all the way to Amin's home.</p><p class="da">En nat begyndte alle stjernerne i glasset at lyse sammen. De steg op og dannede en gylden sti hen over himlen, hele vejen til Amins hjem.</p><span class="pn">9</span></figcaption></figure>
-<figure class="sp"><img src="img/p10.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በመንገዱ ላይ እህትማማቾቹ የቡና አበቦችን፣ የሚጨፍሩትን የካልዲ ፍየሎች፣ በሩቅ ከታችም ሰማያዊ በር ያለው ቤት አዩ። አሚን እጁን ያውለበልብ ነበር፤ አያታቸውም!</p><p class="en">Along the path the sisters saw coffee flowers, Kaldi's dancing goats and, far below, a house with a blue door. Amin was waving, and so was Grandma!</p><p class="da">Langs stien så søstrene kaffeblomster, Kaldis dansende geder og langt nede et hus med en blå dør. Amin vinkede, og det gjorde bedstemor også!</p><span class="pn">10</span></figcaption></figure>
-<figure class="sp"><img src="img/p11.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">በማግስቱ ጠዋት ሪሃና የአሚንን ደብዳቤ ቀስ ብላ ራሷ አነበበችው፤ «ሰላም»። ጉንጉን በደስታ ጮኸች፤ ሁለቱም አብረው መልስ መጻፍ ጀመሩ።</p><p class="en">The next morning Rihana read Amin's letter slowly, all by herself: “ሰላም” — “Hello!” Gungun cheered, and together they began to write back.</p><p class="da">Næste morgen læste Rihana Amins brev langsomt, helt selv: ”ሰላም” – ”Hej!” Gungun jublede, og sammen begyndte de at skrive tilbage.</p><span class="pn">11</span></figcaption></figure>
-<figure class="sp"><img src="img/p12.jpg" alt="" loading="lazy" width="1100" height="1100">
-<figcaption><p class="am">ንብ ዓይኗን ጠቀሰቻቸው። «ፊደሎቹ ወደ ቤት የሚወስደው መንገድ ነበሩ» አለች። «አሁን በውስጣችሁ ይኖራሉ።»</p><p class="en">Nib winked. “The letters were the path home,” she buzzed. “Now they live in you.”</p><p class="da">Nib blinkede. ”Bogstaverne var vejen hjem,” summede hun. ”Nu bor de inde i jer.”</p><span class="pn">12</span></figcaption></figure>
+<h1><span class="am">ንብና የኮከቦች መንገድ</span><span class="ti">ንብን መገዲ ከዋኽብትን</span></h1><h2><span class="en">Nib and the Path of Stars</span><span class="da">Nib og stjernestien</span></h2>
+<p class="intro"><span class="en">A free picture book to read together, with a voice that reads it aloud. Amharic or Tigrinya on every page, English underneath. Ages 3–7.</span><span class="da">En gratis billedbog at læse sammen, med en stemme der læser højt. Amharisk eller tigrinya på hver side, dansk nedenunder. Til 3–7 år.</span></p>
+<button class="btn" id="readAll">▶ <span class="eth am">አንብብልኝ</span><span class="eth ti">ኣንብበለይ</span> · <span class="en">Read to me</span><span class="da">Læs højt</span></button></header>
+<figure class="sp" id="p01" data-p="p01"><img src="img/p01.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p01" aria-label="Read this page aloud">🔊</button><p class="st am">በኢትዮጵያ አረንጓዴ ደጋማ ቦታዎች፣ የቡና አበባ በሚያውድበትና ማር ከቀፎ በሚንጠባጠብበት፣ ንብ የምትባል ትንሽ ንብ ትኖር ነበር።</p><p class="st ti">ኣብቲ ዕምባባ ቡን ጥዑም ዚጨንወሉ፡ መዓር ካብ ቆፎ ዚነጥበሉ ለምለም ደጋታት ኢትዮጵያ፡ ንብ እትበሃል ንእሽቶ ንህቢ ትነብር ነበረት።</p><p class="en">In the green highlands of Ethiopia, where coffee flowers smell sweet and honey drips from the hives, lived a little bee called Nib.</p><p class="da">I Etiopiens grønne højland, hvor kaffeblomsterne dufter sødt og honningen drypper fra bistaderne, boede en lille bi, der hed Nib.</p><span class="pn">1</span></figcaption></figure>
+<figure class="sp" id="p02" data-p="p02"><img src="img/p02.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p02" aria-label="Read this page aloud">🔊</button><p class="st am">ንብ ሁለት ነገሮችን ትወድ ነበር፤ ማርና መጻፍ። በወርቃማ ብዕሯ በሰማይ ላይ ፊደሎችን ትጽፍ ነበር፤ ፊደሎቹም እንደ ኮከብ ያበሩ ነበር።</p><p class="st ti">ንብ ክልተ ነገራት ትፈቱ ነበረት፦ መዓርን ምጽሓፍን። ብወርቃዊት ብርዒ ኣብ ሰማይ ፊደላት ትጽሕፍ ነበረት፤ እቶም ፊደላት ድማ ከም ከዋኽብቲ የብርሁ ነበሩ።</p><p class="en">Nib loved two things: honey and writing. With her golden pen she wrote letters across the sky, and they sparkled like stars.</p><p class="da">Nib elskede to ting: honning og at skrive. Med sin gyldne pen skrev hun bogstaver på himlen, og de funklede som stjerner.</p><span class="pn">2</span></figcaption></figure>
+<figure class="sp" id="p03" data-p="p03"><img src="img/p03.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p03" aria-label="Read this page aloud">🔊</button><p class="st am">በሩቅ፣ ብርዳማና ዝናባማ በሆነች ከተማ ሪሃናና ጉንጉን የተባሉ ሁለት እህትማማቾች ይኖሩ ነበር። አንድ ቀን ከአገር ቤት ከአጎታቸው ልጅ ከአሚን ደብዳቤ መጣ። የፍየሎች ስዕል ነበረበት፤ ልጆቹ ግን ቃላቱን ማንበብ አልቻሉም።</p><p class="st ti">ኣብ ሓንቲ ቁርን ዝናምን ዝመልኣ ርሕቕቲ ከተማ፡ ሪሃናን ጉንጉንን ዚበሃላ ክልተ ኣሓት ይነብራ ነበራ። ሓደ መዓልቲ ካብ ዓደን ካብ ወዲ ኣኮአን ኣሚን ደብዳበ መጸአን። ስእሊ ኣጣል ነበሮ፤ እተን ኣዋልድ ግን ነቶም ቃላት ከንብባኦም ኣይከኣላን።</p><p class="en">Far away, in a cold and rainy city, lived two sisters, Rihana and Gungun. One day a letter came from their cousin Amin, back home. It had a drawing of goats, but the girls could not read the words.</p><p class="da">Langt væk, i en kold og regnfuld by, boede to søstre, Rihana og Gungun. En dag kom der et brev fra deres fætter Amin derhjemme. Der var en tegning af geder, men pigerne kunne ikke læse ordene.</p><span class="pn">3</span></figcaption></figure>
+<figure class="sp" id="p04" data-p="p04"><img src="img/p04.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p04" aria-label="Read this page aloud">🔊</button><p class="st am">በዚያ ምሽት ሪሃና በሹክሹክታ «የአሚንን ደብዳቤ ማንበብ ብንችል!» አለች። ጉንጉን አዛጋች። በመስኮቱ ላይ ትንሽ ብርሃን ብልጭ አለ። ንብ ነበረች!</p><p class="st ti">በታ ምሸት እቲኣ ሪሃና ብሕሹኽሹኽ፡ «ናይ ኣሚን ደብዳበ ኸነንብቦ እንተ ንኽእል!» በለት። ጉንጉን ኣዕበለቐት። ኣብ መስኮት ንእሽቶ ብርሃን ብልጭ በለ። ንብ ነበረት!</p><p class="en">That night Rihana whispered, “I wish we could read Amin&#x27;s letter.” Gungun yawned. A tiny light blinked at the window. It was Nib!</p><p class="da">Den aften hviskede Rihana: ”Bare vi kunne læse Amins brev.” Gungun gabte. Et lille lys blinkede i vinduet. Det var Nib!</p><span class="pn">4</span></figcaption></figure>
+<figure class="sp" id="p05" data-p="p05"><img src="img/p05.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p05" aria-label="Read this page aloud">🔊</button><p class="st am">«ከአሚን ቤት በርሬ ነው የመጣሁት» አለች ንብ። «ኮከቦች አምጥቼላችኋለሁ። በእያንዳንዱ ኮከብ ውስጥ አንድ ፊደል አለ።» የመጀመሪያው ኮከብ «ሀ»ን ይዞ ነበር።</p><p class="st ti">«ካብ ገዛ ኣሚን እናበረርኩ እየ መጺአ» በለት ንብ። «ከዋኽብቲ ኣምጺአልክን ኣለኹ። ኣብ ውሽጢ ነፍሲ ወከፍ ኮከብ ድማ ሓደ ፊደል ኣሎ።» እታ ቀዳመይቲ ኮከብ «ሀ» ሒዛ ነበረት።</p><p class="en">“I&#x27;ve flown all the way from Amin&#x27;s home,” said Nib. “I brought you stars. Inside every star is a letter.” The first star held ሀ.</p><p class="da">”Jeg er fløjet hele vejen fra Amins hjem,” sagde Nib. ”Jeg har stjerner med til jer. I hver stjerne gemmer der sig et bogstav.” Den første stjerne gemte på ሀ.</p><span class="pn">5</span></figcaption></figure>
+<figure class="sp" id="p06" data-p="p06"><img src="img/p06.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p06" aria-label="Read this page aloud">🔊</button><p class="st am">ንብ ሀ እንዴት እንደሚጻፍ አሳየቻቸው። ሪሃና በጣቷ ተከተለችው፤ ጉንጉንም እሷን ተከተለች። ኮከቡ አበራና ወደ ማሰሮአቸው ገባ።</p><p class="st ti">ንብ፡ ሀ ከመይ ጌርካ ከም ዚጽሓፍ ኣርኣየተን። ሪሃና ብኣጻብዕታ ሰዓበቶ፤ ጉንጉን ድማ ንዓኣ ሰዓበት። እታ ኮከብ በርሀት እሞ ናብ ማሰሮአን ኣተወት።</p><p class="en">Nib showed them how to write ሀ. Rihana traced it with her finger, and Gungun copied her. The star glowed and floated into their jar.</p><p class="da">Nib viste dem, hvordan man skriver ሀ. Rihana tegnede det efter med fingeren, og Gungun gjorde ligesom hende. Stjernen lyste op og svævede ned i deres glas.</p><span class="pn">6</span></figcaption></figure>
+<figure class="sp" id="p07" data-p="p07"><img src="img/p07.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p07" aria-label="Read this page aloud">🔊</button><p class="st am">በየምሽቱ ንብ አዳዲስ ኮከቦችን ታመጣ ነበር፤ ለ፣ መ፣ ሰ… አንዳንድ ፊደሎች ትናንሽ እግሮች፣ አንዳንዶቹ ደግሞ ትናንሽ ቀለበቶች ነበሯቸው። እህትማማቾቹ አንድ በአንድ ተማሯቸው።</p><p class="st ti">ኣብ ነፍሲ ወከፍ ምሸት ንብ ሓደስቲ ከዋኽብቲ ተምጽእ ነበረት፦ ለ፣ መ፣ ሰ… ገሊኦም ፊደላት ንኣሽቱ ኣእጋር፡ ገሊኦም ከኣ ንኣሽቱ ቀለበታት ነበሩዎም። እተን ኣሓት በብሓደ ተማሃርዎም።</p><p class="en">Every evening Nib brought new stars: ለ, መ, ሰ… Some letters had little legs, some had tiny rings. The sisters learned them one by one.</p><p class="da">Hver aften kom Nib med nye stjerner: ለ, መ, ሰ… Nogle bogstaver havde små ben, andre små ringe. Søstrene lærte dem, ét efter ét.</p><span class="pn">7</span></figcaption></figure>
+<section class="tap"><h3><span class="en">Tap the stars to hear Nib's letters</span><span class="da">Tryk på stjernerne og hør Nibs bogstaver</span></h3>
+<div class="stars"><button class="star" data-k="1200"><span>ሀ</span></button><button class="star" data-k="1208"><span>ለ</span></button><button class="star" data-k="1218"><span>መ</span></button><button class="star" data-k="1230"><span>ሰ</span></button></div>
+<a class="btn sm" data-app="letter=1200" href="../../amharic/#letter=1200">✍️ <span class="en">Trace ሀ with Nib</span><span class="da">Skriv ሀ med Nib</span></a></section>
+<figure class="sp" id="p08" data-p="p08"><img src="img/p08.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p08" aria-label="Read this page aloud">🔊</button><p class="st am">የጉንጉን ፊደሎች ሲጣመሙ ንብ ፈገግ አለች። «ንቦችም አንዳንዴ አበባ ይስታሉ። እንደገና ሞክሪ!»</p><p class="st ti">ፊደላት ጉንጉን ኪጠዋወዩ ኸለዉ፡ ንብ ፍሽኽ በለት። «ንህብታት እኳ ሓሓሊፈን ዕምባባ ይስሕታ እየን። ደጊምኪ ፈትኒ!»</p><p class="en">When Gungun&#x27;s letters came out wobbly, Nib smiled. “Even bees miss a flower sometimes. Try again!”</p><p class="da">Når Gunguns bogstaver blev skæve, smilede Nib. ”Selv bier rammer ved siden af en blomst en gang imellem. Prøv igen!”</p><span class="pn">8</span></figcaption></figure>
+<figure class="sp" id="p09" data-p="p09"><img src="img/p09.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p09" aria-label="Read this page aloud">🔊</button><p class="st am">አንድ ምሽት በማሰሮው ውስጥ ያሉት ኮከቦች ሁሉ በአንድ ላይ ማብራት ጀመሩ። ወደ ላይ ወጥተው ሰማዩን አቋርጠው እስከ አሚን ቤት የሚደርስ ወርቃማ መንገድ ሠሩ።</p><p class="st ti">ሓደ ምሸት ኣብቲ ማሰሮ ዝነበሩ ኩሎም ከዋኽብቲ ብሓንሳእ ኪበርሁ ጀመሩ። ንላዕሊ ደይቦም ንሰማይ ሰንጢቖም ክሳብ ገዛ ኣሚን ዚበጽሕ ወርቃዊ መገዲ ሰርሑ።</p><p class="en">One night all the stars in the jar began to shine together. They rose up and made a golden path across the sky, all the way to Amin&#x27;s home.</p><p class="da">En nat begyndte alle stjernerne i glasset at lyse sammen. De steg op og dannede en gylden sti hen over himlen, hele vejen til Amins hjem.</p><span class="pn">9</span></figcaption></figure>
+<figure class="sp" id="p10" data-p="p10"><img src="img/p10.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p10" aria-label="Read this page aloud">🔊</button><p class="st am">በመንገዱ ላይ እህትማማቾቹ የቡና አበቦችን፣ የሚጨፍሩትን የካልዲ ፍየሎች፣ በሩቅ ከታችም ሰማያዊ በር ያለው ቤት አዩ። አሚን እጁን ያውለበልብ ነበር፤ አያታቸውም!</p><p class="st ti">ኣብቲ መገዲ እተን ኣሓት ዕምባባታት ቡን፡ ዚስዕስዓ ኣጣል ካልዲ፡ ኣብ ርሑቕ ታሕቲ ድማ ሰማያዊ ማዕጾ ዘለዎ ገዛ ረኣያ። ኣሚን ኢዱ የወዛውዝ ነበረ፤ ዓባየን እውን ከምኡ!</p><p class="en">Along the path the sisters saw coffee flowers, Kaldi&#x27;s dancing goats and, far below, a house with a blue door. Amin was waving, and so was Grandma!</p><p class="da">Langs stien så søstrene kaffeblomster, Kaldis dansende geder og langt nede et hus med en blå dør. Amin vinkede, og det gjorde bedstemor også!</p><span class="pn">10</span></figcaption></figure>
+<figure class="sp" id="p11" data-p="p11"><img src="img/p11.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p11" aria-label="Read this page aloud">🔊</button><p class="st am">በማግስቱ ጠዋት ሪሃና የአሚንን ደብዳቤ ቀስ ብላ ራሷ አነበበችው፤ «ሰላም»። ጉንጉን በደስታ ጮኸች፤ ሁለቱም አብረው መልስ መጻፍ ጀመሩ።</p><p class="st ti">ንጽባሒቱ ንግሆ ሪሃና ደብዳበ ኣሚን በይና ብህድኣት ኣንበበቶ፦ «ሰላም»። ጉንጉን ብሓጎስ ጨደረት፤ ክልቲአን ኰይነን ድማ መልሲ ኺጽሕፋ ጀመራ።</p><p class="en">The next morning Rihana read Amin&#x27;s letter slowly, all by herself: “ሰላም” — “Hello!” Gungun cheered, and together they began to write back.</p><p class="da">Næste morgen læste Rihana Amins brev langsomt, helt selv: ”ሰላም” – ”Hej!” Gungun jublede, og sammen begyndte de at skrive tilbage.</p><span class="pn">11</span></figcaption></figure>
+<figure class="sp" id="p12" data-p="p12"><img src="img/p12.jpg" alt="" loading="lazy" width="1100" height="1100">
+<figcaption><button class="say" data-p="p12" aria-label="Read this page aloud">🔊</button><p class="st am">ንብ ዓይኗን ጠቀሰቻቸው። «ፊደሎቹ ወደ ቤት የሚወስደው መንገድ ነበሩ» አለች። «አሁን በውስጣችሁ ይኖራሉ።»</p><p class="st ti">ንብ ዓይነ ጥቅሽ ኣበለትለን። «እቶም ፊደላት ናብ ዓዲ ዚወስድ መገዲ እዮም ነይሮም» በለት ዙዝ እናበለት። «ሕጂ ኣብ ውሽጥኽን ይነብሩ ኣለዉ።»</p><p class="en">Nib winked. “The letters were the path home,” she buzzed. “Now they live in you.”</p><p class="da">Nib blinkede. ”Bogstaverne var vejen hjem,” summede hun. ”Nu bor de inde i jer.”</p><span class="pn">12</span></figcaption></figure>
 <section class="end"><h2><span class="en">Meet the friends</span><span class="da">Mød vennerne</span></h2>
 <img class="cast" src="img/cast_sheet.jpg" alt="Nib the bee, Rihana, Gungun and cousin Amin" loading="lazy">
-<div class="card"><p class="en" style="color:var(--ink)">Now it's your turn: learn ሀ and every other letter with Nib in the free app.</p><p class="da" style="color:var(--ink)">Nu er det din tur: lær ሀ og alle de andre bogstaver med Nib i den gratis app.</p>
-<a class="btn" href="../../amharic/">ፊደል እንማር ›</a>
-<p class="en" style="margin-top:14px">A printed edition is coming. Want one? Write to hello@nibkids.com</p><p class="da" style="margin-top:14px">En trykt udgave er på vej. Vil du have en? Skriv til hello@nibkids.com</p></div></section>
-<footer>© 2026 Nib Kids · <a href="../../">nibkids.com</a></footer>
-<script>(function(){var h=document.documentElement,bs=document.querySelectorAll(".tg button");function set(l){h.setAttribute("data-lang",l);bs.forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});try{localStorage.setItem("nib-book-lang",l)}catch(e){}}
-bs.forEach(function(b){b.onclick=function(){set(b.dataset.l)}});set(h.getAttribute("data-lang"))})();</script>
+<div class="card"><p class="q"><span class="en">Can your child read Amin's letter too?</span><span class="da">Kan dit barn også læse Amins brev?</span></p>
+<p class="en">Learn ሀ first, just like Rihana and Gungun, then a new letter family every week in the free app.</p><p class="da">Lær ሀ først, ligesom Rihana og Gungun, og så en ny bogstavfamilie hver uge i den gratis app.</p>
+<a class="btn" data-app="start" href="../../amharic/#letter=1200"><span class="en">Start week 1: ሀ ›</span><span class="da">Start uge 1: ሀ ›</span></a>
+<p class="en" style="margin-top:14px;font-size:15px">A printed edition is coming. Want one? Write to hello@nibkids.com</p><p class="da" style="margin-top:14px;font-size:15px">En trykt udgave er på vej. Vil du have en? Skriv til hello@nibkids.com</p></div></section>
+<footer><span class="en">Read aloud by a Gemini voice.</span><span class="da">Læst højt af en Gemini-stemme.</span> © 2026 Nib Kids · <a href="../../">nibkids.com</a></footer>
+<script>(function(){var h=document.documentElement;
+function story(){return h.getAttribute("data-story")}
+function app(){return story()==="ti"?"tigrinya":"amharic"}
+function links(){document.querySelectorAll("[data-app]").forEach(function(a){a.href="../../"+app()+"/#letter=1200"})}
+function grp(id,attr,key){var bs=document.querySelectorAll("#"+id+" button");function set(v){h.setAttribute(attr,v);bs.forEach(function(b){b.classList.toggle("on",b.dataset[key]===v)});try{localStorage.setItem(attr==="data-lang"?"nib-book-lang":"nib-book-story",v)}catch(e){}links();stop()}
+bs.forEach(function(b){b.onclick=function(){set(b.dataset[key])}});set(h.getAttribute(attr))}
+var au=new Audio(),queue=null,cur=null;
+function mark(p){document.querySelectorAll(".sp.now").forEach(function(x){x.classList.remove("now")});cur=p;if(p)document.getElementById(p).classList.add("now")}
+function stop(){au.pause();queue=null;mark(null);var r=document.getElementById("readAll");if(r)r.classList.remove("playing")}
+function play(p,cont){if(cur===p&&!au.paused&&!cont){stop();return}au.src="audio/"+story()+"/"+p+".mp3";au.play().catch(function(){});mark(p);
+ if(cont)document.getElementById(p).scrollIntoView({behavior:"smooth",block:"start"})}
+au.onended=function(){if(queue&&queue.length){var n=queue.shift();setTimeout(function(){if(queue)play(n,true)},900)}else stop()};
+document.querySelectorAll(".say").forEach(function(b){b.onclick=function(){queue=null;document.getElementById("readAll").classList.remove("playing");play(b.dataset.p)}});
+document.getElementById("readAll").onclick=function(){if(queue){stop();return}var ps=[].map.call(document.querySelectorAll(".sp"),function(x){return x.dataset.p});queue=ps.slice(1);this.classList.add("playing");play(ps[0],true)};
+var la=new Audio();document.querySelectorAll(".star").forEach(function(b){b.onclick=function(){la.src="../../"+app()+"/voices/"+(story()==="ti"?"ti":"am")+"/"+b.dataset.k+".m4a";la.play().catch(function(){});b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}});
+grp("tgS","data-story","s");grp("tgL","data-lang","l")})();</script>
 </body></html>
