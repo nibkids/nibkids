@@ -5,7 +5,7 @@
 <link rel="icon" href="../../icon-192.png">
 <meta property="og:image" content="https://nibkids.com/books/path-of-stars/img/cover.jpg">
 <script>(function(){var h=document.documentElement,l=null,s=null,q=location.search;try{l=localStorage.getItem("nib-book-lang")||localStorage.getItem("nib-lang");s=localStorage.getItem("nib-book-story")}catch(e){}
-if(/[?&]s=ti/.test(q))s="ti";else if(/[?&]s=am/.test(q))s="am";else if(!s&&l==="ti")s="ti";if(s!=="ti")s="am";if(l!=="da")l="en";h.setAttribute("data-lang",l);h.setAttribute("data-story",s)})();</script>
+if(/[?&]s=ti/.test(q))s="ti";else if(/[?&]s=am/.test(q))s="am";else if(!s&&l==="ti")s="ti";if(s!=="ti")s="am";if(l!=="da")l="en";h.setAttribute("data-lang",l);h.setAttribute("data-story",s);if(/[?&]app=1/.test(q))h.setAttribute("data-app","1")})();</script>
 <style>
 @font-face{font-family:Fr;font-weight:700;src:url(../../fredoka-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Eth;font-weight:900;src:url(../../noto-sans-ethiopic-ethiopic-900-normal.woff2) format("woff2")}
@@ -14,6 +14,7 @@ if(/[?&]s=ti/.test(q))s="ti";else if(/[?&]s=am/.test(q))s="am";else if(!s&&l==="
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
 html[data-lang=en] .da,html[data-lang=da] .en,html[data-story=am] .ti,html[data-story=ti] .am{display:none}
 .top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 16px;max-width:900px;margin:0 auto}
+html[data-app] .top>a,html[data-app] #tgS,html[data-app] footer{display:none}html[data-app] .top{justify-content:flex-end}
 .top>a{color:var(--ink);text-decoration:none;font:700 17px Fr,system-ui,sans-serif}
 .tgs{display:flex;gap:6px;flex-wrap:wrap}
 .tg{display:inline-flex;background:#fff;border:2px solid #F1E6D6;border-radius:999px;padding:3px}
@@ -110,5 +111,6 @@ au.onended=function(){if(queue&&queue.length){var n=queue.shift();setTimeout(fun
 document.querySelectorAll(".say").forEach(function(b){b.onclick=function(){queue=null;document.getElementById("readAll").classList.remove("playing");play(b.dataset.p)}});
 document.getElementById("readAll").onclick=function(){if(queue){stop();return}var ps=[].map.call(document.querySelectorAll(".sp"),function(x){return x.dataset.p});queue=ps.slice(1);this.classList.add("playing");play(ps[0],true)};
 var la=new Audio();document.querySelectorAll(".star").forEach(function(b){b.onclick=function(){la.src="../../"+app()+"/voices/"+(story()==="ti"?"ti":"am")+"/"+b.dataset.k+".m4a";la.play().catch(function(){});b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}});
-grp("tgS","data-story","s");grp("tgL","data-lang","l")})();</script>
+grp("tgS","data-story","s");grp("tgL","data-lang","l");
+if(h.hasAttribute("data-app"))document.querySelectorAll("[data-app]").forEach(function(a){if(a===h)return;a.addEventListener("click",function(e){e.preventDefault();stop();try{parent.postMessage({nib:"letter",k:"1200"},"*")}catch(_){}})})})();</script>
 </body></html>

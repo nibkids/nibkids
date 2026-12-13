@@ -101,7 +101,7 @@ const PLAN={
       case "memory": return P("play","playView","memory");
       case "legs": return P("legs","legsView","game");
       case "cross": cwPuzzle(true); return P("paint","paintView","cross");
-      case "story": this.markDone("story"); store.set("storyRead",true); FOCUS=null; location.href="../books/path-of-stars/?s=am"; return;
+      case "story": this.markDone("story"); store.set("storyRead",true); FOCUS=null; go("book"); return;
       case "summary": this.markDone("summary"); FOCUS=null; return weekSummary();
       case "free": this.markDone("free"); FOCUS=null; return go("play");
     } },
