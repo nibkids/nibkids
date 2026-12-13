@@ -51,9 +51,8 @@ const PLAN={
     const starts=all.filter(x=>bases.includes(fam(first(x.w))));
     const inside=all.filter(x=>!starts.includes(x)&&[...x.w].some(c=>bases.includes(fam(c))&&!starts.some(y=>fam(first(y.w))===fam(c))));
     return starts.concat(inside); },
-  // forms are split over two days: Monday ሀ ሁ ሃ (clear marks), Tuesday ሂ ሄ ህ ሆ
-  PART:[[0,1,3],[2,4,5,6]],
-  partLetters(bases,k){ return bases.flatMap(b=>formsOf(b).filter((_,i)=>this.PART[k].includes(i))); },
+  // one whole family (all 7 sounds) per day: Monday the first family, Tuesday the second
+  partLetters(bases,k){ const fam=k===0?bases.slice(0,1):bases.slice(1); return fam.flatMap(b=>formsOf(b)); },
   daySteps(d){ const easy=this.easy(), s=this.state()||{bases:[]}, legsOk=s.bases.some(b=>legsOf(b));
     const D=easy?[
       [["meet","👀","Meet the new letters"],["trace","✍️","Trace them"]],
