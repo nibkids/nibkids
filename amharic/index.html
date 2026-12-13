@@ -225,7 +225,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="28";
+const APP_VERSION="29";
 const LANG={"again": "እንደገና", "name": "Amharic", "short": "fidel-amharic", "artDb": "am-art", "tab": "ስዕል", "tWrite": "ጻፍ", "tColor": "ቀለም", "tScan": "ስዕልህ", "writeTitle": "በወረቀት ላይ ጻፍ", "takePhoto": "ፎቶ አንሳ", "sheetTitle": "የጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "ይህ ገጽ", "printBook": "ሁሉም ገጾች", "bigBox": "ስዕል ሳል", "crossTab": "ቃላት", "crossTitle": "ቃላቱን ጻፍ", "animalsLbl": "እንስሳት", "familyLbl": "ቤተሰብ", "family": [], "whoPlays": "ማን ይጫወታል?", "planTab": "ሳምንት", "days": ["ሰኞ", "ማክ", "ረቡ", "ሐሙ", "ዓር", "ቅዳ", "እሁ"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -399,7 +399,7 @@ function pickN(arr,n,ok=()=>true){ const pool=shuffle(arr.slice()), out=[]; for(
 const distinctFirst=(x,out)=>!out.some(o=>first(o.w)===first(x.w));
 
 /* ================= TABS / SECTIONS ================= */
-const TABS=[{id:"plan",ico:"📅",lbl:LANG.planTab},{id:"book",ico:"📖",lbl:"ታሪክ"},{id:"all",ico:"ሀ ሁ",lbl:"ፊደላት"},{id:"legs",ico:legIcons(3),lbl:"እግር"},{id:"animals",ico:"🦁",lbl:"እንስሳት"},{id:"body",ico:"🖐️",lbl:"ሰውነት"},{id:"fruits",ico:"🍎",lbl:"ፍራፍሬ"},{id:"paint",ico:"🎨",lbl:"ስዕል"},{id:"play",ico:"🎮",lbl:"ጨዋታ"}];
+const TABS=[{id:"plan",ico:"📅",lbl:LANG.planTab},{id:"all",ico:"ሀ ሁ",lbl:"ፊደላት"},{id:"legs",ico:legIcons(3),lbl:"እግር"},{id:"animals",ico:"🦁",lbl:"እንስሳት"},{id:"body",ico:"🖐️",lbl:"ሰውነት"},{id:"fruits",ico:"🍎",lbl:"ፍራፍሬ"},{id:"paint",ico:"🎨",lbl:"ስዕል"},{id:"play",ico:"🎮",lbl:"ጨዋታ"},{id:"book",ico:"📖",lbl:"ታሪክ"}];
 const tabsEl=document.getElementById("tabs"),view=document.getElementById("view"),mainEl=document.getElementById("main");
 TABS.forEach(t=>{ const b=document.createElement("button"); b.setAttribute("role","tab"); b.dataset.id=t.id;
   b.innerHTML=`<span class="ico">${t.ico}</span><span class="lbl eth">${t.lbl}</span>`; b.onclick=()=>{S.play("tab");go(t.id);}; tabsEl.appendChild(b); });
