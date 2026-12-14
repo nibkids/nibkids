@@ -124,8 +124,21 @@ function focusPick(all,n,distinct){ // only words for this week's letter familie
 let planDay=null;
 function renderPlan(){
   const p=playerInfo();
-  if(!p){ view.innerHTML=`<section class="lesson"><div class="title-bar">📅 ${LANG.planTab}</div>
-      <div class="hint" style="margin:16px 0">Choose or add a player to get a weekly plan</div><button class="btn grn" id="plPick">👧 👦</button></section>`;
+  if(!p){ const L=(typeof FIDEL!=="undefined"&&FIDEL[0])||"ሀ";
+    view.innerHTML=`<section class="lesson guest"><div class="title-bar">📅 ${LANG.planTab}</div>
+      <div class="hint" style="margin:14px 0 6px">Try it now: tap the letter 🔊</div>
+      <div class="g-letter" id="gL">${L}</div>
+      <div class="g-btns">
+        <button class="btn grn" id="gMeet">▶ Learn the sounds of <span class="eth">${L}</span></button>
+        <button class="btn" id="gBook">📖 Read Nib's story</button>
+        <button class="btn" id="gPlay">🎮 Play a game</button>
+      </div>
+      <div class="g-cta"><div>Want a weekly plan: one or two short steps a day, with paper practice?</div>
+        <button class="btn grn" id="plPick">➕ Add your child · ${frT().add}</button></div></section>`;
+    document.getElementById("gL").onclick=()=>{ try{ S.init(); }catch(e){} say(L); };
+    document.getElementById("gMeet").onclick=()=>{ try{ S.init(); S.play("open"); }catch(e){} openFocus(PLAN.lettersOf([L]).map(l=>({letter:l})),0); };
+    document.getElementById("gBook").onclick=()=>go("book");
+    document.getElementById("gPlay").onclick=()=>go("play");
     document.getElementById("plPick").onclick=()=>showPicker(false); return; }
   const s=PLAN.ensureWeek(), today=PLAN.planDay(); if(planDay===null) planDay=today;
   const letters=PLAN.lettersOf(s.bases), m=PLAN.mastery(letters), parent=store.get("recMode",false);
@@ -207,7 +220,12 @@ var onFocusClosed=null;
 .fr .letter{font-family:Eth,sans-serif;font-weight:900;font-size:130px;line-height:1;margin:8px auto 4px;background:#fff;border:5px solid var(--honey,#E3A33B);border-radius:30px;width:190px;padding:14px 0;cursor:pointer}
 .fr .bubble{background:#fff;border:3px solid #f1e6d6;border-radius:22px;padding:12px 16px;font-size:19px;margin:4px 0 12px}
 .fr .bubble b{font-family:Eth,Fredoka,sans-serif}
-.pk-en{font:600 15px system-ui,sans-serif;color:#6b5443;margin:-6px 0 10px}`; document.head.appendChild(st); })();
+.pk-en{font:600 15px system-ui,sans-serif;color:#6b5443;margin:-6px 0 10px}
+.guest .g-letter{font-family:Eth,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:6px auto;background:#fff;border:5px solid var(--honey,#E3A33B);border-radius:28px;width:170px;padding:12px 0;cursor:pointer;text-align:center}
+.guest .g-btns{display:flex;flex-direction:column;gap:10px;align-items:center;margin:16px 0}
+.guest .g-btns .btn{min-width:260px}
+.guest .g-cta{margin:18px auto 8px;max-width:420px;background:#fff;border:3px dashed #e6d7bf;border-radius:20px;padding:14px;text-align:center;color:#6b5443}
+.guest .g-cta .btn{margin-top:10px}`; document.head.appendChild(st); })();
 function frBox(html){ document.querySelectorAll(".fr").forEach(x=>x.remove()); const d=document.createElement("div"); d.className="fr"; d.innerHTML=`<div class="in">${html}</div>`; document.body.appendChild(d); return d; }
 function firstRunWelcome(){
   const d=frBox(`<img class="bee" src="bee.png" alt="">
