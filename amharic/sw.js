@@ -1,4 +1,4 @@
-const CACHE = "nib-am-v32";
+const CACHE = "nib-am-v33";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "bee.png",
   "fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2", "fonts/noto-sans-ethiopic-ethiopic-900-normal.woff2",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/fredoka-latin-ext-700-normal.woff2",
@@ -11,7 +11,7 @@ self.addEventListener("install", e => {
     try {
       const v = await (await fetch("voices/am/index.json", {cache: "no-cache"})).json();
       const p = await (await fetch("pics/index.json", {cache: "no-cache"})).json();
-      await c.addAll(v.map(k => `voices/am/${k}.m4a`).concat(p.map(k => `pics/${k}.png`)));
+      await c.addAll(v.map(k => new Request(`voices/am/${k}.m4a`, {cache: "reload"})).concat(p.map(k => `pics/${k}.png`)));
     } catch (err) {}
   })());
   self.skipWaiting();
