@@ -1,0 +1,21 @@
+{
+ "name": "Nib Kids",
+ "short_name": "Nib Kids",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#FBF6EE",
+ "theme_color": "#E3A33B",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
