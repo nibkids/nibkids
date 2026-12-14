@@ -225,7 +225,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="35";
+const APP_VERSION="36";
 const LANG={"again": "እንደገና", "name": "Amharic", "short": "fidel-amharic", "artDb": "am-art", "tab": "ስዕል", "tWrite": "ጻፍ", "tColor": "ቀለም", "tScan": "ስዕልህ", "writeTitle": "በወረቀት ላይ ጻፍ", "takePhoto": "ፎቶ አንሳ", "sheetTitle": "የጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "ይህ ገጽ", "printBook": "ሁሉም ገጾች", "bigBox": "ስዕል ሳል", "crossTab": "ቃላት", "crossTitle": "ቃላቱን ጻፍ", "animalsLbl": "እንስሳት", "familyLbl": "ቤተሰብ", "family": [], "whoPlays": "ማን ይጫወታል?", "planTab": "ሳምንት", "days": ["ሰኞ", "ማክ", "ረቡ", "ሐሙ", "ዓር", "ቅዳ", "እሁ"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -778,7 +778,7 @@ function playerEditor(p,onDone){
   ov.querySelector("#peOk").onclick=()=>{ const a=AVAS().find(x=>x.id===ava)||AVAS()[0]; const name=ov.querySelector("#peName").value.trim()||a.w;
     const rec={id:p.id,name,ava,age,sex,fig,...(lv?{level:lv}:{})}, list=getPlayers();
     setPlayers(isNew?list.concat([rec]):list.map(x=>x.id===p.id?rec:x)); ov.remove(); onDone(rec); };
-  const del=ov.querySelector("#peDel"); if(del) del.onclick=()=>{ setPlayers(getPlayers().filter(x=>x.id!==p.id)); if(PLAYER===p.id){ PLAYER=null; try{ localStorage.removeItem("am_player"); }catch(e){} updatePlayerBtn(); } ov.remove(); onDone(null); };
+  const del=ov.querySelector("#peDel"); if(del) del.onclick=()=>{ if(!del.dataset.sure){ del.dataset.sure="1"; del.textContent="Tap again to delete"; setTimeout(()=>{ delete del.dataset.sure; del.textContent="🗑️"; },3000); return; } setPlayers(getPlayers().filter(x=>x.id!==p.id)); if(PLAYER===p.id){ PLAYER=null; try{ localStorage.removeItem("am_player"); }catch(e){} updatePlayerBtn(); } ov.remove(); onDone(null); };
   paint();
 }
 function showPicker(first){
@@ -788,7 +788,7 @@ function showPicker(first){
   ov.innerHTML=`<div class="card"><h2 class="eth" style="margin:4px 0 10px;color:var(--purple)">${LANG.whoPlays}</h2><div class="pk-en">Who is playing?</div>
     <div class="pk-row">${players.map(p=>{ const lv=p.level||levelForAge(p.age);
       return `<div class="pk" data-id="${p.id}"><div class="pk-face"></div><div class="eth pk-name">${p.name.replace(/[<>]/g,"")}</div><div class="pk-age">${p.age} ${"⭐".repeat(lv==="easy"?1:lv==="normal"?2:3)}</div>
-        <button class="pk-edit" data-id="${p.id}" ${parent?"":"hidden"}>✏️</button></div>`; }).join("")}
+        <button class="pk-edit" data-id="${p.id}" aria-label="Edit">✏️</button></div>`; }).join("")}
       <div class="pk pk-add" id="pkAdd"><div class="pk-plus">➕</div><div class="pk-age">Add child</div></div></div>
     <button class="btn" id="pkGuest" style="margin-top:12px;background:#eee;box-shadow:0 4px 0 #ccc">▶ Just play</button>
     ${first?"":`<button class="close">×</button>`}</div>`;
