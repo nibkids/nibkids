@@ -231,7 +231,7 @@ function frBox(html){ document.querySelectorAll(".fr").forEach(x=>x.remove()); c
 function firstRunWelcome(){
   const d=frBox(`<img class="bee" src="bee.png" alt="">
     <div class="t1">${frT().who}</div><div class="t2">Who is learning?</div>
-    <div class="p">Add your child to get a weekly plan: one or two short steps a day, with paper practice.</div>
+    <div class="p">Add your child to get a weekly plan: one or two short steps a day, with paper practice. No name needed, just an age and a nickname animal.</div>
     <button class="big" id="frAdd">➕ Add your child<span class="eth">· ${frT().add}</span></button>
     <button class="link" id="frGuest">Just look around first</button>`);
   d.querySelector("#frAdd").onclick=()=>{ S.init(); S.play("open"); playerEditor(null,rec=>{ if(!rec) return; d.remove(); choosePlayer(rec.id); firstRunHello(rec); }); };

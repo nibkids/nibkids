@@ -225,7 +225,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="42";
+const APP_VERSION="43";
 const LANG={"again": "ደጊምካ", "name": "Tigrinya", "short": "fidel-tigrinya", "artDb": "ti-art", "tab": "ስእሊ", "tWrite": "ጽሓፍ", "tColor": "ሕብሪ", "tScan": "ስእልኻ", "writeTitle": "ኣብ ወረቐት ጽሓፍ", "takePhoto": "ስእሊ ኣልዕል", "sheetTitle": "ናይ ጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "እዚ ገጽ", "printBook": "ኩሎም ገጻት", "bigBox": "ስእሊ ሳእል", "crossTab": "ቃላት", "crossTitle": "ቃላት ጽሓፍ", "animalsLbl": "እንስሳ", "familyLbl": "ስድራ", "family": [], "whoPlays": "መን ይጻወት?", "planTab": "ሰሙን", "days": ["ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -743,11 +743,14 @@ function playerFace(p,size=150){ const c=document.createElement("canvas"); c.wid
   drawFigure(x,size*.04,0,size*.92,p.fig||"girl-braids"); return c; }
 function updatePlayerBtn(){ const b=document.getElementById("playerBtn"), p=playerInfo(); b.textContent=""; if(p){ const c=playerFace(p,60); c.style.cssText="width:100%;height:100%;border-radius:50%"; b.appendChild(c); } else b.textContent="👤"; }
 function choosePlayer(id){ PLAYER=id; try{ localStorage.setItem("ti_player",JSON.stringify(PLAYER)); sessionStorage.setItem("picked","1"); }catch(e){} updatePlayerBtn(); go(store.get("tab","plan"),true); openPending(); }
+const AVAS=()=>["bee","lion","elephant","monkey","leopard","bird"].map(id=>ANIMALS.find(a=>a.id===id)).filter(Boolean);
+(function(){ const st=document.createElement("style"); st.textContent=`.pe-ava{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.pe-ava button{border:3px solid #eee;background:#fff;border-radius:16px;font-size:34px;padding:6px 0;cursor:pointer;line-height:1.1}.pe-ava button small{display:block;font:700 15px Eth,sans-serif;color:#6b5443}.pe-ava button.on{border-color:var(--honey,#E3A33B);background:#FFF4DC}`; document.head.appendChild(st); })();
 function playerEditor(p,onDone){
   const isNew=!p; p=p||{id:"k"+Date.now(),name:"",age:5,sex:"girl",fig:"girl-braids"};
-  const ov=document.createElement("div"); ov.className="overlay open"; let age=p.age, sex=p.sex, fig=p.fig, lv=p.level||"";
+  const ov=document.createElement("div"); ov.className="overlay open"; let age=p.age, sex=p.sex, fig=p.fig, lv=p.level||"", ava=p.ava||"bee";
   ov.innerHTML=`<div class="card"><button class="close">×</button><h3 style="margin:0 0 8px">${isNew?"➕ Add your child":"✏️ Edit"}</h3>
-    <input type="text" id="peName" value="${p.name}" placeholder="Child's first name" style="width:100%;font-family:Eth,Fredoka;font-size:26px;padding:8px;border-radius:12px;border:2px solid #ddd;-webkit-user-select:text;user-select:text">
+    <div class="hint" style="margin:0 0 6px">Pick a nickname animal 🐾</div><div class="pe-ava">${AVAS().map(a=>`<button data-v="${a.id}">${a.e}<small>${a.w}</small></button>`).join("")}</div>
+    <input type="text" id="peName" value="${p.name&&p.name!==(AVAS().find(a=>a.id===p.ava)||{}).w?p.name:""}" placeholder="…or a name (optional)" style="width:100%;font-family:Eth,Fredoka;font-size:26px;padding:8px;border-radius:12px;border:2px solid #ddd;-webkit-user-select:text;user-select:text">
     <div class="hint" style="margin-top:8px">Age (sets the starting level)</div><div class="pe-ages">${[3,4,5,6,7,8,9].map(a=>`<button data-a="${a}">${a}${a===9?"+":""}</button>`).join("")}</div>
     <div class="pe-sex"><button data-s="girl">👧</button><button data-s="boy">👦</button></div>
     <div class="fig-pick" id="peFig"></div>
@@ -756,7 +759,7 @@ function playerEditor(p,onDone){
     <div class="note">Saved only on this device.</div></div>`;
   document.body.appendChild(ov);
   const figs=["girl-braids","girl-pigtails","woman","man","man-cap","man-kufi"], fp=ov.querySelector("#peFig");
-  const paint=()=>{ ov.querySelectorAll(".pe-ages button").forEach(b=>b.classList.toggle("on",+b.dataset.a===age)); ov.querySelectorAll(".pe-sex button").forEach(b=>b.classList.toggle("on",b.dataset.s===sex));
+  const paint=()=>{ ov.querySelectorAll(".pe-ages button").forEach(b=>b.classList.toggle("on",+b.dataset.a===age)); ov.querySelectorAll(".pe-sex button").forEach(b=>b.classList.toggle("on",b.dataset.s===sex)); ov.querySelectorAll(".pe-ava button").forEach(b=>b.classList.toggle("on",b.dataset.v===ava));
     fp.querySelectorAll("canvas").forEach(z=>z.className=z.dataset.k===fig?"on":"");
     const cur=lv||levelForAge(age); ov.querySelector("#peLv").innerHTML=`Level: ${Object.entries(LEVELS).map(([k,v])=>`<button class="pe-lv ${k===cur?"on":""}" data-l="${k}">${v.name}</button>`).join(" ")}`;
     ov.querySelectorAll(".pe-lv").forEach(b=>b.onclick=()=>{ lv=b.dataset.l; S.play("tap"); paint(); }); };
@@ -764,9 +767,10 @@ function playerEditor(p,onDone){
     c.dataset.k=k; c.onclick=()=>{ fig=k; S.play("tap"); paint(); }; fp.appendChild(c); });
   ov.querySelectorAll(".pe-ages button").forEach(b=>b.onclick=()=>{ age=+b.dataset.a; lv=""; S.play("tap"); paint(); });
   ov.querySelectorAll(".pe-sex button").forEach(b=>b.onclick=()=>{ sex=b.dataset.s; S.play("tap"); paint(); });
+  ov.querySelectorAll(".pe-ava button").forEach(b=>b.onclick=()=>{ ava=b.dataset.v; S.play("tap"); const a=AVAS().find(x=>x.id===ava); if(a) say(a.w); paint(); });
   ov.querySelector(".close").onclick=()=>ov.remove();
-  ov.querySelector("#peOk").onclick=()=>{ const name=ov.querySelector("#peName").value.trim(); if(!name){ ov.querySelector("#peName").focus(); return; }
-    const rec={id:p.id,name,age,sex,fig,...(lv?{level:lv}:{})}, list=getPlayers();
+  ov.querySelector("#peOk").onclick=()=>{ const a=AVAS().find(x=>x.id===ava)||AVAS()[0]; const name=ov.querySelector("#peName").value.trim()||a.w;
+    const rec={id:p.id,name,ava,age,sex,fig,...(lv?{level:lv}:{})}, list=getPlayers();
     setPlayers(isNew?list.concat([rec]):list.map(x=>x.id===p.id?rec:x)); ov.remove(); onDone(rec); };
   const del=ov.querySelector("#peDel"); if(del) del.onclick=()=>{ setPlayers(getPlayers().filter(x=>x.id!==p.id)); if(PLAYER===p.id){ PLAYER=null; try{ localStorage.removeItem("ti_player"); }catch(e){} updatePlayerBtn(); } ov.remove(); onDone(null); };
   paint();
