@@ -1,5 +1,5 @@
-const CACHE = "nib-ti-v46";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "bee.png",
+const CACHE = "nib-ti-v47";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png", "bee.png",
   "fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2", "fonts/noto-sans-ethiopic-ethiopic-900-normal.woff2",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/fredoka-latin-ext-700-normal.woff2",
   "paint.js", "plan.js", "paint.css", "fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2", "fonts/noto-serif-ethiopic-ethiopic-400-normal.woff2", "fonts/noto-serif-ethiopic-ethiopic-700-normal.woff2", "fonts/abyssinica-sil-ethiopic-400-normal.woff2", "fonts/menbere-ethiopic-400-normal.woff2", "voices/ti/index.json", "pics/index.json"];
