@@ -35,6 +35,8 @@
   header .nibbee{height:22px;vertical-align:-6px;margin-right:4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
   .hbtn{position:absolute;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:20px;cursor:pointer}
   .hbtn.l{left:10px} .hbtn.r{right:10px} .hbtn.l2{left:56px;padding:0;overflow:hidden;background:#fff}
+  .pname{position:absolute;left:76px;bottom:0;transform:translateX(-50%);max-width:84px;padding:0 6px;border-radius:8px;background:#fff;color:var(--ink,#333);font:700 11px/14px Fredoka,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  .pname:empty{display:none}
   .picker .card{border-color:var(--magenta)} .pk-row{display:flex;gap:12px;justify-content:center}
   .pk{flex:1;background:#fff;border:4px solid var(--mustard);border-radius:22px;padding:8px;cursor:pointer;font:inherit;color:var(--ink)}
   .pk:active{transform:scale(.96)} .pk-face canvas{width:100%;border-radius:14px} .pk-name{font-size:30px;font-weight:900} .pk-age{font-size:16px}
@@ -180,6 +182,7 @@
 <header>
   <button class="hbtn l" id="muteBtn" aria-label="Sound on/off">🔊</button>
   <button class="hbtn l2" id="playerBtn" aria-label="Who is playing">👧</button>
+  <span class="pname" id="playerName"></span>
   <button class="hbtn r" id="setBtn" aria-label="Settings">⚙️</button>
   <h1>ፊደል እንማር</h1>
   <p><img class="nibbee" src="bee.png" alt="">ንብ Nib Kids</p>
@@ -225,7 +228,7 @@
 <script src="paint.js"></script>
 <script src="plan.js"></script>
 <script>
-const APP_VERSION="v38";
+const APP_VERSION="v39";
 const LANG={"again": "እንደገና", "name": "Amharic", "short": "fidel-amharic", "artDb": "am-art", "tab": "ስዕል", "tWrite": "ጻፍ", "tColor": "ቀለም", "tScan": "ስዕልህ", "writeTitle": "በወረቀት ላይ ጻፍ", "takePhoto": "ፎቶ አንሳ", "sheetTitle": "የጽሕፈት ልምምድ", "nameLine": "ስም", "printPage": "ይህ ገጽ", "printBook": "ሁሉም ገጾች", "bigBox": "ስዕል ሳል", "crossTab": "ቃላት", "crossTitle": "ቃላቱን ጻፍ", "animalsLbl": "እንስሳት", "familyLbl": "ቤተሰብ", "family": [], "whoPlays": "ማን ይጫወታል?", "planTab": "ሳምንት", "days": ["ሰኞ", "ማክ", "ረቡ", "ሐሙ", "ዓር", "ቅዳ", "እሁ"]};
 /* players: each child has her own level, stars and best scores */
 const levelForAge=a=>a<=4?"easy":a<=6?"normal":"hard";
@@ -748,7 +751,7 @@ window.addEventListener("message",e=>{ if(e.origin!==location.origin) return; co
 function playerFace(p,size=150){ const c=document.createElement("canvas"); c.width=c.height=size; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,size,size);
   if(p.pic==="ava"){ const a=(typeof AVAS==="function"?AVAS():[]).find(v=>v.id===p.ava); if(a){ x.font=`${Math.round(size*.68)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign="center"; x.textBaseline="middle"; x.fillText(a.e,size/2,size*.54); return c; } }
   drawFigure(x,size*.04,0,size*.92,p.fig||"girl-braids"); return c; }
-function updatePlayerBtn(){ const b=document.getElementById("playerBtn"), p=playerInfo(); b.textContent=""; if(p){ const c=playerFace(p,60); c.style.cssText="width:100%;height:100%;border-radius:50%"; b.appendChild(c); } else b.textContent="👤"; }
+function updatePlayerBtn(){ const b=document.getElementById("playerBtn"), p=playerInfo(), nm=document.getElementById("playerName"); b.textContent=""; const name=(p&&p.name)||""; if(nm) nm.textContent=name; b.title=name||"Who is playing"; b.setAttribute("aria-label",name?("Playing: "+name):"Who is playing"); if(p){ const c=playerFace(p,60); c.style.cssText="width:100%;height:100%;border-radius:50%"; b.appendChild(c); } else b.textContent="👤"; }
 function choosePlayer(id){ PLAYER=id; try{ localStorage.setItem("am_player",JSON.stringify(PLAYER)); sessionStorage.setItem("picked","1"); }catch(e){} updatePlayerBtn(); go(store.get("tab","plan"),true); openPending(); }
 const AVAS=()=>["bee","lion","elephant","monkey","leopard","bird"].map(id=>ANIMALS.find(a=>a.id===id)).filter(Boolean);
 (function(){ const st=document.createElement("style"); st.textContent=`.pe-ava{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.pe-ava button{border:3px solid #eee;background:#fff;border-radius:16px;font-size:34px;padding:6px 0;cursor:pointer;line-height:1.1}.pe-ava button small{display:block;font:700 15px Eth,sans-serif;color:#6b5443}.pe-ava button.on{border-color:var(--honey,#E3A33B);background:#FFF4DC}`; document.head.appendChild(st); })();
