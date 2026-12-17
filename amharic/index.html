@@ -216,8 +216,6 @@
     <label class="opt" style="display:none"><span>👨‍👩‍👧 Family voices<small>Now and then, as a surprise</small></span><input type="checkbox" class="sw" id="optFam"></label>
     <label class="opt"><span>🚗 Car sound mode<small>Smoother sound in cars (on by itself in a Tesla). Restarts the app.</small></span><input type="checkbox" class="sw" id="optCar"></label>
     <label class="opt"><span>🔑 Parent mode<small>Record your own voice for any letter or word (🎤) — it replaces the computer voice</small></span><input type="checkbox" class="sw" id="optRec"></label>
-    <div class="opt" style="display:block"><span>✨ Gemini check (optional)<small>Paste a Gemini API key so Gemini also checks handwriting photos. Only the photo of the paper is sent to Google.</small></span>
-      <input id="gemKey" type="password" placeholder="Gemini API key" autocomplete="off" style="width:100%;margin-top:6px;padding:8px;border-radius:10px;border:2px solid #ddd;font:inherit"></div>
     <div class="opt"><span>Voices<small id="voiceStatus">–</small></span></div>
     <div class="opt"><span>🔒 Privacy<small>No accounts, no tracking. Everything stays on this device.</small></span><a class="btn" style="font-size:15px;padding:8px 14px;text-decoration:none" href="../privacy.html">Read</a></div>
     <div class="opt" style="border:0"><span>Test<small>Plays ሀ and ጎበዝ</small></span><button class="btn grn" style="font-size:15px;padding:8px 14px" id="testVoice">▶ Test</button></div>
@@ -732,7 +730,8 @@ document.getElementById("testVoice").onclick=()=>{ S.init(); sayAll(["ሀ","ጎ�
 document.getElementById("verLbl").textContent=APP_VERSION;
 const optCar=document.getElementById("optCar"); optCar.checked=CAR;
 optCar.onchange=()=>{ try{ localStorage.setItem(document.documentElement.lang+"_carMode",JSON.stringify(optCar.checked)); }catch(e){} location.reload(); };
-const gemKeyEl=document.getElementById("gemKey"); gemKeyEl.value=store.get("gemKey",""); gemKeyEl.oninput=()=>store.set("gemKey",gemKeyEl.value.trim());
+// the optional Gemini photo check was removed: clear any key a parent saved earlier
+try{ Object.keys(localStorage).filter(k=>/gemKey|gemModel/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
 applySettings();
 document.addEventListener("pointerdown",()=>{ S.init(); loadClips(); },{once:true});
 

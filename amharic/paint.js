@@ -187,7 +187,6 @@ async function checkPhoto(file,target){
   out.innerHTML=`<div class="wc-res"><div><div class="wc-lbl">👧 ✍️</div><div id="wcKid"></div></div><div><div class="wc-lbl">✅</div><div class="wc-target">${target}</div></div></div>
     ${TEN.bar("wcTen")}<div class="wc-stars">${ten}/10</div>
     <div class="feedback" id="wcMsg">${stars===3?`<span class="eth">${PHR.good[0]}</span> 🎉`:stars===2?`👍 Almost! Look at the ✅ letter and try again`:`💪 Let's try again — look closely at the ✅ letter`}</div>
-    <div class="hint" id="wcGem"></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="wcSave">💾</button></div>`;
   document.getElementById("wcKid").appendChild(kid); TEN.showCount("wcTen",ten);
   if(ten>TEN.best("write")) store.set("best_write",ten);
@@ -195,23 +194,6 @@ async function checkPhoto(file,target){
   if(stars===3){ S.play("star"); confetti(); react(true).then(()=>say(target)); } else if(stars===2){ react(true); } else { react(false).then(()=>wait(400)).then(()=>say(target)); }
   document.getElementById("wcSave").onclick=async()=>{ const c=document.createElement("canvas"); c.width=img.width; c.height=img.height; c.getContext("2d").drawImage(img,0,0);
     c.toBlob(async bl=>{ await ART.add({id:Date.now(),kind:"write",letter:target,stars:ten,blob:bl}); S.play("snap"); document.getElementById("wcSave").textContent="✓"; },"image/jpeg",.85); };
-  geminiCheck(img,target);
-}
-// optional: let Gemini look at the photo too (only if a parent saved a key in Settings)
-async function geminiCheck(img,target){
-  const key=(store.get("gemKey","")||"").trim(), el=document.getElementById("wcGem"); if(!key||!el) return;
-  el.textContent="✨ Gemini is looking…";
-  try{ const s=Math.min(1,768/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=img.width*s; c.height=img.height*s; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    const b64=c.toDataURL("image/jpeg",.8).split(",")[1];
-    const prompt=`A young ${kidWord()} (age ${(playerInfo()||{age:5}).age}) tried to write the ${LANG.name} Ge'ez letter «${target}» on paper. Speak to the child as a ${kidWord()} (${kidWord()==="girl"?"feminine forms":kidWord()==="boy"?"masculine forms":"simple, friendly forms"} in ${LANG.name}). Look at the photo. Reply only with JSON: `+
-      `{"correct": true/false, "stars": 1-10 (be generous for effort), "tip_da": "one short, kind tip in simple Danish (max 15 words)", "tip_local": "the same tip in simple ${LANG.name}, in Ge'ez script"}`;
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${store.get("gemModel","gemini-3.6-flash")}:generateContent`,{method:"POST",
-      headers:{"Content-Type":"application/json","x-goog-api-key":key},
-      body:JSON.stringify({contents:[{parts:[{inlineData:{mimeType:"image/jpeg",data:b64}},{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.2}})});
-    const j=await res.json(); if(!res.ok) throw new Error((j.error&&j.error.message)||res.status);
-    const r=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||"").join(""));
-    if(document.getElementById("wcGem")) document.getElementById("wcGem").innerHTML=`<div class="gem-box">✨ Gemini: ${Math.max(1,Math.min(10,r.stars|0))}/10 ⭐<br>🇩🇰 ${String(r.tip_da||"").replace(/[<>]/g,"")}<br><span class="eth">${String(r.tip_local||"").replace(/[<>]/g,"")}</span></div>`;
-  }catch(e){ if(document.getElementById("wcGem")) document.getElementById("wcGem").textContent="✨ Gemini could not check this time"+(String(e.message).includes("quota")?" (daily limit)":""); }
 }
 
 /* outline drawing of an emoji (so the animal itself can be coloured, on screen or on paper) */
@@ -306,30 +288,12 @@ async function rateColoring(file,it){
     <div class="feedback">${stars>=8?`<span class="eth">${PHR.good[0]}</span> 🎉`:stars>=5?"👍 🎨":"🖍️ 💪"}</div>
     ${tips.length?`<div class="hint">${tips.join("<br>")}</div>`:""}
     ${mk?"":`<div class="hint" style="opacity:.7">Tip: pages printed from the app now have 4 black corner squares — photos of those get a fairer score</div>`}
-    <div class="hint" id="rtGem"></div><div class="row" style="margin-top:8px"><button class="btn" id="rtSave">💾</button></div>`;
+    <div class="row" style="margin-top:8px"><button class="btn" id="rtSave">💾</button></div>`;
   TEN.showCount("rtTen",stars); if(stars>TEN.best("coloring")) store.set("best_coloring",stars);
   if(stars>=8){ S.play("star"); confetti(); } react(stars>=5);
   document.getElementById("rtSave").onclick=()=>{ cc.toBlob(async bl=>{ await ART.add({id:Date.now(),kind:"colorphoto",stars,blob:bl}); S.play("snap"); document.getElementById("rtSave").textContent="✓"; },"image/jpeg",.85); };
-  geminiRate(cc,it);
   if(typeof PLAN!=="undefined"){ PLAN.finished("colorrate"); PLAN.finished("color"); }
   return {stars,parts,markers:!!mk};
-}
-async function geminiRate(canvas,it){
-  const key=(store.get("gemKey","")||"").trim(), el=document.getElementById("rtGem"); if(!key||!el) return;
-  el.textContent="✨ Gemini is looking…";
-  try{ const s=Math.min(1,900/Math.max(canvas.width,canvas.height)), c=document.createElement("canvas"); c.width=canvas.width*s; c.height=canvas.height*s; c.getContext("2d").drawImage(canvas,0,0,c.width,c.height);
-    const subject=it.fig||it.pic?`a person (${it.w})`:`a ${it.id} (${it.w})`;
-    const prompt=`A young ${kidWord()} (age ${(playerInfo()||{age:5}).age}) coloured in a printed colouring page on paper. Speak to the child as a ${kidWord()} (${kidWord()==="girl"?"use feminine forms":kidWord()==="boy"?"use masculine forms":"use simple, friendly forms"} in ${LANG.name}). The page shows the big ${LANG.name} letter «${first(it.w)}», ${subject} and the word «${it.w}». `+
-      `Be warm and encouraging, like a kind teacher. Reply only with JSON: {"stars": 1-10 (be generous for effort), `+
-      `"feedback_da": "two short, specific, kind sentences in simple Danish to read aloud to the child (what is nice, one gentle idea)", `+
-      `"feedback_local": "the same two sentences in simple ${LANG.name}, written in Ge'ez script"}`;
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${store.get("gemModel","gemini-3.6-flash")}:generateContent`,{method:"POST",
-      headers:{"Content-Type":"application/json","x-goog-api-key":key},
-      body:JSON.stringify({contents:[{parts:[{inlineData:{mimeType:"image/jpeg",data:c.toDataURL("image/jpeg",.8).split(",")[1]}},{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:.4}})});
-    const j=await res.json(); if(!res.ok) throw new Error((j.error&&j.error.message)||res.status);
-    const r=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||"").join("")), clean=t=>String(t||"").replace(/[<>]/g,"");
-    if(document.getElementById("rtGem")) document.getElementById("rtGem").innerHTML=`<div class="gem-box">✨ Gemini: ${Math.max(1,Math.min(10,r.stars|0))}/10 ⭐<br>🇩🇰 ${clean(r.feedback_da)}<br><span class="eth">${clean(r.feedback_local)}</span></div>`;
-  }catch(e){ if(document.getElementById("rtGem")) document.getElementById("rtGem").textContent="✨ Gemini could not look this time"+(String(e.message).includes("quota")?" (daily limit)":""); }
 }
 
 /* 2 + 3. painting: colouring pages and scanned drawings */

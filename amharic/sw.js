@@ -1,4 +1,4 @@
-const CACHE = "nib-am-v39";
+const CACHE = "nib-am-v40";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png", "bee.png",
   "fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2", "fonts/noto-sans-ethiopic-ethiopic-900-normal.woff2",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/fredoka-latin-ext-700-normal.woff2",

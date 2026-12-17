@@ -93,7 +93,6 @@
 .fig-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .fig-pick canvas{width:100%;border-radius:10px;border:3px solid #eee;cursor:pointer}
 .fig-pick canvas.on{border-color:var(--purple)}
-.gem-box{background:#f5ecff;border:2px solid #d9c2f0;border-radius:14px;padding:8px 12px;margin-top:6px;color:var(--ink);text-align:left;line-height:1.4}
 /* 📅 weekly plan */
 #focusBar{position:sticky;top:-12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f3e6fa;border:2px solid #d9c2f0;border-radius:14px;padding:6px 10px;margin:-4px auto 10px;max-width:820px;font-size:14px}
 #focusBar.ok{background:#e3f6e8;border-color:var(--green)}
