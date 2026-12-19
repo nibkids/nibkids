@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nib chess model</title>
+<meta name="claude:search" content="A playable model of a children's chess-learning app where a bee coach teaches one piece at a time. Tap the pawn or rook, see where it can go, then solve small puzzles and catch the letters of its name to earn stars. A sound chase game has the child catch the letter they hear, with levels by age. Warm honey and cream colours, a big wooden board with Ethiopic and Danish piece names. Like a kids' chess tutor or lesson game.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(../amharic/fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600 700;font-display:swap;src:url(../amharic/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Ethiopic";font-weight:700;font-display:swap;src:url(../amharic/fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Ethiopic";font-weight:900;font-display:swap;src:url(../amharic/fonts/noto-sans-ethiopic-ethiopic-900-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#1E140D);--card:light-dark(#FFFFFF,#2B1E15);--ink:light-dark(#3B2416,#F6E9D6);--soft:light-dark(#7A6352,#C9B49C);--honey:#E3A33B;--deep:#3B2416;--line:light-dark(#EEDFC8,#4A3626);--lt:#F3DDB0;--dk:#B9844A;--ok:light-dark(#2F8F4E,#6FD08F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip}
+.eth{font-family:"Noto Sans Ethiopic",sans-serif;font-weight:900}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#FBF6EE}
+header .in{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.05;font-weight:700}
+header h1 .eth{color:var(--honey)}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.lang button{min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid #6B4A30;background:transparent;color:#FBF6EE;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--deep)}
+.stars{font-weight:700;color:var(--honey);font-size:22px}
+</style>
+<header><div class="in">
+<h1><span class="eth">ንብ</span> chess</h1>
+<div class="lang" role="group" aria-label="Piece names in">
+<button id="lAm" aria-pressed="true">Amharic</button><button id="lTi" aria-pressed="false">Tigrinya</button><button id="lDa" aria-pressed="false">Dansk</button>
+</div>
+<div class="stars" id="stars" aria-live="polite">★ 0</div>
+</div></header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.coach{display:grid;gap:14px}
+.bubble{position:relative;background:var(--card);border:3px solid var(--honey);border-radius:22px;padding:16px 18px;font-size:19px;line-height:1.4;min-height:110px}
+.nibrow{display:flex;gap:14px;align-items:center}
+.nibrow svg{flex:none;width:84px;height:84px}
+.piececard{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px}
+.piececard .glyph{font-size:58px;line-height:1;color:var(--deep);-webkit-text-stroke:1px var(--deep);background:var(--lt);border-radius:14px;width:76px;height:76px;display:grid;place-items:center}
+.piececard .nm{font-size:30px;line-height:1.1}
+.piececard small{display:block;color:var(--soft);font-size:15px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{padding:4px 12px;border-radius:99px;background:var(--line);font-size:14px;font-weight:600}
+.steps span.on{background:var(--honey);color:var(--deep)}
+.steps span.done{background:var(--ok);color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:48px;padding:8px 18px;border-radius:99px;border:0;background:var(--honey);color:var(--deep);font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+</style>
+<main>
+<section class="coach" aria-label="Nib the coach">
+<div class="nibrow">
+<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="62" cy="24" rx="15" ry="20" fill="#F3D79A" stroke="#3B2416" stroke-width="3" transform="rotate(25 62 24)"/><ellipse cx="38" cy="22" rx="13" ry="18" fill="#F3D79A" stroke="#3B2416" stroke-width="3" transform="rotate(-25 38 22)"/><ellipse cx="50" cy="60" rx="30" ry="26" fill="#E3A33B" stroke="#3B2416" stroke-width="3"/><path d="M40 36q-3 24 0 48M58 36q3 24 0 48" stroke="#3B2416" stroke-width="7" fill="none"/><circle cx="30" cy="56" r="4" fill="#3B2416"/><path d="M24 66q6 5 12 0" stroke="#3B2416" stroke-width="2.5" fill="none"/><path d="M76 70l14 14" stroke="#B9844A" stroke-width="5" stroke-linecap="round"/><path d="M88 82l6 8-9-3z" fill="#3B2416"/></svg>
+<div class="bubble" id="say" aria-live="polite"></div>
+</div>
+<div class="piececard"><div class="glyph" id="glyph"></div><div><div class="nm eth" id="pname"></div><small id="pen"></small></div></div>
+<div class="steps" id="steps"></div>
+<div class="actions" id="actions"></div>
+</section>
+
+<style>
+.boardwrap{background:var(--deep);border-radius:22px;padding:12px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:12px;overflow:hidden;width:100%;max-width:620px;margin:0 auto}
+.sq{position:relative;border:0;padding:0;display:grid;place-items:center;font-size:clamp(28px,8vw,54px);line-height:1;background:var(--lt);color:var(--deep)}
+.sq.d{background:var(--dk)}
+.sq .p{transition:transform .2s}
+.sq .w{color:#FFF8EA;-webkit-text-stroke:1.5px #3B2416;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sq .b{color:#2A1A10}
+.sq.sel{box-shadow:inset 0 0 0 5px #FFD66B}
+.sq .dot{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:rgba(59,36,22,.35)}
+.sq .ring{position:absolute;inset:8%;border-radius:50%;border:5px solid rgba(227,163,59,.95)}
+.sq .tok{position:absolute;inset:12%;display:grid;place-items:center;border-radius:50%;background:#2A1A10;color:#FFD66B;font-size:.62em;line-height:1}
+.nm .got{color:var(--ok)}.nm .next{color:var(--honey);text-decoration:underline;text-decoration-thickness:3px}.nm .todo{opacity:.35}
+.sq .goal{position:absolute;font-size:.7em;color:#FFD66B;-webkit-text-stroke:1px #8a5a1a}
+.sq.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.files{display:grid;grid-template-columns:repeat(8,1fr);max-width:620px;margin:6px auto 0;color:#E9D6BC;font-size:13px;text-align:center}
+.note{color:var(--soft);font-size:14px;margin:10px 2px 0}
+</style>
+<section aria-label="Chess board">
+<div class="boardwrap"><div class="board" id="board" role="grid"></div>
+<div class="files" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div></div>
+<p class="note">Test version for families. Piece names checked with Gemini; a native speaker check is still to come.</p>
+</section>
+</main>
+
+<style>
+.path{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+.path h2{font-size:26px;margin:0 0 4px;line-height:1.1}
+.path p{margin:0 0 12px;color:var(--soft)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{display:flex;gap:10px;align-items:center;min-height:72px;padding:10px 12px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+.pc .g{font-size:38px;line-height:1}
+.pc b{display:block;font-size:20px}
+.pc small{color:var(--soft);font-size:14px}
+.pc.on{border-color:var(--honey);box-shadow:0 0 0 2px var(--honey)}
+.pc[disabled]{opacity:.5;cursor:default}
+</style>
+<section class="path">
+<h2>One piece at a time</h2>
+<p>Each piece ends with a letter hunt: catch the letters of its name in order. Pawn and rook work in this model. The others unlock later, like the letters in the app.</p>
+<div class="pieces" id="pieces"></div>
+</section>
+
+<style>
+.chase{background:var(--deep);color:#FBF6EE}
+.chase .in{max-width:1100px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media(max-width:820px){.chase .in{grid-template-columns:1fr}}
+.chase h2{font-size:30px;margin:0 0 6px;line-height:1.1}
+.chase p{margin:0 0 12px;color:#E9D6BC}
+.ages{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ages button{min-height:48px;padding:6px 16px;border-radius:99px;border:2px solid #6B4A30;background:transparent;color:#FBF6EE;font-weight:600;text-align:left;line-height:1.2}
+.ages button small{display:block;font-weight:500;font-size:13px;color:#E9D6BC}
+.ages button[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--deep)}
+.ages button[aria-pressed=true] small{color:var(--deep)}
+.chase .bubble{color:var(--ink)}
+.cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hear{min-height:64px;min-width:64px;border-radius:50%;border:0;background:var(--honey);font-size:28px}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#6B4A30}.dots i.ok{background:#FFD66B}
+#cboard .sq .tok{font-size:.7em}
+.lvl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0 8px}.lvl b{font-size:22px;color:var(--honey)}.lvl span{color:#E9D6BC;font-size:15px}
+.ladder{display:flex;gap:4px;margin-bottom:12px}.ladder i{flex:1;height:10px;border-radius:99px;background:#6B4A30}.ladder i.on{background:var(--honey)}.ladder i.now{background:#FFD66B;box-shadow:0 0 0 2px #FBF6EE}
+</style>
+<section class="chase" aria-label="Sound chase">
+<div class="in">
+<div>
+<h2>🔊 Sound chase</h2>
+<p>Nib says a sound. Catch the letter that makes it. It starts easy and gets harder as she gets it right: more letters, the pawn joins, pieces in the way, two-move routes, then vowel sounds.</p>
+<div class="ages" role="group" aria-label="Start at">
+<button data-age="0" aria-pressed="true">Start: age 4–5<small>Level 1</small></button>
+<button data-age="1" aria-pressed="false">Start: age 6–7<small>Level 3</small></button>
+<button data-age="2" aria-pressed="false">Start: age 8+<small>Level 5</small></button>
+</div>
+<div class="lvl"><b id="clvl"></b><span id="cnew"></span></div>
+<div class="ladder" id="cladder" aria-hidden="true"></div>
+<div class="bubble" id="csay" aria-live="polite">Tap ▶ to start. Turn the sound on!</div>
+<div class="cbar"><button class="hear" id="chear" aria-label="Hear the sound again">▶</button><div class="dots" id="cdots"></div><span class="stars" id="cstars"></span></div>
+</div>
+<div class="boardwrap"><div class="board" id="cboard"></div></div>
+</div>
+</section>
+
+<script>
+{
+const NAMES={
+ P:{am:"ወታደር",ti:"ወተሃደር",da:"bonde",en:"Pawn",g:"♟"},
+ R:{am:"ግንብ",ti:"ግምቢ",da:"tårn",en:"Rook",g:"♜"},
+ N:{am:"ፈረስ",ti:"ፈረስ",da:"springer",en:"Knight",g:"♞"},
+ B:{am:"ጳጳስ",ti:"ጳጳስ",da:"løber",en:"Bishop",g:"♝"},
+ Q:{am:"ንግሥት",ti:"ንግስቲ",da:"dronning",en:"Queen",g:"♛"},
+ K:{am:"ንጉሥ",ti:"ንጉስ",da:"konge",en:"King",g:"♚"}};
+const VS="\uFE0E";
+// squares as "e2"; files a-h, ranks 1-8
+const sq=(f,r)=>"abcdefgh"[f]+(r+1), fr=s=>["abcdefgh".indexOf(s[0]),+s[1]-1];
+const LESSONS={
+ P:{intro:n=>`This is the ${n}. It walks forward, one step at a time. Tap it!`,
+    free:{pieces:{e2:"wP"},msg:"The first time, it may jump two steps. Tap a dot to move."},
+    tip:"Pawns go forward, and catch sideways on the diagonal.",
+    puzzles:[
+     {pieces:{e2:"wP"},goal:{reach:"e4"},say:"Get the pawn to the star in one move!"},
+     {pieces:{d4:"wP",d5:"bP",e5:"bP"},goal:{capture:"e5"},say:"The way forward is blocked. Can you catch a black pawn?"},
+     {pieces:{c3:"wP",b4:"bP",c4:"bR"},goal:{capture:"b4"},say:"Which black piece can the pawn catch?"}]},
+ R:{intro:n=>`This is the ${n}, a tower. It zooms in straight lines: up, down, left and right. Tap it!`,
+    free:{pieces:{d4:"wR"},msg:"It can go as far as it likes, until something is in the way."},
+    tip:"Rooks only go straight, never on the diagonal.",
+    puzzles:[
+     {pieces:{a1:"wR"},goal:{reach:"a7"},say:"Zoom the rook to the star!"},
+     {pieces:{d2:"wR",d8:"bP",g5:"bP"},goal:{capture:"d8"},say:"Catch the black pawn the rook can reach!"},
+     {pieces:{b2:"wR",b5:"wP",b7:"bP",g2:"bP"},goal:{capture:"g2"},say:"Your own pawn is in the way of one. Catch the other!"}]}};
+
+const HUNT={P:{start:"e2",path:["d3","e4","d5","e6","d7"],decoys:["c4","f5","c6","f7","b8"]},
+ R:{start:"a1",path:["a5","f5","f8","c8","c3"],decoys:["h1","a8","f2","h8","h3"]}};
+const POOL={am:[..."ሀለሐመሠረሰቀበተነአከዘየገጠጰጸፈፐ"],da:[..."aefghiklmpstuvy"]};
+let S={lang:"am",piece:"P",step:"intro",pz:0,stars:0,pos:{},sel:null,moves:0,done:{},tok:{},hi:0};
+const $=id=>document.getElementById(id);
+const nm=p=>NAMES[p][S.lang];
+
+function moves(pos,from){
+ const [f,r]=fr(from),p=pos[from],out=[],col=p[0],t=p[1],enemy=s=>pos[s]&&pos[s][0]!==col,free=s=>!pos[s];
+ const ok=(F,R)=>F>=0&&F<8&&R>=0&&R<8;
+ if(t==="P"){const d=col==="w"?1:-1;
+  if(ok(f,r+d)&&free(sq(f,r+d))){out.push(sq(f,r+d)); const st=col==="w"?1:6; if(r===st&&free(sq(f,r+2*d)))out.push(sq(f,r+2*d));}
+  for(const df of[-1,1]) if(ok(f+df,r+d)&&enemy(sq(f+df,r+d)))out.push(sq(f+df,r+d));}
+ if(t==="R") for(const[df,dr] of[[1,0],[-1,0],[0,1],[0,-1]]){let F=f+df,R=r+dr;
+  while(ok(F,R)){const s=sq(F,R); if(free(s))out.push(s); else{ if(enemy(s))out.push(s); break;} F+=df;R+=dr;}}
+ return S.step==="hunt"?out.filter(s=>pos[s]):out;}
+
+function draw(){
+ const L=LESSONS[S.piece],pz=S.step==="puzzle"?L.puzzles[S.pz]:null, goal=pz&&pz.goal.reach, tgt=S.sel?moves(S.pos,S.sel):[];
+ let h="";
+ for(let r=7;r>=0;r--)for(let f=0;f<8;f++){const s=sq(f,r),p=S.pos[s],dark=(f+r)%2===0;
+  h+=`<button class="sq${dark?" d":""}${S.sel===s?" sel":""}" data-s="${s}" aria-label="${s}${p==='bT'?" letter "+S.tok[s]:p?" "+(p[0]==="w"?"white ":"black ")+NAMES[p[1]].en:""}">`+
+   (goal===s&&!p?`<span class="goal">★</span>`:"")+
+   (p==='bT'?`<span class="tok eth">${S.tok[s]}</span>`:p?`<span class="p ${p[0]}">${NAMES[p[1]].g}${VS}</span>`:"")+
+   (tgt.includes(s)?(p?`<span class="ring"></span>`:`<span class="dot"></span>`):"")+`</button>`;}
+ $("board").innerHTML=h;
+ $("glyph").textContent=NAMES[S.piece].g+VS; $("pname").innerHTML=S.step==="hunt"||S.step==="end"?[...nm(S.piece)].map((c,i)=>`<span class="${S.step==="end"||i<S.hi?"got":i===S.hi?"next":"todo"}">${c}</span>`).join(""):nm(S.piece); $("pen").textContent=NAMES[S.piece].en+" · "+({am:"Amharic",ti:"Tigrinya",da:"Danish"})[S.lang];
+ const st=[["intro","Meet"],["free","Try it"],["puzzle","Puzzles"],["hunt","Letters"],["end","Star"]],ix=st.findIndex(x=>x[0]===S.step);
+ $("steps").innerHTML=st.map((x,i)=>`<span class="${i<ix?"done":i===ix?"on":""}">${x[1]}${x[0]==="puzzle"&&S.step==="puzzle"?" "+(S.pz+1)+"/3":""}</span>`).join("");
+ $("stars").textContent="★ "+S.stars;
+ $("pieces").innerHTML=Object.keys(NAMES).map(k=>{const open=k in LESSONS;
+  return `<button class="pc${k===S.piece?" on":""}" data-p="${k}" ${open?"":"disabled"}><span class="g">${NAMES[k].g}${VS}</span><span><b class="eth">${NAMES[k][S.lang]}</b><small>${NAMES[k].en}${open?(S.done[k]?" · ★ done":""):" · soon"}</small></span></button>`;}).join("");
+ let a="";
+ if(S.step==="intro")a=`<button class="btn" data-a="free">Let's try ▶</button>`;
+ if(S.step==="free")a=`<button class="btn ghost" data-a="reset">Start again</button>`+(S.moves>=2?`<button class="btn" data-a="puzzle">Puzzles ▶</button>`:"");
+ if(S.step==="puzzle")a=`<button class="btn ghost" data-a="retry">Try again</button>`;
+ if(S.step==="hunt")a=`<button class="btn ghost" data-a="hunt">Start again</button>`;
+ if(S.step==="end")a=`<button class="btn" data-a="next">${S.piece==="P"?"Next: the rook ▶":"Play the pawn again"}</button>`;
+ $("actions").innerHTML=a;
+ try{window.claude?.hot?.snapshot(()=>S)}catch(e){}
+}
+const say=t=>{$("say").textContent=t};
+function setup(step){const L=LESSONS[S.piece];S.step=step;S.sel=null;
+ if(step==="intro"){S.pos={...L.free.pieces};say(L.intro(nm(S.piece)));}
+ if(step==="free"){S.pos={...L.free.pieces};S.moves=0;say(L.free.msg);}
+ if(step==="puzzle"){S.pos={...L.puzzles[S.pz].pieces};say(L.puzzles[S.pz].say);}
+ if(step==="hunt"){const H=HUNT[S.piece],w=[...nm(S.piece)],pool=POOL[S.lang==="da"?"da":"am"].filter(c=>!w.includes(c));
+  S.pos={[H.start]:"w"+S.piece};S.tok={};S.hi=0;
+  w.forEach((c,i)=>{const q=H.path[i];S.pos[q]="bT";S.tok[q]=c;});
+  H.decoys.slice(0,w.length).forEach((q,i)=>{S.pos[q]="bT";S.tok[q]=pool[(i*7+w.length)%pool.length];});
+  say(`Letter hunt! Use the ${nm(S.piece)} to catch the letters of its name, in order. First catch ${w[0]}.`);}
+ if(step==="end"){S.done[S.piece]=1;say(`Bzzz! You spelled ${nm(S.piece)}! ${L.tip}`);}
+ draw();}
+
+$("board").addEventListener("click",e=>{const b=e.target.closest(".sq");if(!b)return;const s=b.dataset.s,p=S.pos[s];
+ if(S.step==="end")return;
+ if(S.sel&&moves(S.pos,S.sel).includes(s)){const from=S.sel,cap=!!S.pos[s];S.pos[s]=S.pos[from];delete S.pos[from];S.sel=null;
+  if(S.step==="intro")S.step="free";
+  if(S.step==="free"){S.moves++;say(cap?"You caught it!":S.moves>=2?"Great moving! Ready for the puzzles?":"Yes! Tap it again and move once more.");draw();return;}
+  if(S.step==="hunt"){const w=[...nm(S.piece)],got=S.tok[s];
+   if(got===w[S.hi]){delete S.tok[s];S.hi++;
+    if(S.hi===w.length){S.stars++;draw();say(`${w.join("")}! ★`);setTimeout(()=>setup("end"),1200);}
+    else{draw();say(`Yes, ${got}! Now catch ${w[S.hi]}.`);}}
+   else{S.pos[from]=S.pos[s];S.pos[s]="bT";draw();say(`That is ${got}. We need ${w[S.hi]}. Look again!`);}
+   return;}
+  if(S.step==="puzzle"){const g=LESSONS[S.piece].puzzles[S.pz].goal,win=(g.reach===s)||(g.capture===s&&cap);
+   if(win){S.stars++;draw();say(cap?"Caught it! ★":"You did it! ★");
+    setTimeout(()=>{if(S.pz<2){S.pz++;setup("puzzle");}else setup("hunt");},1100);}
+   else{draw();say("Good move, but not that one. Try again!");setTimeout(()=>setup("puzzle"),1100);}
+   return;}}
+ if(p&&p[0]==="w"){S.sel=S.sel===s?null:s;
+  if(S.step==="intro"&&S.sel)say(`See the dots? That's where the ${nm(S.piece)} can go.`);draw();return;}
+ if(S.sel){b.classList.add("bad");say(`The ${nm(S.piece)} can't go there. Look for the dots.`);}
+});
+$("actions").addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;
+ if(k==="free"||k==="reset")setup("free");
+ if(k==="puzzle"){S.pz=0;setup("puzzle");}
+ if(k==="retry")setup("puzzle");
+ if(k==="hunt")setup("hunt");
+ if(k==="next"){S.piece=S.piece==="P"?"R":"P";S.pz=0;setup("intro");}});
+$("pieces").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b||b.disabled)return;S.piece=b.dataset.p;S.pz=0;setup("intro");});
+const lang=l=>{S.lang=l;$("lAm").setAttribute("aria-pressed",l==="am");$("lTi").setAttribute("aria-pressed",l==="ti");$("lDa").setAttribute("aria-pressed",l==="da");
+ const L=LESSONS[S.piece]; if(S.step==="hunt")return setup("hunt"); if(S.step==="intro")say(L.intro(nm(S.piece))); draw();};
+$("lAm").onclick=()=>lang("am");$("lTi").onclick=()=>lang("ti");$("lDa").onclick=()=>lang("da");
+const start=d=>{if(d&&d.piece){S={...S,...d};draw();say(S.step==="end"?`Bzzz! You know the ${nm(S.piece)} now.`:S.step==="puzzle"?LESSONS[S.piece].puzzles[S.pz].say:LESSONS[S.piece].free.msg);}else setup("intro");};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<script>
+{
+const VS="\uFE0E",FILES="abcdefgh",sq=(f,r)=>FILES[f]+(r+1),fr=s=>[FILES.indexOf(s[0]),+s[1]-1],ok=(f,r)=>f>=0&&f<8&&r>=0&&r<8;
+const E6=[..."ሀለመረሰበ"],E12=[..."ሀለመረሰቀበተነከወደ"],B=[...E12,..."ሸቸኘአዘየጀገጠጨፈፐጸ"];
+const FAM=[..."ለመሰበነደ"].map(c=>[...Array(7)].map((_,i)=>String.fromCharCode(c.charCodeAt(0)+i)));
+const DA6=[..."amosbl"],DA=[..."abdefhiklmnoprstuv"],DAF=[[..."bpdt"],[..."mnlr"],[..."eiyø"],[..."aæåo"]];
+const NEWDA=[null,null,null,"More letters, and your own pawns get in the way",null,"Letters that sound alike: b p d t, e i y ø","Look-alike sounds, pieces in the way, two moves"];
+// the ladder: each level adds one new thing, chess or language
+const LV=[
+ {n:2,set:"e6",piece:"R",block:0,two:0,new:"2 letters with very different sounds, the rook catches"},
+ {n:3,set:"e12",piece:"R",block:0,two:0,new:"3 letters"},
+ {n:2,set:"e12",piece:"P",block:0,two:0,new:"The pawn joins! It catches on the diagonal"},
+ {n:3,set:"b",piece:"R",block:2,two:0,new:"More of the fidel, and your own pawns get in the way"},
+ {n:3,set:"b",piece:"R",block:1,two:1,new:"The letter is two moves away: move, then catch"},
+ {n:3,set:"fam",piece:"R",block:0,two:0,new:"Vowel sounds: ለ ሉ ሊ ላ ሌ ል ሎ"},
+ {n:4,set:"fam",piece:"R",block:2,two:1,new:"Vowel sounds, pieces in the way, two moves"}];
+const START=[0,2,4],ROUNDS=5;
+let C={age:0,lang:"am",lv:0,pos:{},tok:{},me:null,target:null,ok:0,miss:0,moves:0,stars:0,on:false};
+try{const v=JSON.parse(localStorage.getItem("nibchess_lv")||"null");if(v&&typeof v.lv==="number")C.lv=Math.min(LV.length-1,v.lv);}catch(e){}
+const save=()=>{try{localStorage.setItem("nibchess_lv",JSON.stringify({lv:C.lv}))}catch(e){}};
+const $=id=>document.getElementById(id),au=new Audio(),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const say=t=>{$("csay").textContent=t};
+function speak(){if(!C.target)return;
+ if(C.lang==="da"){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(C.target);u.lang="da-DK";u.rate=.8;speechSynthesis.speak(u);}catch(e){}return;}
+ au.src=`audio/${C.lang}/${C.target.codePointAt(0).toString(16)}.mp3`;au.play().catch(()=>{});}
+function letters(L){const n=L.n;
+ if(C.lang==="da"&&L.set==="fam"){const f=pick(DAF),t=pick(f);return[t,...shuf(f.filter(x=>x!==t)).slice(0,n-1)];}
+ if(C.lang==="da"){const pool=L.set==="e6"?DA6:DA,t=pick(pool);return[t,...shuf(pool.filter(x=>x!==t)).slice(0,n-1)];}
+ if(L.set==="fam"){const f=pick(FAM),t=pick(f);return[t,...shuf(f.filter(x=>x!==t)).slice(0,n-1)];}
+ const pool=L.set==="e6"?E6:L.set==="e12"?E12:B,t=pick(pool);return[t,...shuf(pool.filter(x=>x!==t)).slice(0,n-1)];}
+function moves(pos,from){const[f,r]=fr(from),p=pos[from],out=[];
+ if(p==="wP"){for(const df of[-1,1]){const s=ok(f+df,r+1)&&sq(f+df,r+1);if(s&&pos[s]==="bT")out.push(s);}
+  const s=ok(f,r+1)&&sq(f,r+1);if(s&&!pos[s])out.push(s);return out;}
+ for(const[df,dr] of[[1,0],[-1,0],[0,1],[0,-1]]){let F=f+df,R=r+dr;
+  while(ok(F,R)){const s=sq(F,R);if(!pos[s])out.push(s);else{if(pos[s]==="bT")out.push(s);break;}F+=df;R+=dr;}}
+ return out;}
+const in2=(pos,from,t)=>moves(pos,from).some(m=>!pos[m]&&moves({...pos,[m]:pos[from],[from]:undefined},m).includes(t));
+function layout(){const L=LV[C.lv],ls=letters(L);
+ for(let tries=0;tries<400;tries++){const pos={},tok={};
+  if(L.piece==="P"){const f=1+Math.floor(Math.random()*6),r=1+Math.floor(Math.random()*4),me=sq(f,r),d=shuf([-1,1]);
+   pos[me]="wP";const a=sq(f+d[0],r+1),b=sq(f+d[1],r+1);pos[a]="bT";tok[a]=ls[0];pos[b]="bT";tok[b]=ls[1];return{pos,tok,me};}
+  const f=1+Math.floor(Math.random()*6),r=1+Math.floor(Math.random()*6),me=sq(f,r);pos[me]="wR";
+  const rays=shuf([[1,0],[-1,0],[0,1],[0,-1]]).map(([df,dr])=>{const o=[];let F=f+df,R=r+dr;while(ok(F,R)){o.push(sq(F,R));F+=df;R+=dr;}return o;});
+  const spots=[];
+  if(L.two){let t;do t=sq(Math.floor(Math.random()*8),Math.floor(Math.random()*8));while(t[0]===me[0]||t[1]===me[1]);spots.push(t);pos[t]="bT";}
+  for(const ray of rays){if(spots.length>=ls.length)break;const c=ray.filter(x=>!pos[x]);if(c.length){const s=pick(c);spots.push(s);pos[s]="bT";}}
+  if(spots.length<ls.length)continue;
+  for(let i=0,g=0;i<L.block&&g<50;g++){const s=sq(Math.floor(Math.random()*8),Math.floor(Math.random()*8));if(!pos[s]){pos[s]="wP";i++;}}
+  ls.forEach((l,i)=>tok[spots[i]]=l);
+  const t=spots[0],one=s=>moves(pos,me).includes(s);
+  const good=L.two?(!one(t)&&in2(pos,me,t)):one(t);
+  const decoysOk=spots.slice(1).every(one);
+  if(good&&decoysOk)return{pos,tok,me};}
+ return null;}
+function round(){const g=layout();if(!g){say("Shuffling…");return setTimeout(round,50);}
+ C.pos=g.pos;C.tok=g.tok;C.me=g.me;C.target=Object.values(g.tok)[0];C.moves=0;C.sel=null;draw();
+ const L=LV[C.lv];say(L.two?"Listen… This letter is two moves away. Move, then catch it!":`Listen… which letter is it? Catch it with the ${L.piece==="P"?"pawn":"rook"}!`);speak();}
+function draw(){const L=LV[C.lv],tg=C.on&&C.sel?moves(C.pos,C.me):[];let h="";
+ for(let r=7;r>=0;r--)for(let f=0;f<8;f++){const s=sq(f,r),dark=(f+r)%2===0,p=C.pos[s],t=C.tok[s];
+  h+=`<button class="sq${dark?" d":""}${C.sel&&s===C.me?" sel":""}" data-s="${s}" aria-label="${s}${t?" letter "+t:p?" "+p:""}">${p==="wR"?`<span class="p w">♜${VS}</span>`:p==="wP"?`<span class="p w">♟${VS}</span>`:""}${t?`<span class="tok eth">${t}</span>`:""}${tg.includes(s)?(t?`<span class="ring"></span>`:`<span class="dot"></span>`):""}</button>`;}
+ $("cboard").innerHTML=h;$("cdots").innerHTML=[...Array(ROUNDS)].map((_,i)=>`<i class="${i<C.ok?"ok":""}"></i>`).join("");
+ $("cstars").textContent=C.stars?"★ "+C.stars:"";$("chear").textContent=C.on?"🔊":"▶";
+ $("clvl").textContent=`Level ${C.lv+1} of ${LV.length}`;$("cnew").textContent=(C.lang==="da"&&NEWDA[C.lv])||L.new;
+ $("cladder").innerHTML=LV.map((_,i)=>`<i class="${i<C.lv?"on":i===C.lv?"now":""}"></i>`).join("");}
+function finish(){const up=C.miss<=1,down=C.miss>=4;C.on=false;C.tok={};C.target=null;C.sel=null;
+ if(up){C.stars++;if(C.lv<LV.length-1){C.lv++;save();draw();say(`Bzzz! Level up! ★ New: ${(C.lang==="da"&&NEWDA[C.lv])||LV[C.lv].new}. Tap ▶`);}else{draw();say(`Bzzz! Top level, ★! You are a ${C.lang==="da"?"letter":"fidel"} chess champion. Tap ▶ to play again.`);}}
+ else if(down&&C.lv>0){C.lv--;save();draw();say("Good try! Let's practise one level easier. Tap ▶");}
+ else{draw();say(`${ROUNDS-C.miss>0?"Nice!":""} Let's do this level once more, with fewer mistakes. Tap ▶`);}}
+$("chear").onclick=()=>{if(!C.on){C.on=true;C.ok=0;C.miss=0;round();}else speak();draw();};
+$("cboard").addEventListener("click",e=>{const b=e.target.closest(".sq");if(!b||!C.on)return;const s=b.dataset.s,L=LV[C.lv];
+ if(s===C.me){C.sel=!C.sel;draw();return;}
+ const mv=moves(C.pos,C.me);
+ if(!mv.includes(s)){b.classList.add("bad");say(C.pos[s]==="wP"?"That's your own pawn: you can't catch it.":C.tok[s]?`The ${C.pos[C.me]==="wP"?"pawn":"rook"} can't reach ${C.tok[s]} from here.`:"It can't go there. Tap the piece to see the dots.");return;}
+ const t=C.tok[s];
+ if(!t){if(!L.two){say("Catch a letter! Tap the piece to see where it can go.");return;}
+  if(C.moves>=1){say("Only two moves! Let's try again.");C.miss++;setTimeout(round,900);return;}
+  C.pos[s]=C.pos[C.me];delete C.pos[C.me];C.me=s;C.moves++;C.sel=true;draw();say("Good! Now catch it!");return;}
+ if(t===C.target){C.pos[s]=C.pos[C.me];delete C.pos[C.me];C.me=s;delete C.tok[s];C.ok++;C.sel=null;draw();
+  if(C.ok>=ROUNDS){setTimeout(finish,700);say(`Yes, ${t}!`);return;}
+  say(`Yes, ${t}! Next sound…`);setTimeout(round,900);}
+ else{C.miss++;b.classList.add("bad");say(`That one is ${t}. Listen again!`);setTimeout(speak,500);}});
+document.querySelectorAll(".ages button").forEach(b=>b.onclick=()=>{C.age=+b.dataset.age;C.lv=START[C.age];save();
+ document.querySelectorAll(".ages button").forEach(x=>x.setAttribute("aria-pressed",x===b));C.on=false;C.tok={};C.pos={};C.target=null;C.ok=0;draw();say("Tap ▶ to start. Turn the sound on!");});
+for(const[id,l] of[["lAm","am"],["lTi","ti"],["lDa","da"]])$(id).addEventListener("click",()=>{C.lang=l;C.on=false;C.tok={};C.pos={};C.target=null;C.ok=0;draw();say("Tap ▶ to start. Turn the sound on!");});
+draw();
+}
+</script>
+</body>
+</html>
